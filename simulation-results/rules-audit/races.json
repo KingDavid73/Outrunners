@@ -1,0 +1,4682 @@
+[
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104200,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104201,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104202,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104203,
+    "complete": true,
+    "winnerRound": 21,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104204,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 2,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104205,
+    "complete": true,
+    "winnerRound": 20,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104206,
+    "complete": true,
+    "winnerRound": 18,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104207,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104208,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104209,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104210,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104211,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104212,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104213,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104214,
+    "complete": true,
+    "winnerRound": 20,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104215,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104216,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104217,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104218,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 2,
+    "seed": 104219,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 2,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104400,
+    "complete": true,
+    "winnerRound": 18,
+    "podiumGap": 3,
+    "finished": [
+      {
+        "id": 4,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104401,
+    "complete": true,
+    "winnerRound": 13,
+    "podiumGap": 15,
+    "finished": [
+      {
+        "id": 1,
+        "round": 13,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104402,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 6,
+    "finished": [
+      {
+        "id": 2,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104403,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104404,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 6,
+    "finished": [
+      {
+        "id": 2,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104405,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 2,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104406,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 10,
+    "finished": [
+      {
+        "id": 2,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104407,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104408,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104409,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 8,
+    "finished": [
+      {
+        "id": 2,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104410,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104411,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104412,
+    "complete": true,
+    "winnerRound": 18,
+    "podiumGap": 3,
+    "finished": [
+      {
+        "id": 4,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104413,
+    "complete": true,
+    "winnerRound": 18,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 2,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104414,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 1,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104415,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 2,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104416,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 9,
+    "finished": [
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104417,
+    "complete": true,
+    "winnerRound": 23,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 1,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104418,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 3,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 4,
+    "seed": 104419,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 2,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104800,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 6,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 18,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 3,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104801,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": 3,
+    "finished": [
+      {
+        "id": 6,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 18,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 2,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 30,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104802,
+    "complete": true,
+    "winnerRound": 20,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 4,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 27,
+        "step": 1,
+        "boostStep": true
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104803,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 2,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104804,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 2,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 7,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104805,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 8,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 30,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104806,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 1,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 24,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 7,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104807,
+    "complete": true,
+    "winnerRound": 20,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 7,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 31,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104808,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 7,
+    "finished": [
+      {
+        "id": 2,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104809,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": 3,
+    "finished": [
+      {
+        "id": 4,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104810,
+    "complete": true,
+    "winnerRound": 18,
+    "podiumGap": 3,
+    "finished": [
+      {
+        "id": 8,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104811,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 6,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104812,
+    "complete": true,
+    "winnerRound": 18,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 4,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104813,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 2,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104814,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 8,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 30,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104815,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 7,
+    "finished": [
+      {
+        "id": 8,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 30,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104816,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 5,
+        "round": 15,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104817,
+    "complete": true,
+    "winnerRound": 18,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 7,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104818,
+    "complete": true,
+    "winnerRound": 18,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 1,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "sprint",
+    "count": 8,
+    "seed": 104819,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 8,
+        "round": 15,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104200,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104201,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104202,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104203,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104204,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104205,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104206,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104207,
+    "complete": true,
+    "winnerRound": 20,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104208,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 2,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104209,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104210,
+    "complete": true,
+    "winnerRound": 21,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104211,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104212,
+    "complete": true,
+    "winnerRound": 21,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104213,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104214,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104215,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104216,
+    "complete": true,
+    "winnerRound": 21,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104217,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104218,
+    "complete": true,
+    "winnerRound": 21,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 2,
+    "seed": 104219,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": null,
+    "finished": [
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104400,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": 10,
+    "finished": [
+      {
+        "id": 4,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 26,
+        "step": 1,
+        "boostStep": true
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104401,
+    "complete": true,
+    "winnerRound": 23,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 1,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104402,
+    "complete": true,
+    "winnerRound": 20,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 1,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104403,
+    "complete": true,
+    "winnerRound": 23,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 2,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104404,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 11,
+    "finished": [
+      {
+        "id": 4,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 28,
+        "step": 1,
+        "boostStep": true
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104405,
+    "complete": true,
+    "winnerRound": 26,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 2,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104406,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 25,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 2,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104407,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 3,
+    "finished": [
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 17,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104408,
+    "complete": true,
+    "winnerRound": 13,
+    "podiumGap": 7,
+    "finished": [
+      {
+        "id": 1,
+        "round": 13,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 4,
+        "round": 14,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104409,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104410,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 10,
+    "finished": [
+      {
+        "id": 4,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 32,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104411,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 2,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104412,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 4,
+        "round": 15,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104413,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": 10,
+    "finished": [
+      {
+        "id": 4,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 26,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 3,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104414,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 3,
+        "round": 17,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 1,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 18,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 4,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104415,
+    "complete": true,
+    "winnerRound": 26,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 1,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 28,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 3,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104416,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 9,
+    "finished": [
+      {
+        "id": 1,
+        "round": 15,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 4,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 24,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 3,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104417,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": 10,
+    "finished": [
+      {
+        "id": 4,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 26,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 2,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104418,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": 12,
+    "finished": [
+      {
+        "id": 1,
+        "round": 16,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 28,
+        "step": 1,
+        "boostStep": true
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 4,
+    "seed": 104419,
+    "complete": true,
+    "winnerRound": 12,
+    "podiumGap": 7,
+    "finished": [
+      {
+        "id": 1,
+        "round": 12,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 4,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104800,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 8,
+    "finished": [
+      {
+        "id": 5,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 28,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 8,
+        "round": 34,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104801,
+    "complete": true,
+    "winnerRound": 21,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 6,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 21,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 4,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104802,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 1,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 17,
+        "step": 2,
+        "boostStep": true
+      },
+      {
+        "id": 3,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 18,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 7,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104803,
+    "complete": true,
+    "winnerRound": 20,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 3,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104804,
+    "complete": true,
+    "winnerRound": 18,
+    "podiumGap": 10,
+    "finished": [
+      {
+        "id": 6,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 31,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 34,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 34,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 7,
+        "round": 45,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 45,
+        "step": 1,
+        "boostStep": true
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104805,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 1,
+        "round": 19,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 24,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 7,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 30,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104806,
+    "complete": true,
+    "winnerRound": 14,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 3,
+        "round": 14,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 5,
+        "round": 14,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 6,
+        "round": 15,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 22,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 4,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104807,
+    "complete": true,
+    "winnerRound": 22,
+    "podiumGap": 1,
+    "finished": [
+      {
+        "id": 7,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 22,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 1,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 23,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 2,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 32,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104808,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 5,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 21,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 7,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 31,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104809,
+    "complete": true,
+    "winnerRound": 16,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 6,
+        "round": 16,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 7,
+        "round": 17,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 1,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 22,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 5,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 24,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 8,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 27,
+        "step": 1,
+        "boostStep": true
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104810,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 2,
+        "round": 19,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 5,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 32,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104811,
+    "complete": true,
+    "winnerRound": 14,
+    "podiumGap": 4,
+    "finished": [
+      {
+        "id": 3,
+        "round": 14,
+        "step": 2,
+        "boostStep": true
+      },
+      {
+        "id": 8,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 18,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 2,
+        "round": 22,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 4,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 27,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 6,
+        "round": 30,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104812,
+    "complete": true,
+    "winnerRound": 19,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 6,
+        "round": 19,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 5,
+        "round": 20,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 4,
+        "round": 21,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 8,
+        "round": 23,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 7,
+        "round": 23,
+        "step": 2,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 26,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 3,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104813,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 7,
+    "finished": [
+      {
+        "id": 2,
+        "round": 15,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 1,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 22,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 5,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 32,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 33,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104814,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 8,
+    "finished": [
+      {
+        "id": 2,
+        "round": 15,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 3,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104815,
+    "complete": true,
+    "winnerRound": 15,
+    "podiumGap": 9,
+    "finished": [
+      {
+        "id": 4,
+        "round": 15,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 2,
+        "round": 19,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 6,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 26,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104816,
+    "complete": true,
+    "winnerRound": 17,
+    "podiumGap": 5,
+    "finished": [
+      {
+        "id": 5,
+        "round": 17,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 25,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 29,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 8,
+        "round": 32,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104817,
+    "complete": true,
+    "winnerRound": 21,
+    "podiumGap": 2,
+    "finished": [
+      {
+        "id": 7,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 22,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 24,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 32,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 33,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104818,
+    "complete": true,
+    "winnerRound": 21,
+    "podiumGap": 6,
+    "finished": [
+      {
+        "id": 7,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 21,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 5,
+        "round": 27,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 1,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 29,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 4,
+        "round": 31,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 33,
+        "step": 1,
+        "boostStep": false
+      }
+    ],
+    "dnf": []
+  },
+  {
+    "circuit": "ring",
+    "count": 8,
+    "seed": 104819,
+    "complete": true,
+    "winnerRound": 18,
+    "podiumGap": 3,
+    "finished": [
+      {
+        "id": 5,
+        "round": 18,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 2,
+        "round": 21,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 4,
+        "round": 21,
+        "step": 1,
+        "boostStep": true
+      },
+      {
+        "id": 1,
+        "round": 23,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 7,
+        "round": 28,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 3,
+        "round": 31,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 6,
+        "round": 31,
+        "step": 1,
+        "boostStep": false
+      },
+      {
+        "id": 8,
+        "round": 31,
+        "step": 1,
+        "boostStep": true
+      }
+    ],
+    "dnf": []
+  }
+]

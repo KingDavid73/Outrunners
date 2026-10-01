@@ -1,0 +1,655 @@
+{
+  "fixtures": [
+    "Head-on cars stop in shared impact hex, lose 2 hull each.",
+    "Head-on swapping cars stay in their original hexes.",
+    "Three-car pileup stays in impact hex, stops all three.",
+    "New entrant into a stopped two-car pileup damages/stops all three.",
+    "Successful draft closes one hex; free upshift adds no heat and resets next round.",
+    "Already adjacent: no free extra movement or shift reward.",
+    "Secret leader boost prevents drafting bonus; ordinary boost resolves in common extra substep."
+  ],
+  "groups": [
+    {
+      "name": "bounce-control",
+      "count": 2,
+      "races": 40,
+      "finished": 40,
+      "rounds": 19.325,
+      "steps": 30.15,
+      "heat": 4.677054454324834,
+      "damage": 1.75,
+      "wrecks": 0,
+      "overheats": 0,
+      "earlyTrailerWins": 25,
+      "trailerCaught": 35,
+      "wins": [
+        25,
+        16
+      ],
+      "events": {},
+      "actions": {
+        "pass": 2113,
+        "brake": 60,
+        "left": 26,
+        "straight": 27,
+        "right": 21,
+        "boost": 165
+      }
+    },
+    {
+      "name": "bounce-control",
+      "count": 4,
+      "races": 40,
+      "finished": 40,
+      "rounds": 17.325,
+      "steps": 27.35,
+      "heat": 4.577466552243075,
+      "damage": 2.375,
+      "wrecks": 0,
+      "overheats": 0.475,
+      "earlyTrailerWins": 0,
+      "trailerCaught": 2,
+      "wins": [
+        20,
+        10,
+        4,
+        6
+      ],
+      "events": {
+        "pileup": 1
+      },
+      "actions": {
+        "pass": 3690,
+        "brake": 237,
+        "left": 25,
+        "straight": 70,
+        "right": 55,
+        "boost": 299
+      }
+    },
+    {
+      "name": "bounce-control",
+      "count": 8,
+      "races": 40,
+      "finished": 40,
+      "rounds": 17.775,
+      "steps": 30.65,
+      "heat": 4.68479189861768,
+      "damage": 24.175,
+      "wrecks": 1.2,
+      "overheats": 3.475,
+      "earlyTrailerWins": 1,
+      "trailerCaught": 1,
+      "wins": [
+        7,
+        7,
+        0,
+        19,
+        2,
+        4,
+        2,
+        1
+      ],
+      "events": {
+        "pileup": 59,
+        "bounceOverlap": 23
+      },
+      "actions": {
+        "pass": 8207,
+        "brake": 720,
+        "left": 136,
+        "straight": 190,
+        "right": 100,
+        "boost": 455
+      }
+    },
+    {
+      "name": "stop-only",
+      "count": 2,
+      "races": 40,
+      "finished": 40,
+      "rounds": 19.325,
+      "steps": 30.15,
+      "heat": 4.677054454324834,
+      "damage": 1.75,
+      "wrecks": 0,
+      "overheats": 0,
+      "earlyTrailerWins": 25,
+      "trailerCaught": 35,
+      "wins": [
+        25,
+        16
+      ],
+      "events": {
+        "pileup": 0,
+        "bounceOverlap": 0
+      },
+      "actions": {
+        "pass": 2113,
+        "brake": 60,
+        "left": 26,
+        "straight": 27,
+        "right": 21,
+        "boost": 165
+      }
+    },
+    {
+      "name": "stop-only",
+      "count": 4,
+      "races": 40,
+      "finished": 40,
+      "rounds": 17.325,
+      "steps": 27.35,
+      "heat": 4.577466552243075,
+      "damage": 2.4,
+      "wrecks": 0,
+      "overheats": 0.5,
+      "earlyTrailerWins": 0,
+      "trailerCaught": 2,
+      "wins": [
+        20,
+        10,
+        4,
+        6
+      ],
+      "events": {
+        "pileup": 1,
+        "bounceOverlap": 0
+      },
+      "actions": {
+        "pass": 3689,
+        "brake": 238,
+        "left": 25,
+        "straight": 70,
+        "right": 55,
+        "boost": 299
+      }
+    },
+    {
+      "name": "stop-only",
+      "count": 8,
+      "races": 40,
+      "finished": 40,
+      "rounds": 17.775,
+      "steps": 29.4,
+      "heat": 4.733454652414851,
+      "damage": 23.025,
+      "wrecks": 1.075,
+      "overheats": 4.075,
+      "earlyTrailerWins": 0,
+      "trailerCaught": 1,
+      "wins": [
+        7,
+        6,
+        0,
+        20,
+        3,
+        3,
+        2,
+        1
+      ],
+      "events": {
+        "pileup": 51,
+        "bounceOverlap": 0
+      },
+      "actions": {
+        "pass": 7793,
+        "brake": 764,
+        "left": 144,
+        "straight": 189,
+        "right": 109,
+        "boost": 409
+      }
+    },
+    {
+      "name": "stop-draft",
+      "count": 2,
+      "races": 40,
+      "finished": 40,
+      "rounds": 18.875,
+      "steps": 29.7,
+      "heat": 4.608304454324834,
+      "damage": 1.6,
+      "wrecks": 0,
+      "overheats": 0.15,
+      "earlyTrailerWins": 25,
+      "trailerCaught": 35,
+      "wins": [
+        25,
+        16
+      ],
+      "events": {
+        "pileup": 0,
+        "bounceOverlap": 0,
+        "draftSuccess": 11
+      },
+      "actions": {
+        "pass": 2075,
+        "brake": 48,
+        "left": 26,
+        "straight": 27,
+        "right": 27,
+        "boost": 162,
+        "draft": 11
+      }
+    },
+    {
+      "name": "stop-draft",
+      "count": 4,
+      "races": 40,
+      "finished": 40,
+      "rounds": 17.075,
+      "steps": 27.6,
+      "heat": 4.475753909778078,
+      "damage": 3.35,
+      "wrecks": 0,
+      "overheats": 0.55,
+      "earlyTrailerWins": 0,
+      "trailerCaught": 4,
+      "wins": [
+        20,
+        12,
+        2,
+        6
+      ],
+      "events": {
+        "pileup": 1,
+        "bounceOverlap": 0,
+        "draftSuccess": 19,
+        "draftLeaderBoosting": 14,
+        "draftFizzle": 19
+      },
+      "actions": {
+        "pass": 3705,
+        "brake": 230,
+        "left": 25,
+        "straight": 66,
+        "right": 54,
+        "boost": 298,
+        "draft": 38
+      }
+    },
+    {
+      "name": "stop-draft",
+      "count": 8,
+      "races": 40,
+      "finished": 40,
+      "rounds": 18.25,
+      "steps": 29.675,
+      "heat": 4.765435563440555,
+      "damage": 22.775,
+      "wrecks": 0.95,
+      "overheats": 3.975,
+      "earlyTrailerWins": 1,
+      "trailerCaught": 2,
+      "wins": [
+        4,
+        8,
+        2,
+        14,
+        5,
+        6,
+        0,
+        3
+      ],
+      "events": {
+        "pileup": 36,
+        "bounceOverlap": 0,
+        "draftSuccess": 55,
+        "draftLeaderBoosting": 11,
+        "draftFizzle": 79
+      },
+      "actions": {
+        "pass": 7756,
+        "brake": 772,
+        "left": 153,
+        "straight": 208,
+        "right": 107,
+        "boost": 366,
+        "draft": 134
+      }
+    },
+    {
+      "name": "stop-draft-free-shift",
+      "count": 2,
+      "races": 40,
+      "finished": 40,
+      "rounds": 18.875,
+      "steps": 29.7,
+      "heat": 4.608304454324834,
+      "damage": 1.6,
+      "wrecks": 0,
+      "overheats": 0.15,
+      "earlyTrailerWins": 25,
+      "trailerCaught": 35,
+      "wins": [
+        25,
+        16
+      ],
+      "events": {
+        "pileup": 0,
+        "bounceOverlap": 0,
+        "draftSuccess": 11,
+        "draftLeaderBoosting": 0,
+        "draftFizzle": 0
+      },
+      "actions": {
+        "pass": 2075,
+        "brake": 48,
+        "left": 26,
+        "straight": 27,
+        "right": 27,
+        "boost": 162,
+        "draft": 11
+      }
+    },
+    {
+      "name": "stop-draft-free-shift",
+      "count": 4,
+      "races": 40,
+      "finished": 40,
+      "rounds": 16.85,
+      "steps": 27.675,
+      "heat": 4.462003920445428,
+      "damage": 3.25,
+      "wrecks": 0,
+      "overheats": 0.55,
+      "earlyTrailerWins": 0,
+      "trailerCaught": 4,
+      "wins": [
+        18,
+        14,
+        3,
+        5
+      ],
+      "events": {
+        "pileup": 1,
+        "bounceOverlap": 0,
+        "draftSuccess": 19,
+        "draftLeaderBoosting": 14,
+        "draftFizzle": 19,
+        "freeDraftShiftUsed": 10
+      },
+      "actions": {
+        "pass": 3718,
+        "brake": 232,
+        "left": 25,
+        "straight": 66,
+        "right": 54,
+        "boost": 295,
+        "draft": 38
+      }
+    },
+    {
+      "name": "stop-draft-free-shift",
+      "count": 8,
+      "races": 40,
+      "finished": 40,
+      "rounds": 18.3,
+      "steps": 30.35,
+      "heat": 4.757880469144273,
+      "damage": 22.825,
+      "wrecks": 0.975,
+      "overheats": 4.025,
+      "earlyTrailerWins": 1,
+      "trailerCaught": 2,
+      "wins": [
+        4,
+        8,
+        2,
+        14,
+        5,
+        6,
+        0,
+        3
+      ],
+      "events": {
+        "pileup": 35,
+        "bounceOverlap": 0,
+        "draftSuccess": 53,
+        "draftLeaderBoosting": 12,
+        "draftFizzle": 81,
+        "freeDraftShiftUsed": 17
+      },
+      "actions": {
+        "pass": 7965,
+        "brake": 785,
+        "left": 155,
+        "straight": 207,
+        "right": 110,
+        "boost": 356,
+        "draft": 134
+      }
+    }
+  ],
+  "assumptions": [
+    "40 identical seeds per ruleset and count; balanced bots, calibrated stagger, Sprint, two laps. Browser remains unchanged.",
+    "Draft is a separate secret action, zero heat, once per round; replaces other actions that step. Failed attempts consume the use. Ordinary Boost stays +1 extra hex costing 2 heat.",
+    "Draft eligibility checks after normal movement; granted drafts and ordinary boosts move simultaneously in the extra substep. Only moves exactly one hex to end directly behind a non-stopped, non-wrecked same-heading car; destination must be empty.",
+    "A successful draft earns at most one optional heat-free upshift at cleanup. It replaces the normal shift choice; recovery/forced downshift override it. Unused reward expires.",
+    "Bots take the reward at heat below 4, otherwise retain their cooling preference. They see only revealed opponent movement, not secret opponent actions.",
+    "A secretly boosting leader blocks draft movement; its secret action can invalidate the attempt. Simultaneous drafting chains grant the front car first, preventing a follower from receiving a bonus that would no longer put it immediately behind. This is provisional.",
+    "Severe cars cancel all remaining round movement and keep impact heading; no free recovery reorientation. Opposing swaps block in starting hexes.",
+    "Pileup means a connected group of three or more contacts. A new entrant can damage already stopped occupants again; merely staying together does not repeat damage.",
+    "Checkpoint crossing precedes crash damage, as in the existing engine; finish-on-crash precedence still needs a decision.",
+    "Ranks use full remaining oriented shortest command distance, ignoring heat/traffic. Equal initial distance is not equal bot skill or equal turn costs."
+  ],
+  "totalRaces": 480,
+  "examples": {
+    "pileup": {
+      "rules": "bounce-control",
+      "circuit": "sprint",
+      "count": 4,
+      "policy": "balanced",
+      "seed": 103407,
+      "type": "pileup",
+      "round": 8,
+      "step": 1,
+      "boostStep": true,
+      "before": [
+        {
+          "id": 1,
+          "name": "Car 1",
+          "color": "#54c7ff",
+          "q": -2,
+          "r": 0,
+          "facing": 4,
+          "gear": 1,
+          "heat": 6,
+          "hull": 5,
+          "plan": [
+            "R"
+          ],
+          "action": "brake",
+          "boostUsed": false,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 0,
+          "lap": 0,
+          "started": true,
+          "severeCrash": false
+        },
+        {
+          "id": 3,
+          "name": "Car 3",
+          "color": "#c4a0ff",
+          "q": -2,
+          "r": 1,
+          "facing": 4,
+          "gear": 1,
+          "heat": 6,
+          "hull": 5,
+          "plan": [
+            "R"
+          ],
+          "action": "boost",
+          "boostUsed": true,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 3,
+          "lap": 0,
+          "started": true,
+          "severeCrash": false
+        },
+        {
+          "id": 2,
+          "name": "Car 2",
+          "color": "#ff8667",
+          "q": -2,
+          "r": 0,
+          "facing": 4,
+          "gear": 1,
+          "heat": 6,
+          "hull": 4,
+          "plan": [
+            "R"
+          ],
+          "action": "brake",
+          "boostUsed": false,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 0,
+          "lap": 0,
+          "started": true,
+          "severeCrash": false
+        }
+      ],
+      "targets": [
+        {
+          "q": -2,
+          "r": 0,
+          "facing": 4
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "facing": 4
+        },
+        {
+          "q": -2,
+          "r": 0,
+          "facing": 4
+        }
+      ]
+    },
+    "bounceOverlap": {
+      "rules": "bounce-control",
+      "circuit": "sprint",
+      "count": 8,
+      "policy": "balanced",
+      "seed": 103803,
+      "type": "bounceOverlap",
+      "round": 3,
+      "step": 2,
+      "before": [
+        {
+          "id": 5,
+          "name": "Car 5",
+          "color": "#83dfab",
+          "q": 2,
+          "r": 0,
+          "facing": 1,
+          "gear": 3,
+          "heat": 6,
+          "hull": 2,
+          "plan": [
+            "F",
+            "R",
+            "F"
+          ],
+          "action": "pass",
+          "boostUsed": false,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 2,
+          "lap": 0,
+          "started": true,
+          "severeCrash": false
+        },
+        {
+          "id": 8,
+          "name": "Car 8",
+          "color": "#dbb58f",
+          "q": 2,
+          "r": -1,
+          "facing": 1,
+          "gear": 2,
+          "heat": 4,
+          "hull": 4,
+          "plan": [
+            "F",
+            "F"
+          ],
+          "action": "pass",
+          "boostUsed": false,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 1,
+          "lap": 0,
+          "started": true,
+          "severeCrash": false
+        }
+      ],
+      "targets": [
+        {
+          "q": 2,
+          "r": 0,
+          "facing": 1
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "facing": 1
+        }
+      ]
+    },
+    "draftSuccess": {
+      "rules": "stop-draft",
+      "circuit": "sprint",
+      "count": 2,
+      "policy": "balanced",
+      "seed": 103202,
+      "type": "draftSuccess",
+      "round": 3,
+      "step": 3,
+      "car": 1
+    },
+    "draftLeaderBoosting": {
+      "rules": "stop-draft",
+      "circuit": "sprint",
+      "count": 4,
+      "policy": "balanced",
+      "seed": 103400,
+      "type": "draftLeaderBoosting",
+      "round": 4,
+      "step": 2,
+      "car": 1
+    },
+    "draftFizzle": {
+      "rules": "stop-draft",
+      "circuit": "sprint",
+      "count": 4,
+      "policy": "balanced",
+      "seed": 103400,
+      "type": "draftFizzle",
+      "round": 4,
+      "step": 2,
+      "car": 1
+    },
+    "freeDraftShiftUsed": {
+      "rules": "stop-draft-free-shift",
+      "circuit": "sprint",
+      "count": 4,
+      "policy": "balanced",
+      "seed": 103400,
+      "type": "freeDraftShiftUsed",
+      "round": 5,
+      "car": 3
+    }
+  }
+}

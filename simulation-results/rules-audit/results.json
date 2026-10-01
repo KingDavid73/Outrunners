@@ -1,0 +1,301 @@
+{
+  "races": [
+    {
+      "circuit": "sprint",
+      "count": 2,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 17.05,
+      "podiumWithin2": null,
+      "podiumMean": null
+    },
+    {
+      "circuit": "sprint",
+      "count": 4,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 16.3,
+      "podiumWithin2": 2,
+      "podiumMean": 5.5
+    },
+    {
+      "circuit": "sprint",
+      "count": 8,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 16.95,
+      "podiumWithin2": 7,
+      "podiumMean": 3.4
+    },
+    {
+      "circuit": "ring",
+      "count": 2,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 19.9,
+      "podiumWithin2": null,
+      "podiumMean": null
+    },
+    {
+      "circuit": "ring",
+      "count": 4,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 18.55,
+      "podiumWithin2": 7,
+      "podiumMean": 5.6
+    },
+    {
+      "circuit": "ring",
+      "count": 8,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 17.75,
+      "podiumWithin2": 10,
+      "podiumMean": 4.05
+    }
+  ],
+  "events": {
+    "rub": 478,
+    "draftMovementOnly": 1555,
+    "lowSpeedContact": 645,
+    "exitAgreements": 890,
+    "tiedFinish": 65,
+    "extraMoveAfterStackEnds": 239,
+    "draftShiftEarned": 346,
+    "pileup": 75,
+    "fixturePersistentSharingNoNewDamage": 1,
+    "fixtureInvalidDraftAccepted": 1,
+    "fixtureSharedCarsSpeedUpNoFreshContact": 1
+  },
+  "examples": {
+    "rub": {
+      "circuit": "sprint",
+      "count": 2,
+      "seed": 104200,
+      "type": "rub",
+      "round": 2,
+      "step": 1,
+      "boostStep": true
+    },
+    "draftMovementOnly": {
+      "circuit": "sprint",
+      "count": 2,
+      "seed": 104200,
+      "type": "draftMovementOnly",
+      "round": 2,
+      "step": 1,
+      "car": 1
+    },
+    "lowSpeedContact": {
+      "circuit": "sprint",
+      "count": 2,
+      "seed": 104202,
+      "type": "lowSpeedContact",
+      "round": 8,
+      "step": 1,
+      "boostStep": true,
+      "cars": [
+        1,
+        2
+      ]
+    },
+    "exitAgreements": {
+      "round": 9,
+      "cars": [
+        {
+          "id": 2,
+          "command": "R"
+        },
+        {
+          "id": 1,
+          "command": "F"
+        }
+      ]
+    },
+    "tiedFinish": {
+      "circuit": "sprint",
+      "count": 2,
+      "seed": 104214,
+      "finish": {
+        "id": 2,
+        "round": 20,
+        "step": 1,
+        "boostStep": false
+      }
+    },
+    "extraMoveAfterStackEnds": {
+      "seed": 104400,
+      "round": 4
+    },
+    "draftShiftEarned": {
+      "circuit": "sprint",
+      "count": 4,
+      "seed": 104401,
+      "type": "draftShiftEarned",
+      "round": 25,
+      "step": 1,
+      "car": 3
+    },
+    "pileup": {
+      "circuit": "sprint",
+      "count": 8,
+      "seed": 104800,
+      "type": "pileup",
+      "round": 1,
+      "step": 1,
+      "boostStep": true,
+      "before": [
+        {
+          "id": 3,
+          "name": "Car 3",
+          "color": "#c4a0ff",
+          "q": 0,
+          "r": -2,
+          "facing": 0,
+          "gear": 3,
+          "heat": 0,
+          "hull": 5,
+          "plan": [
+            "R",
+            "L",
+            "F"
+          ],
+          "action": "pass",
+          "boostUsed": false,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 0,
+          "lap": 0,
+          "started": false
+        },
+        {
+          "id": 8,
+          "name": "Car 8",
+          "color": "#dbb58f",
+          "q": -1,
+          "r": -2,
+          "facing": 0,
+          "gear": 3,
+          "heat": 0,
+          "hull": 6,
+          "plan": [
+            "F",
+            "F",
+            "F"
+          ],
+          "action": "draft",
+          "boostUsed": false,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 0,
+          "lap": 0,
+          "started": false,
+          "draftUsed": true
+        },
+        {
+          "id": 4,
+          "name": "Car 4",
+          "color": "#f6d570",
+          "q": 0,
+          "r": -2,
+          "facing": 1,
+          "gear": 3,
+          "heat": 2,
+          "hull": 5,
+          "plan": [
+            "F",
+            "F",
+            "F"
+          ],
+          "action": "boost",
+          "boostUsed": true,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 0,
+          "lap": 0,
+          "started": false
+        }
+      ],
+      "targets": [
+        {
+          "q": 0,
+          "r": -2,
+          "facing": 0
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "facing": 0
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "facing": 1
+        }
+      ]
+    },
+    "fixturePersistentSharingNoNewDamage": {},
+    "fixtureInvalidDraftAccepted": {
+      "followerQ": 2,
+      "expectedNormalQ": 1
+    },
+    "fixtureSharedCarsSpeedUpNoFreshContact": {
+      "hulls": [
+        6,
+        6
+      ]
+    }
+  },
+  "failures": [],
+  "issues": [
+    {
+      "id": "contact-history",
+      "status": "rule decision",
+      "detail": "Gear-1 sharing followed by upshifting does not trigger fresh contact until separation/re-entry. Existing contact memory, rather than current speed alone, determines damage. Decide whether speed change itself counts as a new collision."
+    },
+    {
+      "id": "contact-groups",
+      "status": "rule decision",
+      "detail": "A connected chain of simultaneous collisions is treated as one pileup, even across different hexes. The all-gear-1 exemption checks the entire connected group. Need a physical definition of pileup versus separate two-car contacts."
+    },
+    {
+      "id": "finish-ties",
+      "status": "rule decision",
+      "detail": "Same movement substep produces a tied finish. No official tie-break or shared-podium policy exists. ID ordering in older reports is presentation only."
+    },
+    {
+      "id": "finish-and-wreck",
+      "status": "rule decision",
+      "detail": "Progress is recorded before collision damage; a car reaching the finish and wrecking in that substep can still finish. Establish the intended finish/collision order."
+    },
+    {
+      "id": "wall-versus-crash-recovery",
+      "status": "rule clarification",
+      "detail": "Wall stalls permit choosing a new heading at cleanup; severe car collisions preserve heading. Wreck repair restores hull/heat/gear next round. Explicitly document this distinction and repair timing."
+    },
+    {
+      "id": "draft-contract",
+      "status": "simulation implementation bug",
+      "detail": "Controller checks drafting range but engine actionAllowed only checks draft use. A deliberately ineligible draft receives extra movement if submitted directly. Tests normally filter this out. Validation belongs at the selection boundary, followed by locking the target."
+    },
+    {
+      "id": "draft-details",
+      "status": "rule clarification",
+      "detail": "Simulation assumes range 1–2 directly ahead, once per round, zero heat; multiple possible leaders need an explicit target choice. Normal collision cancels extra movement; shift reward is banked until cleanup and can be overridden by forced downshift/wreck repair. These details need rule text."
+    },
+    {
+      "id": "remaining-actions",
+      "status": "rule clarification",
+      "detail": "Cars with shorter stacks can still Boost or Draft while other cars continue revealing; when everyone has exhausted their stack there is no additional action window. Specify this timing."
+    },
+    {
+      "id": "post-podium",
+      "status": "not implemented in simulations",
+      "detail": "The agreed optional end after podium is not modeled: all remaining cars run until finish/cutoff. Progress ordering, tied remaining positions and consent procedure still need exact text."
+    }
+  ]
+}

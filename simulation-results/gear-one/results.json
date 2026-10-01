@@ -1,0 +1,296 @@
+{
+  "totalRaces": 240,
+  "fixtures": [
+    "Leader boosts away: Draft still moves one extra hex, no shift reward unless adjacency remains.",
+    "Leader stays in reach: extra movement and cleanup shift reward.",
+    "One-hex following gap: simultaneous boost/Draft can preserve adjacency and earn reward."
+  ],
+  "groups": [
+    {
+      "name": "stop-base",
+      "count": 2,
+      "races": 40,
+      "completed": 40,
+      "winnerRound": 19.25,
+      "meanSpread": 1.6,
+      "p90Spread": 3,
+      "maxSpread": 3,
+      "within2": 33,
+      "gaps": [
+        {
+          "from": 1,
+          "to": 2,
+          "mean": 1.6,
+          "p90": 3,
+          "max": 3
+        }
+      ],
+      "nonWreckedMeanGap": 0.8,
+      "wreckedCars": 0,
+      "wreckedCarsLast": 0,
+      "wreckedMeanGap": null,
+      "draftActivations": 0,
+      "shiftRewards": 0,
+      "freeShifts": 0
+    },
+    {
+      "name": "stop-base",
+      "count": 4,
+      "races": 40,
+      "completed": 40,
+      "winnerRound": 18.1,
+      "meanSpread": 6.125,
+      "p90Spread": 8,
+      "maxSpread": 11,
+      "within2": 2,
+      "gaps": [
+        {
+          "from": 1,
+          "to": 2,
+          "mean": 2.525,
+          "p90": 4,
+          "max": 5
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "mean": 2.25,
+          "p90": 4,
+          "max": 6
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "mean": 1.35,
+          "p90": 2,
+          "max": 5
+        }
+      ],
+      "nonWreckedMeanGap": 3.35625,
+      "wreckedCars": 0,
+      "wreckedCarsLast": 0,
+      "wreckedMeanGap": null,
+      "draftActivations": 0,
+      "shiftRewards": 0,
+      "freeShifts": 0
+    },
+    {
+      "name": "stop-base",
+      "count": 8,
+      "races": 40,
+      "completed": 40,
+      "winnerRound": 18.325,
+      "meanSpread": 9.175,
+      "p90Spread": 11,
+      "maxSpread": 13,
+      "within2": 0,
+      "gaps": [
+        {
+          "from": 1,
+          "to": 2,
+          "mean": 2.15,
+          "p90": 4,
+          "max": 5
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "mean": 1.65,
+          "p90": 3,
+          "max": 4
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "mean": 1.35,
+          "p90": 3,
+          "max": 4
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "mean": 0.975,
+          "p90": 2,
+          "max": 2
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "mean": 1.275,
+          "p90": 3,
+          "max": 4
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "mean": 0.9,
+          "p90": 2,
+          "max": 3
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "mean": 0.875,
+          "p90": 1,
+          "max": 3
+        }
+      ],
+      "nonWreckedMeanGap": 5.095709570957096,
+      "wreckedCars": 17,
+      "wreckedCarsLast": 7,
+      "wreckedMeanGap": 8.235294117647058,
+      "draftActivations": 0,
+      "shiftRewards": 0,
+      "freeShifts": 0
+    },
+    {
+      "name": "locked-draft",
+      "count": 2,
+      "races": 40,
+      "completed": 40,
+      "winnerRound": 17.9,
+      "meanSpread": 2.725,
+      "p90Spread": 6,
+      "maxSpread": 6,
+      "within2": 21,
+      "gaps": [
+        {
+          "from": 1,
+          "to": 2,
+          "mean": 2.725,
+          "p90": 6,
+          "max": 6
+        }
+      ],
+      "nonWreckedMeanGap": 1.3625,
+      "wreckedCars": 0,
+      "wreckedCarsLast": 0,
+      "wreckedMeanGap": null,
+      "draftActivations": 39,
+      "shiftRewards": 0,
+      "freeShifts": 0
+    },
+    {
+      "name": "locked-draft",
+      "count": 4,
+      "races": 40,
+      "completed": 39,
+      "winnerRound": 16.94871794871795,
+      "meanSpread": 6.230769230769231,
+      "p90Spread": 8,
+      "maxSpread": 9,
+      "within2": 0,
+      "gaps": [
+        {
+          "from": 1,
+          "to": 2,
+          "mean": 2.6153846153846154,
+          "p90": 5,
+          "max": 7
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "mean": 2.3076923076923075,
+          "p90": 5,
+          "max": 7
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "mean": 1.3076923076923077,
+          "p90": 4,
+          "max": 5
+        }
+      ],
+      "nonWreckedMeanGap": 3.450980392156863,
+      "wreckedCars": 3,
+      "wreckedCarsLast": 2,
+      "wreckedMeanGap": 3,
+      "draftActivations": 315,
+      "shiftRewards": 32,
+      "freeShifts": 8
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "races": 40,
+      "completed": 39,
+      "winnerRound": 17.58974358974359,
+      "meanSpread": 10.333333333333334,
+      "p90Spread": 15,
+      "maxSpread": 17,
+      "within2": 0,
+      "gaps": [
+        {
+          "from": 1,
+          "to": 2,
+          "mean": 2.1794871794871793,
+          "p90": 5,
+          "max": 6
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "mean": 1.7435897435897436,
+          "p90": 6,
+          "max": 9
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "mean": 1.435897435897436,
+          "p90": 5,
+          "max": 8
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "mean": 1.564102564102564,
+          "p90": 5,
+          "max": 9
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "mean": 1.3333333333333333,
+          "p90": 4,
+          "max": 5
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "mean": 1.0769230769230769,
+          "p90": 3,
+          "max": 5
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "mean": 1,
+          "p90": 3,
+          "max": 4
+        }
+      ],
+      "nonWreckedMeanGap": 4.5491329479768785,
+      "wreckedCars": 139,
+      "wreckedCarsLast": 35,
+      "wreckedMeanGap": 7.330935251798561,
+      "draftActivations": 1190,
+      "shiftRewards": 154,
+      "freeShifts": 54
+    }
+  ],
+  "assumptions": [
+    "40 paired seeds each: 2/4/8 cars, Sprint two laps, same calibrated stagger and balanced bot policy. Gear-1 harmless contact: true. No permanent browser changes.",
+    "Turn means one full movement-stack round. Finish timestamp includes round, reveal step and boost substep. Same-round gaps are zero rounds even if finishing in different reveals.",
+    "Draft activation: one or two hexes directly behind a non-stopped, non-wrecked same-heading car at selection. The target car is locked. That is an explicit range assumption.",
+    "Valid Draft grants one extra forward hex after normal movement, simultaneous with Boost, without rechecking the target. Walls/crashes still cancel movement normally. Free shift requires adjacency behind the original target after movement.",
+    "Draft costs zero heat, once per round, replaces other actions that step. Free upshift replaces normal cleanup choice and cannot override forced downshift or recovery. Bots prefer cooling at heat 4+.",
+    "Severe contact stops cars in impact hexes; head-on swaps block in original hexes. New entrants can damage pileup occupants again. Bouncing remains excluded from the base model.",
+    "Existing next-round full-hull/zero-heat/gear-1 wreck repair remains. Wrecked cars are not artificially assigned last place; their actual finishes are measured.",
+    "Cars leave the track immediately upon finishing; unfinished cars continue racing with reduced traffic. This measures actual continuation, not an ETA extrapolation with the original full field.",
+    "150-round cutoff; incomplete fields excluded from complete-field gap means and counts but DNFs/seeds logged. This can hide the worst gaps if many fields are incomplete.",
+    "Wreck-last comparisons use exact finish timestamps for ties. Table place slots break ties by ID only for presentation. None of these results assumes future upgrades."
+  ]
+}

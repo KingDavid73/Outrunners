@@ -1,0 +1,9 @@
+[
+  "Exerted second downshift: two heat upfront, two cooling once",
+  "Double downshift into gear 1 resets heat",
+  "Exertion can overheat before cooling; forced shift overrides choice",
+  "Cannot double downshift below gear 3",
+  "Cannot Swerve at maximum before a later cleanup downshift",
+  "Draft locks selection before another action wrecks its target",
+  "Action heat precedes Swerve effect when exertion wrecks the car"
+]

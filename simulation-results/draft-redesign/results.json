@@ -1,0 +1,293 @@
+{
+  "races": [
+    {
+      "circuit": "sprint",
+      "count": 2,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 17.15,
+      "podiumWithin2": null,
+      "podiumMean": null
+    },
+    {
+      "circuit": "sprint",
+      "count": 4,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 17,
+      "podiumWithin2": 2,
+      "podiumMean": 6.2
+    },
+    {
+      "circuit": "sprint",
+      "count": 8,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 17.55,
+      "podiumWithin2": 4,
+      "podiumMean": 4.1
+    },
+    {
+      "circuit": "ring",
+      "count": 2,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 20.95,
+      "podiumWithin2": null,
+      "podiumMean": null
+    },
+    {
+      "circuit": "ring",
+      "count": 4,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 19.35,
+      "podiumWithin2": 9,
+      "podiumMean": 5.25
+    },
+    {
+      "circuit": "ring",
+      "count": 8,
+      "completed": 20,
+      "races": 20,
+      "winnerMean": 19.05,
+      "podiumWithin2": 9,
+      "podiumMean": 3.4
+    }
+  ],
+  "events": {
+    "draftCommitted": 1745,
+    "draftGap1": 1096,
+    "draftMovementOnly": 1532,
+    "lowSpeedContact": 504,
+    "exitAgreements": 673,
+    "rub": 391,
+    "extraMoveAfterStackEnds": 219,
+    "draftGap2": 491,
+    "draftGap3": 158,
+    "draftShiftEarned": 213,
+    "tiedFinish": 74,
+    "pileup": 49
+  },
+  "examples": {
+    "draftCommitted": {
+      "circuit": "sprint",
+      "count": 2,
+      "seed": 104200,
+      "type": "draftCommitted",
+      "round": 2,
+      "car": 1,
+      "id": 2,
+      "gap": 1,
+      "side": "L"
+    },
+    "draftGap1": {
+      "circuit": "sprint",
+      "count": 2,
+      "seed": 104200,
+      "type": "draftCommitted",
+      "round": 2,
+      "car": 1,
+      "id": 2,
+      "gap": 1,
+      "side": "L"
+    },
+    "draftMovementOnly": {
+      "circuit": "sprint",
+      "count": 2,
+      "seed": 104200,
+      "type": "draftMovementOnly",
+      "round": 2,
+      "step": 1,
+      "car": 1
+    },
+    "lowSpeedContact": {
+      "circuit": "sprint",
+      "count": 2,
+      "seed": 104202,
+      "type": "lowSpeedContact",
+      "round": 9,
+      "step": 1,
+      "boostStep": true,
+      "cars": [
+        1,
+        2
+      ]
+    },
+    "exitAgreements": {
+      "round": 10,
+      "cars": [
+        {
+          "id": 1,
+          "command": "F"
+        },
+        {
+          "id": 2,
+          "command": "F"
+        }
+      ]
+    },
+    "rub": {
+      "circuit": "sprint",
+      "count": 2,
+      "seed": 104203,
+      "type": "rub",
+      "round": 4,
+      "step": 1,
+      "boostStep": true
+    },
+    "extraMoveAfterStackEnds": {
+      "seed": 104206,
+      "round": 5
+    },
+    "draftGap2": {
+      "circuit": "sprint",
+      "count": 4,
+      "seed": 104400,
+      "type": "draftCommitted",
+      "round": 2,
+      "car": 3,
+      "id": 1,
+      "gap": 2,
+      "side": "L"
+    },
+    "draftGap3": {
+      "circuit": "sprint",
+      "count": 4,
+      "seed": 104400,
+      "type": "draftCommitted",
+      "round": 2,
+      "car": 2,
+      "id": 4,
+      "gap": 3,
+      "side": "L"
+    },
+    "draftShiftEarned": {
+      "circuit": "sprint",
+      "count": 4,
+      "seed": 104404,
+      "type": "draftShiftEarned",
+      "round": 4,
+      "step": 2,
+      "car": 1
+    },
+    "tiedFinish": {
+      "circuit": "sprint",
+      "count": 4,
+      "seed": 104412,
+      "finish": {
+        "id": 2,
+        "round": 25,
+        "step": 1,
+        "extraIndex": 0,
+        "boostStep": false
+      }
+    },
+    "pileup": {
+      "circuit": "sprint",
+      "count": 8,
+      "seed": 104800,
+      "type": "pileup",
+      "round": 1,
+      "step": 1,
+      "boostStep": true,
+      "before": [
+        {
+          "id": 3,
+          "name": "Car 3",
+          "color": "#c4a0ff",
+          "q": 0,
+          "r": -2,
+          "facing": 0,
+          "gear": 3,
+          "heat": 0,
+          "hull": 5,
+          "plan": [
+            "R",
+            "L",
+            "F"
+          ],
+          "action": "pass",
+          "boostUsed": false,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 0,
+          "lap": 0,
+          "started": false,
+          "draftSide": "L"
+        },
+        {
+          "id": 7,
+          "name": "Car 7",
+          "color": "#b7d9ed",
+          "q": 0,
+          "r": -3,
+          "facing": 0,
+          "gear": 3,
+          "heat": 0,
+          "hull": 6,
+          "plan": [
+            "F",
+            "R",
+            "L"
+          ],
+          "action": "draft",
+          "boostUsed": false,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 0,
+          "lap": 0,
+          "started": false,
+          "draftSide": "R",
+          "draftUsed": true
+        },
+        {
+          "id": 4,
+          "name": "Car 4",
+          "color": "#f6d570",
+          "q": 0,
+          "r": -2,
+          "facing": 1,
+          "gear": 3,
+          "heat": 2,
+          "hull": 5,
+          "plan": [
+            "F",
+            "F",
+            "F"
+          ],
+          "action": "boost",
+          "boostUsed": true,
+          "stalled": false,
+          "wrecked": false,
+          "forcedDownshift": false,
+          "checkpoint": 0,
+          "lap": 0,
+          "started": false,
+          "draftSide": "L"
+        }
+      ],
+      "targets": [
+        {
+          "q": 0,
+          "r": -2,
+          "facing": 0
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "facing": 0
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "facing": 1
+        }
+      ]
+    }
+  },
+  "failures": [],
+  "issues": []
+}

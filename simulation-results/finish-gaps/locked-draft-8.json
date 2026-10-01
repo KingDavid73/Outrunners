@@ -1,0 +1,4227 @@
+{
+  "summary": {
+    "name": "locked-draft",
+    "count": 8,
+    "races": 40,
+    "completed": 38,
+    "winnerRound": 17.5,
+    "meanSpread": 11.736842105263158,
+    "p90Spread": 16,
+    "maxSpread": 28,
+    "within2": 0,
+    "gaps": [
+      {
+        "from": 1,
+        "to": 2,
+        "mean": 2.3421052631578947,
+        "p90": 5,
+        "max": 8
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "mean": 1.6842105263157894,
+        "p90": 4,
+        "max": 9
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "mean": 1.6842105263157894,
+        "p90": 5,
+        "max": 8
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "mean": 1.4473684210526316,
+        "p90": 4,
+        "max": 7
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "mean": 1.736842105263158,
+        "p90": 4,
+        "max": 9
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "mean": 1.868421052631579,
+        "p90": 4,
+        "max": 14
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "mean": 0.9736842105263158,
+        "p90": 3,
+        "max": 8
+      }
+    ],
+    "nonWreckedMeanGap": 3.112676056338028,
+    "wreckedCars": 233,
+    "wreckedCarsLast": 56,
+    "wreckedMeanGap": 7.309012875536481,
+    "draftActivations": 1277,
+    "shiftRewards": 183,
+    "freeShifts": 62
+  },
+  "races": [
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104800,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 6,
+          "round": 13,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 29,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 20,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 43,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 48,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        5,
+        0,
+        1,
+        1,
+        3,
+        3,
+        0
+      ],
+      "spread": 13,
+      "wrecks": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 2,
+        "5": 1,
+        "6": 0,
+        "7": 1,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 32,
+      "shiftRewards": 3,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104801,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 4,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 31,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 51,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 37,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 57,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 38,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 58,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 38,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 58,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        1,
+        7,
+        6,
+        1,
+        0
+      ],
+      "spread": 15,
+      "wrecks": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "5": 3,
+        "6": 1,
+        "7": 1,
+        "8": 3
+      },
+      "dnf": [],
+      "draftActivations": 28,
+      "shiftRewards": 2,
+      "freeShifts": 0
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104802,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 1,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 35,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 45,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 48,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 30,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 30,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 30,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        3,
+        1,
+        1,
+        3,
+        3,
+        0,
+        0
+      ],
+      "spread": 11,
+      "wrecks": {
+        "1": 0,
+        "2": 1,
+        "3": 3,
+        "4": 1,
+        "5": 2,
+        "6": 1,
+        "7": 1,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 31,
+      "shiftRewards": 9,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104803,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 2,
+          "round": 16,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 28,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 16,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 28,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 30,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 32,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 30,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 42,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        2,
+        2,
+        5,
+        0,
+        2,
+        3
+      ],
+      "spread": 14,
+      "wrecks": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 22,
+      "shiftRewards": 2,
+      "freeShifts": 0
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104804,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 4,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 32,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 52,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 33,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 53,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 34,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 54,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        3,
+        1,
+        1,
+        0,
+        9,
+        1,
+        1
+      ],
+      "spread": 16,
+      "wrecks": {
+        "1": 1,
+        "2": 3,
+        "3": 2,
+        "4": 0,
+        "5": 3,
+        "6": 1,
+        "7": 2,
+        "8": 1
+      },
+      "dnf": [],
+      "draftActivations": 28,
+      "shiftRewards": 2,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104805,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 5,
+          "round": 17,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 35,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 21,
+          "step": 2,
+          "boostStep": true,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 52,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 33,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 61,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 37,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 65,
+          "wrecks": 4,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 37,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 65,
+          "wrecks": 4,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 45,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 73,
+          "wrecks": 4,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        4,
+        6,
+        1,
+        5,
+        4,
+        0,
+        8
+      ],
+      "spread": 28,
+      "wrecks": {
+        "1": 3,
+        "2": 2,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 4,
+        "7": 4,
+        "8": 4
+      },
+      "dnf": [],
+      "draftActivations": 28,
+      "shiftRewards": 4,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104806,
+      "complete": false,
+      "finishes": [
+        {
+          "id": 3,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 34,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 34,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        4,
+        1
+      ],
+      "spread": null,
+      "wrecks": {
+        "1": 14,
+        "2": 1,
+        "3": 0,
+        "4": 14,
+        "5": 0,
+        "6": 13,
+        "7": 1,
+        "8": 13
+      },
+      "dnf": [
+        {
+          "id": 1,
+          "wrecks": 14,
+          "q": 2,
+          "r": -1,
+          "gear": 1,
+          "heat": 6,
+          "hull": 6
+        },
+        {
+          "id": 4,
+          "wrecks": 14,
+          "q": 2,
+          "r": -1,
+          "gear": 1,
+          "heat": 6,
+          "hull": 6
+        },
+        {
+          "id": 6,
+          "wrecks": 13,
+          "q": 2,
+          "r": -1,
+          "gear": 1,
+          "heat": 6,
+          "hull": 6
+        },
+        {
+          "id": 8,
+          "wrecks": 13,
+          "q": 2,
+          "r": -1,
+          "gear": 1,
+          "heat": 6,
+          "hull": 6
+        }
+      ],
+      "draftActivations": 30,
+      "shiftRewards": 2,
+      "freeShifts": 0
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104807,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 2,
+          "round": 15,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 30,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 45,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 45,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 47,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 47,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 48,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        8,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1
+      ],
+      "spread": 13,
+      "wrecks": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 0,
+        "6": 0,
+        "7": 1,
+        "8": 1
+      },
+      "dnf": [],
+      "draftActivations": 29,
+      "shiftRewards": 5,
+      "freeShifts": 4
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104808,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 4,
+          "round": 17,
+          "step": 2,
+          "boostStep": true,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 47,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 22,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 48,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 55,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 55,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 56,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 31,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 60,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 34,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 63,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        5,
+        0,
+        4,
+        0,
+        1,
+        4,
+        3
+      ],
+      "spread": 17,
+      "wrecks": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1,
+        "5": 1,
+        "6": 2,
+        "7": 2,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 34,
+      "shiftRewards": 2,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104809,
+      "complete": false,
+      "finishes": [
+        {
+          "id": 3,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 24,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 42,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        4,
+        1,
+        1
+      ],
+      "spread": null,
+      "wrecks": {
+        "1": 1,
+        "2": 15,
+        "3": 0,
+        "4": 1,
+        "5": 15,
+        "6": 1,
+        "7": 15,
+        "8": 15
+      },
+      "dnf": [
+        {
+          "id": 2,
+          "wrecks": 15,
+          "q": -1,
+          "r": 2,
+          "gear": 1,
+          "heat": 5,
+          "hull": 6
+        },
+        {
+          "id": 5,
+          "wrecks": 15,
+          "q": -1,
+          "r": 2,
+          "gear": 1,
+          "heat": 5,
+          "hull": 6
+        },
+        {
+          "id": 7,
+          "wrecks": 15,
+          "q": -1,
+          "r": 2,
+          "gear": 1,
+          "heat": 5,
+          "hull": 6
+        },
+        {
+          "id": 8,
+          "wrecks": 15,
+          "q": -1,
+          "r": 2,
+          "gear": 1,
+          "heat": 5,
+          "hull": 6
+        }
+      ],
+      "draftActivations": 17,
+      "shiftRewards": 4,
+      "freeShifts": 3
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104810,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 6,
+          "round": 24,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 49,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 55,
+          "wrecks": 4,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 55,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 27,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 56,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 27,
+          "step": 2,
+          "boostStep": true,
+          "movementStep": 56,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 31,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 60,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 31,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 60,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 32,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 61,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1
+      ],
+      "spread": 8,
+      "wrecks": {
+        "1": 2,
+        "2": 4,
+        "3": 3,
+        "4": 2,
+        "5": 3,
+        "6": 2,
+        "7": 3,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 39,
+      "shiftRewards": 6,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104811,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 2,
+          "round": 15,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 29,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 34,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 44,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 45,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 29,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 50,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 29,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 50,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        3,
+        4,
+        0,
+        1,
+        1,
+        5,
+        0
+      ],
+      "spread": 14,
+      "wrecks": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 1,
+        "6": 2,
+        "7": 1,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 27,
+      "shiftRewards": 4,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104812,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 3,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 36,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        2,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3
+      ],
+      "spread": 7,
+      "wrecks": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 0,
+        "7": 1,
+        "8": 1
+      },
+      "dnf": [],
+      "draftActivations": 39,
+      "shiftRewards": 9,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104813,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 2,
+          "round": 15,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 30,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 36,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 23,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 42,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 48,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 29,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 50,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        4,
+        4,
+        0,
+        4,
+        1,
+        0,
+        1
+      ],
+      "spread": 14,
+      "wrecks": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 2,
+        "6": 1,
+        "7": 2,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 35,
+      "shiftRewards": 5,
+      "freeShifts": 0
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104814,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 8,
+          "round": 16,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 29,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 31,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 31,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 42,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 29,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 46,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 29,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 46,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 30,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 47,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        2,
+        0,
+        6,
+        1,
+        4,
+        0,
+        1
+      ],
+      "spread": 14,
+      "wrecks": {
+        "1": 2,
+        "2": 3,
+        "3": 1,
+        "4": 0,
+        "5": 1,
+        "6": 2,
+        "7": 0,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 31,
+      "shiftRewards": 3,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104815,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 8,
+          "round": 16,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 29,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 36,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 36,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        4,
+        0,
+        3,
+        0,
+        2,
+        1,
+        2
+      ],
+      "spread": 12,
+      "wrecks": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 1,
+        "7": 0,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 22,
+      "shiftRewards": 7,
+      "freeShifts": 3
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104816,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 6,
+          "round": 15,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 20,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 50,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 54,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 22,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 55,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 59,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 59,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 60,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        5,
+        1,
+        1,
+        0,
+        4,
+        0,
+        1
+      ],
+      "spread": 12,
+      "wrecks": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 3,
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 38,
+      "shiftRewards": 5,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104817,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 8,
+          "round": 17,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 28,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 34,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 24,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 37,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        3,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1
+      ],
+      "spread": 8,
+      "wrecks": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 33,
+      "shiftRewards": 2,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104818,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 8,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 30,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 32,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 35,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 31,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 44,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 31,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 44,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        1,
+        2,
+        2,
+        0,
+        3,
+        4,
+        0
+      ],
+      "spread": 12,
+      "wrecks": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 1,
+        "6": 2,
+        "7": 1,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 30,
+      "shiftRewards": 4,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104819,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 8,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 31,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 46,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 46,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 47,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 32,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 32,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        1,
+        0,
+        8,
+        0,
+        1,
+        4,
+        0
+      ],
+      "spread": 14,
+      "wrecks": {
+        "1": 1,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 1,
+        "6": 2,
+        "7": 2,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 27,
+      "shiftRewards": 3,
+      "freeShifts": 3
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104820,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 6,
+          "round": 20,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 47,
+          "wrecks": 4,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 47,
+          "wrecks": 4,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        4,
+        0
+      ],
+      "spread": 7,
+      "wrecks": {
+        "1": 2,
+        "2": 1,
+        "3": 4,
+        "4": 4,
+        "5": 2,
+        "6": 2,
+        "7": 1,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 43,
+      "shiftRewards": 6,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104821,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 8,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 29,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 34,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 34,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        3,
+        0,
+        3,
+        0,
+        1,
+        1,
+        0
+      ],
+      "spread": 8,
+      "wrecks": {
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 35,
+      "shiftRewards": 4,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104822,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 8,
+          "round": 17,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 26,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 28,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 28,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 29,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 31,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        2,
+        0,
+        1,
+        2,
+        5,
+        1,
+        0
+      ],
+      "spread": 11,
+      "wrecks": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 0,
+        "5": 0,
+        "6": 1,
+        "7": 0,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 30,
+      "shiftRewards": 5,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104823,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 1,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 34,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 36,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 29,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 50,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 31,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 52,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 31,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 52,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        1,
+        2,
+        7,
+        0,
+        1,
+        2,
+        0
+      ],
+      "spread": 13,
+      "wrecks": {
+        "1": 0,
+        "2": 3,
+        "3": 3,
+        "4": 0,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 1
+      },
+      "dnf": [],
+      "draftActivations": 23,
+      "shiftRewards": 3,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104824,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 6,
+          "round": 14,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 34,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 42,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 44,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 45,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 46,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 51,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        5,
+        0
+      ],
+      "spread": 14,
+      "wrecks": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1
+      },
+      "dnf": [],
+      "draftActivations": 34,
+      "shiftRewards": 7,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104825,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 1,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 30,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 30,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 35,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 29,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        3,
+        0,
+        2,
+        2,
+        0,
+        4
+      ],
+      "spread": 11,
+      "wrecks": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 1,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 28,
+      "shiftRewards": 5,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104826,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 6,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 36,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 36,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 42,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        3,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "spread": 7,
+      "wrecks": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 0,
+        "7": 1,
+        "8": 1
+      },
+      "dnf": [],
+      "draftActivations": 35,
+      "shiftRewards": 2,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104827,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 4,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 18,
+          "step": 2,
+          "boostStep": true,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 47,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 47,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 48,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        3,
+        4,
+        0,
+        1
+      ],
+      "spread": 8,
+      "wrecks": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 1,
+        "6": 1,
+        "7": 0,
+        "8": 1
+      },
+      "dnf": [],
+      "draftActivations": 40,
+      "shiftRewards": 11,
+      "freeShifts": 3
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104828,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 5,
+          "round": 16,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 42,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 24,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 24,
+          "step": 2,
+          "boostStep": true,
+          "movementStep": 43,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 47,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        4,
+        1,
+        0,
+        3,
+        0,
+        0,
+        4
+      ],
+      "spread": 12,
+      "wrecks": {
+        "1": 2,
+        "2": 1,
+        "3": 0,
+        "4": 1,
+        "5": 0,
+        "6": 2,
+        "7": 1,
+        "8": 1
+      },
+      "dnf": [],
+      "draftActivations": 28,
+      "shiftRewards": 3,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104829,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 4,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 31,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 31,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 33,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        2,
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      "spread": 8,
+      "wrecks": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 0,
+        "5": 0,
+        "6": 2,
+        "7": 0,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 24,
+      "shiftRewards": 2,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104830,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 5,
+          "round": 13,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 24,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 17,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 29,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 31,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 40,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        4,
+        2,
+        5,
+        0,
+        0,
+        3,
+        0
+      ],
+      "spread": 14,
+      "wrecks": {
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 0,
+        "5": 0,
+        "6": 1,
+        "7": 1,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 30,
+      "shiftRewards": 4,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104831,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 2,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 42,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 42,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 48,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 48,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 27,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 50,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        1,
+        0
+      ],
+      "spread": 6,
+      "wrecks": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 2,
+        "6": 1,
+        "7": 2,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 34,
+      "shiftRewards": 2,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104832,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 2,
+          "round": 13,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 32,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 16,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 54,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 54,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 56,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 56,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 41,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 70,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 41,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 70,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        3,
+        9,
+        0,
+        2,
+        0,
+        14,
+        0
+      ],
+      "spread": 28,
+      "wrecks": {
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 2,
+        "6": 1,
+        "7": 1,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 24,
+      "shiftRewards": 2,
+      "freeShifts": 2
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104833,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 7,
+          "round": 14,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 32,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 41,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 45,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 46,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 46,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        4,
+        0,
+        4,
+        1,
+        0,
+        3,
+        0
+      ],
+      "spread": 12,
+      "wrecks": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 0,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 37,
+      "shiftRewards": 8,
+      "freeShifts": 4
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104834,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 4,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 44,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 44,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 52,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 52,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 25,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 53,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 26,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 54,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 56,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 56,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        4,
+        0,
+        0,
+        1,
+        2,
+        0
+      ],
+      "spread": 7,
+      "wrecks": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 0,
+        "5": 1,
+        "6": 2,
+        "7": 2,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 44,
+      "shiftRewards": 9,
+      "freeShifts": 3
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104835,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 2,
+          "round": 16,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 29,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 17,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 31,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 17,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 31,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 21,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 36,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 21,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 36,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 21,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 36,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 22,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        1,
+        0,
+        4,
+        0,
+        0,
+        1,
+        0
+      ],
+      "spread": 6,
+      "wrecks": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 1,
+        "5": 2,
+        "6": 1,
+        "7": 1,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 33,
+      "shiftRewards": 6,
+      "freeShifts": 0
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104836,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 7,
+          "round": 14,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 32,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 16,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 34,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 19,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 20,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 38,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 21,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        2,
+        3,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "spread": 7,
+      "wrecks": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1
+      },
+      "dnf": [],
+      "draftActivations": 39,
+      "shiftRewards": 5,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104837,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 4,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 45,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 25,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 45,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 27,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 48,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 27,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 48,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 27,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 48,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 28,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "spread": 3,
+      "wrecks": {
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 2,
+        "5": 2,
+        "6": 3,
+        "7": 3,
+        "8": 3
+      },
+      "dnf": [],
+      "draftActivations": 38,
+      "shiftRewards": 5,
+      "freeShifts": 0
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104838,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 4,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 35,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 23,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 35,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 39,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 28,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 43,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 28,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 44,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 28,
+          "step": 2,
+          "boostStep": false,
+          "movementStep": 44,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 29,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 45,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 8,
+          "round": 29,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 45,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        0,
+        3,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      "spread": 6,
+      "wrecks": {
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "8": 2
+      },
+      "dnf": [],
+      "draftActivations": 38,
+      "shiftRewards": 6,
+      "freeShifts": 1
+    },
+    {
+      "name": "locked-draft",
+      "count": 8,
+      "seed": 104839,
+      "complete": true,
+      "finishes": [
+        {
+          "id": 8,
+          "round": 14,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 28,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 4,
+          "round": 18,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 37,
+          "wrecks": 0,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 6,
+          "round": 24,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 48,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 3,
+          "round": 25,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 49,
+          "wrecks": 1,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 7,
+          "round": 25,
+          "step": 1,
+          "boostStep": true,
+          "movementStep": 49,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 2,
+          "round": 26,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 50,
+          "wrecks": 2,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 5,
+          "round": 29,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 53,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        },
+        {
+          "id": 1,
+          "round": 30,
+          "step": 1,
+          "boostStep": false,
+          "movementStep": 54,
+          "wrecks": 3,
+          "wreckedAtFinish": false
+        }
+      ],
+      "gaps": [
+        4,
+        6,
+        1,
+        0,
+        1,
+        3,
+        1
+      ],
+      "spread": 16,
+      "wrecks": {
+        "1": 3,
+        "2": 2,
+        "3": 1,
+        "4": 0,
+        "5": 3,
+        "6": 1,
+        "7": 3,
+        "8": 0
+      },
+      "dnf": [],
+      "draftActivations": 40,
+      "shiftRewards": 5,
+      "freeShifts": 2
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Outrunners â€” racing loop prototype
 
+Current physical playtest rules: [RULEBOOK.md](RULEBOOK.md). The browser below still uses the older loop; final experiments and recommended rules are documented separately.
+
 Run `npm start`, then open http://127.0.0.1:4173. Requires Node.js; there are no dependencies to install. Run `npm test` for the movement-engine checks.
 
 ## Playing alone with multiple cars
@@ -25,6 +27,14 @@ The **?** button contains the full prototype rules. **Undo step** restores an ea
 
 ## Scope
 
-All players are controlled in one browser by one person. This is a gameplay test, not network multiplayer. It has a fixed hex circuit and identical cars; no custom builds, weapons, random events, track editor, or saved games yet. Reloading resets the race.
+All players are controlled in one browser by one person. This is a gameplay test, not network multiplayer. It has two selectable hex circuits and identical cars; no custom builds, weapons, random events, track editor, or saved games yet. Reloading resets the race.
 
 `engine.js` holds deterministic rules separately from the interface in `app.js`, so changes to timing, heat, movement, or contact can be tested without redesigning the screen. `PROJECT_CONTEXT.md` retains the old conversation's direction, and `GAMEPLAY_FRAMEWORK.md` records the broader proposed experiments.
+
+## Circuit and state experiments
+
+Choose the original Hex ring or the Sprint ring, then New race. Sprint has roughly half the distance around the middle of the road (radius 3.5 versus 7), with four road lanes instead of five. The default is Sprint with one lap for quick playtests; laps remain configurable from 1–3.
+
+The selected-car inspector shows coordinates, heading, lap/checkpoint progress, boost availability, recovery status, and other cars' hex distances. Ahead and behind are 60-degree cones relative to the observing car's heading; side covers the other four directional sectors. Adjacent means exactly one hex away; overlapping is reported separately. Other cars' headings are retained too. These are derived from actual positions, not race ranking.
+
+Start, checkpoint, and completed-lap crossing events are recorded for the latest resolved step and logged in Race notes. Boost substeps can each cross a gate. Events do not trigger abilities or grant rewards. Five seconds per complete planning/resolution round is the working fictional timescale; it does not impose a real-time timer.

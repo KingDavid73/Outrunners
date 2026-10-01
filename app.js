@@ -1,12 +1,13 @@
-import { createRace, clone, RULES, COLORS, COMMANDS, DIRECTIONS, key, same, road, position, hexDistance,
+import { createRace, CIRCUITS, carState, clone, RULES, COLORS, COMMANDS, DIRECTIONS, key, same, road, position, hexDistance,
   destination, intent, canMove, planReady, predictedConflicts, actionAllowed, submitPlans, resolveTick, nextRound, legalFacings } from './engine.js';
 
 const $ = id => document.getElementById(id);
 const svgNS = 'http://www.w3.org/2000/svg';
-const SIZE = 23, ORIGIN = { x: 440, y: 380 };
+let SIZE = 23;
+const ORIGIN = { x: 440, y: 380 };
 const glyph = { L: '↖', F: '↑', R: '↗' };
 const directionNames = ['East →', 'Southeast ↘', 'Southwest ↙', 'West ←', 'Northwest ↖', 'Northeast ↗'];
-let race = createRace(), selected = 1, busy = false, shifts = {}, facings = {}, history = [];
+let race = createRace(4, 1, 'sprint'), selected = 1, busy = false, shifts = {}, facings = {}, history = [];
 let animationFrame = null, running = false;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -19,9 +20,12 @@ const polygon = (car, cls, color) => `<polygon class="${cls}" points="${hex(car)
 const pathLine = (a, b, cls, color) => { const p = point(a), q = point(b); return `<line class="${cls}" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="${color}"/>`; };
 
 function buildTrack() {
+  const track = CIRCUITS[race.circuit];
+  SIZE = race.circuit === 'sprint' ? 38 : 23;
+  $('track-name').textContent = track.name;
   let cells = '';
   for (let q = -10; q <= 10; q++) for (let r = -10; r <= 10; r++) {
-    if (hexDistance(q, r) <= 10 && hexDistance(q, r) >= 4) cells += polygon({ q, r }, road(q, r) ? 'cell' : 'offroad');
+    if (hexDistance(q, r) <= track.outer + 1 && hexDistance(q, r) >= track.inner - 1) cells += polygon({ q, r }, road(q, r, race.circuit) ? 'cell' : 'offroad');
   }
   $('track').innerHTML = `<defs><pattern id="finish-pattern" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#b6c6d0"/><path d="M0 0H6V6H0ZM6 6H12V12H6Z" fill="#18252d"/></pattern></defs>
     <g>${cells}</g><g aria-hidden="true">
@@ -34,6 +38,20 @@ function buildTrack() {
     <text id="center-phase" class="center-phase" x="440" y="396">Round 1 · 4 cars</text>
     <text class="track-caption" x="440" y="431">SAME CARS. YOUR CALLS.</text>
     </g><g id="paths-layer"></g><g id="cars-layer"></g>`;
+  const near = Math.sqrt(3) * (track.inner - .5) * SIZE, far = Math.sqrt(3) * (track.outer + .5) * SIZE;
+  const topNear = 1.5 * (track.inner - .5) * SIZE, topFar = 1.5 * (track.outer + .5) * SIZE;
+  const finish = $('track').querySelector('rect[fill="url(#finish-pattern)"]');
+  finish.setAttribute('y', ORIGIN.y - topFar); finish.setAttribute('height', topFar - topNear);
+  const labels = $('track').querySelectorAll('.gate-label');
+  labels[0].setAttribute('y', ORIGIN.y - topFar - 18);
+  const gates = $('track').querySelectorAll('line[stroke-dasharray]');
+  gates[0].setAttribute('x1', ORIGIN.x + near); gates[0].setAttribute('x2', ORIGIN.x + far);
+  gates[1].setAttribute('y1', ORIGIN.y + topNear); gates[1].setAttribute('y2', ORIGIN.y + topFar);
+  gates[2].setAttribute('x1', ORIGIN.x - far); gates[2].setAttribute('x2', ORIGIN.x - near);
+  labels[1].setAttribute('x', ORIGIN.x + far); labels[2].setAttribute('y', ORIGIN.y + topFar + 24); labels[3].setAttribute('x', ORIGIN.x - far);
+  $('track').querySelector('.track-caption').style.display = race.circuit === 'sprint' ? 'none' : '';
+  $('track').querySelector('text[font-size]').style.display = race.circuit === 'sprint' ? 'none' : '';
+  $('center-title').style.fontSize = race.circuit === 'sprint' ? '12px' : '';
   race.cars.forEach(car => {
     const group = document.createElementNS(svgNS, 'g');
     group.id = `car-token-${car.id}`; group.setAttribute('class', 'car'); group.setAttribute('data-car', car.id);
@@ -52,7 +70,7 @@ function renderTrack() {
     focused.plan.forEach(command => {
       const next = destination(current, command);
       overlay += pathLine(current, next, 'preview-line', focused.color);
-      overlay += polygon(next, road(next.q, next.r) ? 'planned-cell' : 'danger-cell', road(next.q, next.r) ? focused.color : null);
+      overlay += polygon(next, road(next.q, next.r, race.circuit) ? 'planned-cell' : 'danger-cell', road(next.q, next.r, race.circuit) ? focused.color : null);
       current = { ...current, ...next };
     });
   }
@@ -108,7 +126,7 @@ function cardHTML(car) {
     else if (car.forcedDownshift) controls = `<p class="micro">Overheated → forced gear ${Math.max(1, car.gear - 1)}.</p>`;
     else controls = `<div class="cleanup-select">${[[-1, '↓ Down'], [0, 'Hold'], [1, '↑ Up']].map(([shift, label]) => `<button data-shift="${shift}" class="${(shifts[car.id] || 0) === shift ? 'active' : ''}" aria-pressed="${(shifts[car.id] || 0) === shift}" ${shift === -1 && car.gear === 1 || shift === 1 && car.gear === 5 ? 'disabled' : ''}>${label}</button>`).join('')}</div>`;
     if (car.stalled || car.wrecked) {
-      const options = legalFacings(car), chosen = facings[car.id] ?? (options.includes(car.facing) ? car.facing : options[0]);
+      const options = legalFacings(car, race.circuit), chosen = facings[car.id] ?? (options.includes(car.facing) ? car.facing : options[0]);
       controls += `<p class="recovery-label">Recovery heading</p><select class="recovery-select" data-facing="${car.id}" aria-label="${car.name} recovery heading">${options.map(i => `<option value="${i}" ${i === chosen ? 'selected' : ''}>${directionNames[i]}</option>`).join('')}</select>`;
     }
   } else controls = `<p class="micro">${race.winners.includes(car.id) ? '🏁 ' + (race.winners.length > 1 ? 'Shared winner' : 'Winner') : `${car.lap} completed laps`}</p>`;
@@ -134,7 +152,7 @@ function render() {
   $('run').hidden = race.phase !== 'actions'; $('run').disabled = busy || conflicts.length > 0;
   $('run').title = conflicts.length ? 'Resolve this conflict first.' : 'Pass automatically until the next predicted conflict.';
   $('undo').disabled = busy || !history.length;
-  $('restart').disabled = busy; $('player-count').disabled = busy; $('lap-count').disabled = busy;
+  $('restart').disabled = busy; $('player-count').disabled = busy; $('lap-count').disabled = busy; $('circuit').disabled = busy;
   $('control-hint').textContent = {
     planning: 'Turn 60° and move one hex. All cars start in gear 3.',
     actions: 'Future commands stay locked. A car with no moves left stays on the track; it can still boost once.',
@@ -144,6 +162,8 @@ function render() {
   $('log-count').textContent = `${race.log.length} events`;
   $('log').innerHTML = race.log.length ? race.log.slice(-16).reverse().map(entry => `<div class="log-entry"><time>ROUND ${entry.round} · STEP ${entry.tick}</time>${entry.message}</div>`).join('') : '<p class="empty-log">Contact, actions, and mistakes will appear here.</p>';
   if (busy) $('cars').querySelectorAll('button, select').forEach(el => { el.disabled = true; });
+  const state = carState(race, selected);
+  $('state-inspector').innerHTML = `<p class="micro">Car ${selected} · Hex (${state.q}, ${state.r}) · ${directionNames[state.facing]}<br>Completed laps ${state.lap}/${race.laps} · Next: ${state.nextCheckpoint === 0 ? 'finish / start' : 'checkpoint ' + state.nextCheckpoint}<br>${state.wrecked ? 'Wrecked' : state.stalled ? 'Stopped' : 'Running'} · Boost ${state.boostAvailable ? 'ready' : 'used'}<br>Last step crossings: ${state.crossings.map(e => e.kind === 'checkpoint' ? 'checkpoint ' + e.gate : e.kind).join(', ') || 'none'}</p><p class="micro">${state.neighbors.map(n => `Car ${n.id}: ${n.distance} hex${n.distance === 1 ? '' : 'es'} · ${n.relative}${n.adjacent ? ' · adjacent' : ''}${n.sameHeading ? ' · same heading' : ''}`).join('<br>') || 'No other cars'}</p><p class="micro">Ahead / behind use this car’s heading and a 60° cone. Adjacent means one hex away. No abilities activate yet.</p>`;
   renderTrack();
 }
 
@@ -175,7 +195,7 @@ async function runToConflict() {
 
 function restart() {
   running = false; history = []; shifts = {}; facings = {}; selected = 1;
-  race = createRace(Number($('player-count').value), Number($('lap-count').value));
+  race = createRace(Number($('player-count').value), Number($('lap-count').value), $('circuit').value);
   buildTrack(); render();
 }
 

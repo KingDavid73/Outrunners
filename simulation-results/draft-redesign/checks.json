@@ -1,0 +1,12 @@
+[
+  "Draft at 3-hex gap",
+  "Draft at 2-hex gap",
+  "Draft at 1-hex gap",
+  "Moving target retains movement grant without shift",
+  "Forward Draft stops behind stationary target",
+  "Out-of-range Draft rejected",
+  "Occupied chosen side rejected at selection",
+  "Intervening opposing car blocks Draft",
+  "Sharing blocks free upshift; downshift still allowed",
+  "Boost remains available while sharing"
+]

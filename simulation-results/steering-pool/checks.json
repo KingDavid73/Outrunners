@@ -1,0 +1,8 @@
+[
+  "Max-speed Swerve blocked; forward Boost allowed",
+  "Illegal submitted max-speed Swerve becomes Pass",
+  "Downshifting one notch restores Swerve",
+  "Max-speed lateral Draft blocked",
+  "Max-speed forward Draft retained",
+  "Below maximum, exerted Swerve costs two heat"
+]

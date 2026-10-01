@@ -1,0 +1,1861 @@
+[
+  {
+    "pool": "one-turn",
+    "variant": "shift-one",
+    "track": "sprint",
+    "players": 4,
+    "seed": 105401,
+    "remaining": [
+      {
+        "id": 2,
+        "name": "Car 2",
+        "color": "#ff8667",
+        "q": -3,
+        "r": -2,
+        "facing": 0,
+        "gear": 3,
+        "heat": 2,
+        "hull": 1,
+        "plan": [],
+        "action": "pass",
+        "boostUsed": false,
+        "stalled": false,
+        "wrecked": false,
+        "forcedDownshift": false,
+        "checkpoint": 3,
+        "lap": 0,
+        "started": true,
+        "brakeNext": false,
+        "_selectedDraftSide": "L",
+        "draftSide": "L",
+        "draftUsed": false,
+        "draftShift": false,
+        "severeCrash": false
+      }
+    ],
+    "trace": [
+      {
+        "round": 59,
+        "cars": [
+          {
+            "id": 2,
+            "q": -5,
+            "r": 5,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 60,
+        "cars": [
+          {
+            "id": 2,
+            "q": -1,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 61,
+        "cars": [
+          {
+            "id": 2,
+            "q": 3,
+            "r": 1,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 62,
+        "cars": [
+          {
+            "id": 2,
+            "q": 3,
+            "r": -3,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 63,
+        "cars": [
+          {
+            "id": 2,
+            "q": -1,
+            "r": -3,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 64,
+        "cars": [
+          {
+            "id": 2,
+            "q": -5,
+            "r": 0,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 65,
+        "cars": [
+          {
+            "id": 2,
+            "q": -5,
+            "r": 4,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 66,
+        "cars": [
+          {
+            "id": 2,
+            "q": -2,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 67,
+        "cars": [
+          {
+            "id": 2,
+            "q": 2,
+            "r": 2,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 68,
+        "cars": [
+          {
+            "id": 2,
+            "q": 2,
+            "r": -2,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 69,
+        "cars": [
+          {
+            "id": 2,
+            "q": -2,
+            "r": -2,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 70,
+        "cars": [
+          {
+            "id": 2,
+            "q": -3,
+            "r": -2,
+            "facing": 3,
+            "gear": 4,
+            "heat": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pool": "one-turn",
+    "variant": "shift-one",
+    "track": "sprint",
+    "players": 4,
+    "seed": 105412,
+    "remaining": [
+      {
+        "id": 2,
+        "name": "Car 2",
+        "color": "#ff8667",
+        "q": -5,
+        "r": 0,
+        "facing": 2,
+        "gear": 4,
+        "heat": 3,
+        "hull": 3,
+        "plan": [],
+        "action": "pass",
+        "boostUsed": false,
+        "stalled": false,
+        "wrecked": false,
+        "forcedDownshift": false,
+        "checkpoint": 3,
+        "lap": 0,
+        "started": true,
+        "brakeNext": false,
+        "_selectedDraftSide": "L",
+        "draftSide": "L",
+        "draftUsed": false,
+        "draftShift": false,
+        "severeCrash": false
+      }
+    ],
+    "trace": [
+      {
+        "round": 59,
+        "cars": [
+          {
+            "id": 2,
+            "q": -5,
+            "r": 4,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 60,
+        "cars": [
+          {
+            "id": 2,
+            "q": -2,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 61,
+        "cars": [
+          {
+            "id": 2,
+            "q": 2,
+            "r": 3,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 62,
+        "cars": [
+          {
+            "id": 2,
+            "q": 4,
+            "r": -1,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 63,
+        "cars": [
+          {
+            "id": 2,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 64,
+        "cars": [
+          {
+            "id": 2,
+            "q": -3,
+            "r": 1,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 65,
+        "cars": [
+          {
+            "id": 2,
+            "q": -5,
+            "r": 5,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 66,
+        "cars": [
+          {
+            "id": 2,
+            "q": -1,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 67,
+        "cars": [
+          {
+            "id": 2,
+            "q": 3,
+            "r": 1,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 68,
+        "cars": [
+          {
+            "id": 2,
+            "q": 3,
+            "r": -3,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 69,
+        "cars": [
+          {
+            "id": 2,
+            "q": -1,
+            "r": -3,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 70,
+        "cars": [
+          {
+            "id": 2,
+            "q": -5,
+            "r": 0,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pool": "one-turn",
+    "variant": "shift-one",
+    "track": "sprint",
+    "players": 4,
+    "seed": 105417,
+    "remaining": [
+      {
+        "id": 2,
+        "name": "Car 2",
+        "color": "#ff8667",
+        "q": 2,
+        "r": -2,
+        "facing": 4,
+        "gear": 4,
+        "heat": 3,
+        "hull": 6,
+        "plan": [],
+        "action": "pass",
+        "boostUsed": false,
+        "stalled": false,
+        "wrecked": false,
+        "forcedDownshift": false,
+        "checkpoint": 3,
+        "lap": 0,
+        "started": true,
+        "brakeNext": false,
+        "_selectedDraftSide": "L",
+        "draftSide": "L",
+        "draftUsed": false,
+        "draftShift": false,
+        "severeCrash": false
+      }
+    ],
+    "trace": [
+      {
+        "round": 59,
+        "cars": [
+          {
+            "id": 2,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 60,
+        "cars": [
+          {
+            "id": 2,
+            "q": -3,
+            "r": 1,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 61,
+        "cars": [
+          {
+            "id": 2,
+            "q": -5,
+            "r": 5,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 62,
+        "cars": [
+          {
+            "id": 2,
+            "q": -1,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 63,
+        "cars": [
+          {
+            "id": 2,
+            "q": 3,
+            "r": 1,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 64,
+        "cars": [
+          {
+            "id": 2,
+            "q": 3,
+            "r": -3,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 65,
+        "cars": [
+          {
+            "id": 2,
+            "q": -1,
+            "r": -3,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 66,
+        "cars": [
+          {
+            "id": 2,
+            "q": -5,
+            "r": 0,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 67,
+        "cars": [
+          {
+            "id": 2,
+            "q": -5,
+            "r": 4,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 68,
+        "cars": [
+          {
+            "id": 2,
+            "q": -2,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 69,
+        "cars": [
+          {
+            "id": 2,
+            "q": 2,
+            "r": 2,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 70,
+        "cars": [
+          {
+            "id": 2,
+            "q": 2,
+            "r": -2,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pool": "one-turn",
+    "variant": "shift-one",
+    "track": "sprint",
+    "players": 8,
+    "seed": 105800,
+    "remaining": [
+      {
+        "id": 6,
+        "name": "Car 6",
+        "color": "#f397cc",
+        "q": -5,
+        "r": 0,
+        "facing": 2,
+        "gear": 4,
+        "heat": 3,
+        "hull": 5,
+        "plan": [],
+        "action": "pass",
+        "boostUsed": false,
+        "stalled": false,
+        "wrecked": false,
+        "forcedDownshift": false,
+        "checkpoint": 3,
+        "lap": 0,
+        "started": true,
+        "brakeNext": false,
+        "severeCrash": false,
+        "_selectedDraftSide": "L",
+        "draftSide": "L",
+        "draftUsed": false,
+        "draftShift": false
+      }
+    ],
+    "trace": [
+      {
+        "round": 59,
+        "cars": [
+          {
+            "id": 6,
+            "q": -4,
+            "r": 2,
+            "facing": 1,
+            "gear": 3,
+            "heat": 2
+          }
+        ]
+      },
+      {
+        "round": 60,
+        "cars": [
+          {
+            "id": 6,
+            "q": -3,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 61,
+        "cars": [
+          {
+            "id": 6,
+            "q": 1,
+            "r": 3,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 62,
+        "cars": [
+          {
+            "id": 6,
+            "q": 4,
+            "r": -1,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 63,
+        "cars": [
+          {
+            "id": 6,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 64,
+        "cars": [
+          {
+            "id": 6,
+            "q": -3,
+            "r": 1,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 65,
+        "cars": [
+          {
+            "id": 6,
+            "q": -5,
+            "r": 5,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 66,
+        "cars": [
+          {
+            "id": 6,
+            "q": -1,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 67,
+        "cars": [
+          {
+            "id": 6,
+            "q": 3,
+            "r": 2,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 68,
+        "cars": [
+          {
+            "id": 6,
+            "q": 3,
+            "r": -2,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 69,
+        "cars": [
+          {
+            "id": 6,
+            "q": -1,
+            "r": -2,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 70,
+        "cars": [
+          {
+            "id": 6,
+            "q": -5,
+            "r": 0,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pool": "one-turn",
+    "variant": "shift-one",
+    "track": "sprint",
+    "players": 8,
+    "seed": 105801,
+    "remaining": [
+      {
+        "id": 3,
+        "name": "Car 3",
+        "color": "#c4a0ff",
+        "q": -5,
+        "r": 0,
+        "facing": 2,
+        "gear": 4,
+        "heat": 3,
+        "hull": 6,
+        "plan": [],
+        "action": "pass",
+        "boostUsed": false,
+        "stalled": false,
+        "wrecked": false,
+        "forcedDownshift": false,
+        "checkpoint": 3,
+        "lap": 0,
+        "started": true,
+        "brakeNext": false,
+        "_selectedDraftSide": "L",
+        "draftSide": "L",
+        "draftUsed": false,
+        "draftShift": false,
+        "severeCrash": false
+      }
+    ],
+    "trace": [
+      {
+        "round": 59,
+        "cars": [
+          {
+            "id": 3,
+            "q": -4,
+            "r": 5,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 60,
+        "cars": [
+          {
+            "id": 3,
+            "q": 0,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 61,
+        "cars": [
+          {
+            "id": 3,
+            "q": 4,
+            "r": 1,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 62,
+        "cars": [
+          {
+            "id": 3,
+            "q": 4,
+            "r": -3,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 63,
+        "cars": [
+          {
+            "id": 3,
+            "q": 0,
+            "r": -3,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 64,
+        "cars": [
+          {
+            "id": 3,
+            "q": -4,
+            "r": 1,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 65,
+        "cars": [
+          {
+            "id": 3,
+            "q": -5,
+            "r": 5,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 66,
+        "cars": [
+          {
+            "id": 3,
+            "q": -1,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 67,
+        "cars": [
+          {
+            "id": 3,
+            "q": 3,
+            "r": 1,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 68,
+        "cars": [
+          {
+            "id": 3,
+            "q": 3,
+            "r": -3,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 69,
+        "cars": [
+          {
+            "id": 3,
+            "q": -1,
+            "r": -3,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 70,
+        "cars": [
+          {
+            "id": 3,
+            "q": -5,
+            "r": 0,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pool": "one-turn",
+    "variant": "shift-one",
+    "track": "sprint",
+    "players": 8,
+    "seed": 105809,
+    "remaining": [
+      {
+        "id": 1,
+        "name": "Car 1",
+        "color": "#54c7ff",
+        "q": -5,
+        "r": 4,
+        "facing": 1,
+        "gear": 4,
+        "heat": 3,
+        "hull": 6,
+        "plan": [],
+        "action": "pass",
+        "boostUsed": false,
+        "stalled": false,
+        "wrecked": false,
+        "forcedDownshift": false,
+        "checkpoint": 3,
+        "lap": 0,
+        "started": true,
+        "brakeNext": false,
+        "_selectedDraftSide": "L",
+        "draftSide": "L",
+        "draftUsed": false,
+        "draftShift": false,
+        "severeCrash": false
+      }
+    ],
+    "trace": [
+      {
+        "round": 59,
+        "cars": [
+          {
+            "id": 1,
+            "q": -2,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 60,
+        "cars": [
+          {
+            "id": 1,
+            "q": 2,
+            "r": 3,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 61,
+        "cars": [
+          {
+            "id": 1,
+            "q": 4,
+            "r": -1,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 62,
+        "cars": [
+          {
+            "id": 1,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 63,
+        "cars": [
+          {
+            "id": 1,
+            "q": -3,
+            "r": 1,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 64,
+        "cars": [
+          {
+            "id": 1,
+            "q": -5,
+            "r": 5,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 65,
+        "cars": [
+          {
+            "id": 1,
+            "q": -1,
+            "r": 5,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 66,
+        "cars": [
+          {
+            "id": 1,
+            "q": 3,
+            "r": 2,
+            "facing": 5,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 67,
+        "cars": [
+          {
+            "id": 1,
+            "q": 3,
+            "r": -2,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 68,
+        "cars": [
+          {
+            "id": 1,
+            "q": -1,
+            "r": -2,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 69,
+        "cars": [
+          {
+            "id": 1,
+            "q": -5,
+            "r": 0,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 70,
+        "cars": [
+          {
+            "id": 1,
+            "q": -5,
+            "r": 4,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pool": "one-turn",
+    "variant": "shift-one",
+    "track": "sprint",
+    "players": 8,
+    "seed": 105813,
+    "remaining": [
+      {
+        "id": 7,
+        "name": "Car 7",
+        "color": "#b7d9ed",
+        "q": -5,
+        "r": 5,
+        "facing": 1,
+        "gear": 5,
+        "heat": 3,
+        "hull": 1,
+        "plan": [],
+        "action": "pass",
+        "boostUsed": false,
+        "stalled": false,
+        "wrecked": false,
+        "forcedDownshift": false,
+        "checkpoint": 3,
+        "lap": 0,
+        "started": true,
+        "brakeNext": false,
+        "severeCrash": false,
+        "_selectedDraftSide": "L",
+        "draftSide": "L",
+        "draftUsed": false,
+        "draftShift": false
+      }
+    ],
+    "trace": [
+      {
+        "round": 59,
+        "cars": [
+          {
+            "id": 7,
+            "q": 0,
+            "r": 5,
+            "facing": 0,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 60,
+        "cars": [
+          {
+            "id": 7,
+            "q": 5,
+            "r": 0,
+            "facing": 5,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 61,
+        "cars": [
+          {
+            "id": 7,
+            "q": 5,
+            "r": -5,
+            "facing": 4,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 62,
+        "cars": [
+          {
+            "id": 7,
+            "q": 0,
+            "r": -5,
+            "facing": 3,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 63,
+        "cars": [
+          {
+            "id": 7,
+            "q": -5,
+            "r": 0,
+            "facing": 2,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 64,
+        "cars": [
+          {
+            "id": 7,
+            "q": -5,
+            "r": 5,
+            "facing": 1,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 65,
+        "cars": [
+          {
+            "id": 7,
+            "q": 0,
+            "r": 5,
+            "facing": 0,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 66,
+        "cars": [
+          {
+            "id": 7,
+            "q": 5,
+            "r": 0,
+            "facing": 5,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 67,
+        "cars": [
+          {
+            "id": 7,
+            "q": 5,
+            "r": -5,
+            "facing": 4,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 68,
+        "cars": [
+          {
+            "id": 7,
+            "q": 0,
+            "r": -5,
+            "facing": 3,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 69,
+        "cars": [
+          {
+            "id": 7,
+            "q": -5,
+            "r": 0,
+            "facing": 2,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 70,
+        "cars": [
+          {
+            "id": 7,
+            "q": -5,
+            "r": 5,
+            "facing": 1,
+            "gear": 5,
+            "heat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pool": "one-turn",
+    "variant": "exert-double",
+    "track": "sprint",
+    "players": 8,
+    "seed": 105810,
+    "remaining": [
+      {
+        "id": 6,
+        "name": "Car 6",
+        "color": "#f397cc",
+        "q": 1,
+        "r": 1,
+        "facing": 2,
+        "gear": 4,
+        "heat": 3,
+        "hull": 3,
+        "plan": [],
+        "action": "pass",
+        "boostUsed": false,
+        "stalled": false,
+        "wrecked": false,
+        "forcedDownshift": false,
+        "checkpoint": 2,
+        "lap": 0,
+        "started": true,
+        "brakeNext": false,
+        "_selectedDraftSide": "L",
+        "draftSide": "L",
+        "draftUsed": false,
+        "draftShift": false,
+        "severeCrash": false
+      }
+    ],
+    "trace": [
+      {
+        "round": 59,
+        "cars": [
+          {
+            "id": 6,
+            "q": 5,
+            "r": -4,
+            "facing": 4,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 60,
+        "cars": [
+          {
+            "id": 6,
+            "q": 2,
+            "r": -5,
+            "facing": 3,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 61,
+        "cars": [
+          {
+            "id": 6,
+            "q": -2,
+            "r": -2,
+            "facing": 2,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 62,
+        "cars": [
+          {
+            "id": 6,
+            "q": -2,
+            "r": 2,
+            "facing": 1,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 63,
+        "cars": [
+          {
+            "id": 6,
+            "q": 2,
+            "r": 2,
+            "facing": 0,
+            "gear": 4,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 64,
+        "cars": [
+          {
+            "id": 6,
+            "q": 4,
+            "r": 0,
+            "facing": 5,
+            "gear": 2,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 65,
+        "cars": [
+          {
+            "id": 6,
+            "q": 4,
+            "r": -2,
+            "facing": 4,
+            "gear": 2,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 66,
+        "cars": [
+          {
+            "id": 6,
+            "q": 3,
+            "r": -3,
+            "facing": 3,
+            "gear": 2,
+            "heat": 3
+          }
+        ]
+      },
+      {
+        "round": 67,
+        "cars": [
+          {
+            "id": 6,
+            "q": 2,
+            "r": -4,
+            "facing": 5,
+            "gear": 2,
+            "heat": 5
+          }
+        ]
+      },
+      {
+        "round": 68,
+        "cars": [
+          {
+            "id": 6,
+            "q": 3,
+            "r": -4,
+            "facing": 0,
+            "gear": 1,
+            "heat": 0
+          }
+        ]
+      },
+      {
+        "round": 69,
+        "cars": [
+          {
+            "id": 6,
+            "q": 3,
+            "r": -2,
+            "facing": 1,
+            "gear": 2,
+            "heat": 1
+          }
+        ]
+      },
+      {
+        "round": 70,
+        "cars": [
+          {
+            "id": 6,
+            "q": 1,
+            "r": 1,
+            "facing": 2,
+            "gear": 3,
+            "heat": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pool": "one-turn",
+    "variant": "exert-double",
+    "track": "sprint",
+    "players": 8,
+    "seed": 105813,
+    "remaining": [
+      {
+        "id": 3,
+        "name": "Car 3",
+        "color": "#c4a0ff",
+        "q": 1,
+        "r": -2,
+        "facing": 3,
+        "gear": 3,
+        "heat": 2,
+        "hull": 2,
+        "plan": [],
+        "action": "pass",
+        "boostUsed": false,
+        "stalled": false,
+        "wrecked": false,
+        "forcedDownshift": false,
+        "checkpoint": 3,
+        "lap": 0,
+        "started": true,
+        "brakeNext": false,
+        "_selectedDraftSide": "L",
+        "draftSide": "L",
+        "draftUsed": false,
+        "draftShift": false,
+        "severeCrash": false
+      },
+      {
+        "id": 7,
+        "name": "Car 7",
+        "color": "#b7d9ed",
+        "q": 0,
+        "r": -2,
+        "facing": 5,
+        "gear": 1,
+        "heat": 0,
+        "hull": 6,
+        "plan": [],
+        "action": "pass",
+        "boostUsed": false,
+        "stalled": false,
+        "wrecked": false,
+        "forcedDownshift": false,
+        "checkpoint": 0,
+        "lap": 0,
+        "started": true,
+        "brakeNext": false,
+        "severeCrash": false,
+        "_selectedDraftSide": "L",
+        "draftSide": "L",
+        "draftUsed": false,
+        "draftShift": false
+      }
+    ],
+    "trace": [
+      {
+        "round": 59,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 3,
+            "heat": 2
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 1,
+            "heat": 0
+          }
+        ]
+      },
+      {
+        "round": 60,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 1,
+            "heat": 0
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 2,
+            "heat": 1
+          }
+        ]
+      },
+      {
+        "round": 61,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 2,
+            "heat": 1
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 3,
+            "heat": 2
+          }
+        ]
+      },
+      {
+        "round": 62,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 3,
+            "heat": 2
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 1,
+            "heat": 0
+          }
+        ]
+      },
+      {
+        "round": 63,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 1,
+            "heat": 0
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 2,
+            "heat": 1
+          }
+        ]
+      },
+      {
+        "round": 64,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 2,
+            "heat": 1
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 3,
+            "heat": 2
+          }
+        ]
+      },
+      {
+        "round": 65,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 3,
+            "heat": 2
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 1,
+            "heat": 0
+          }
+        ]
+      },
+      {
+        "round": 66,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 1,
+            "heat": 0
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 2,
+            "heat": 1
+          }
+        ]
+      },
+      {
+        "round": 67,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 2,
+            "heat": 1
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 3,
+            "heat": 2
+          }
+        ]
+      },
+      {
+        "round": 68,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 3,
+            "heat": 2
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 1,
+            "heat": 0
+          }
+        ]
+      },
+      {
+        "round": 69,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 1,
+            "heat": 0
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 2,
+            "heat": 1
+          }
+        ]
+      },
+      {
+        "round": 70,
+        "cars": [
+          {
+            "id": 3,
+            "q": 1,
+            "r": -2,
+            "facing": 3,
+            "gear": 2,
+            "heat": 1
+          },
+          {
+            "id": 7,
+            "q": 0,
+            "r": -2,
+            "facing": 5,
+            "gear": 3,
+            "heat": 2
+          }
+        ]
+      }
+    ]
+  }
+]

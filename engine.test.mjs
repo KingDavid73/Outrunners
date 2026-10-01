@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRace, clone, road, destination, intent, planReady, predictedConflicts, actionAllowed, submitPlans, resolveTick, nextRound } from './engine.js';
+import { createRace, carState, clone, road, destination, intent, planReady, predictedConflicts, actionAllowed, submitPlans, resolveTick, nextRound } from './engine.js';
 
 function scenario(cars) {
   const race = createRace(cars.length); race.phase = 'actions';
@@ -131,4 +131,49 @@ test('the initial start crossing is not a completed lap', () => {
 test('race input is not mutated by resolution', () => {
   const race = scenario([{ q: 0, r: -6, facing: 0, action: 'boost' }]), original = clone(race);
   resolveTick(race); assert.deepEqual(race, original);
+});
+
+test('short circuit supports eight legal unique starts and circuit-specific walls', () => {
+  const race = createRace(8, 2, 'sprint');
+  assert.ok(race.cars.every(c => road(c.q, c.r, race.circuit)));
+  assert.equal(new Set(race.cars.map(c => `${c.q},${c.r}`)).size, 8);
+  assert.equal(road(0, -3, 'sprint'), true);
+  assert.equal(road(0, -3), false);
+  race.cars = [{ ...race.cars[0], q: 5, r: 0, facing: 0, plan: ['F'] }];
+  race.phase = 'actions';
+  assert.equal(predictedConflicts(race).length, 1);
+  assert.equal(resolveTick(race).race.cars[0].stalled, true);
+});
+test('relationships follow observer heading, range and adjacency', () => {
+  const race = createRace(4);
+  Object.assign(race.cars[0], { q: 0, r: -5, facing: 0 });
+  Object.assign(race.cars[1], { q: 1, r: -5 });
+  Object.assign(race.cars[2], { q: -2, r: -5 });
+  Object.assign(race.cars[3], { q: 0, r: -4 });
+  let state = carState(race, 1);
+  assert.equal(state.neighbors[0].relative, 'ahead');
+  assert.equal(state.neighbors[0].adjacent, true);
+  assert.equal(state.neighbors[1].relative, 'behind');
+  assert.equal(state.neighbors[1].distance, 2);
+  assert.equal(state.neighbors[2].relative, 'side');
+  race.cars[0].facing = 3;
+  assert.equal(carState(race, 1).neighbors[0].relative, 'behind');
+  Object.assign(race.cars[1], { q: 0, r: -5 });
+  assert.equal(carState(race, 1).neighbors[0].relative, 'same hex');
+});
+test('gate events distinguish start, checkpoint and lap without rewarding them', () => {
+  const race = createRace(1, 2, 'sprint'); race.phase = 'actions';
+  Object.assign(race.cars[0], { q: 1, r: -3, facing: 0, plan: ['F'] });
+  let result = resolveTick(race).race;
+  assert.equal(result.crossings[0].kind, 'start');
+  assert.equal(result.cars[0].lap, 0);
+  Object.assign(race.cars[0], { started: true, checkpoint: 0 });
+  result = resolveTick(race).race;
+  assert.equal(result.crossings[0].kind, 'lap');
+  assert.equal(result.cars[0].lap, 1);
+  assert.equal(result.cars[0].heat, 0);
+  Object.assign(race.cars[0], { q: 3, r: -1, facing: 1, checkpoint: 1 });
+  result = resolveTick(race).race;
+  assert.equal(result.crossings[0].gate, 1);
+  assert.equal(result.cars[0].checkpoint, 2);
 });

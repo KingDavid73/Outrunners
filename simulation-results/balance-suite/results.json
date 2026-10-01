@@ -1,0 +1,955 @@
+{
+  "totalRaces": 700,
+  "summaries": [
+    {
+      "arm": "baseline",
+      "circuit": "sprint",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.15,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 2.45,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        17,
+        3
+      ],
+      "idWins": [
+        17,
+        3
+      ]
+    },
+    {
+      "arm": "baseline",
+      "circuit": "sprint",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17,
+      "podiumMean": 6.2,
+      "podiumWithin2": 2,
+      "cleanMeanGap": 4.4625,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        9,
+        6,
+        5,
+        0
+      ],
+      "idWins": [
+        9,
+        6,
+        5,
+        0
+      ]
+    },
+    {
+      "arm": "baseline",
+      "circuit": "sprint",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.55,
+      "podiumMean": 4.1,
+      "podiumWithin2": 4,
+      "cleanMeanGap": 6.763513513513513,
+      "wreckedCars": 12,
+      "wrecks": 12,
+      "winShares": [
+        2.5,
+        0.5,
+        1,
+        6,
+        1,
+        2,
+        6,
+        1
+      ],
+      "idWins": [
+        2.5,
+        0.5,
+        1,
+        6,
+        1,
+        2,
+        6,
+        1
+      ]
+    },
+    {
+      "arm": "baseline",
+      "circuit": "ring",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 20.95,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 2.4,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        18,
+        2
+      ],
+      "idWins": [
+        18,
+        2
+      ]
+    },
+    {
+      "arm": "baseline",
+      "circuit": "ring",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 19.35,
+      "podiumMean": 5.25,
+      "podiumWithin2": 9,
+      "cleanMeanGap": 3.7375,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        3.5,
+        1,
+        3,
+        12.5
+      ],
+      "idWins": [
+        3.5,
+        1,
+        3,
+        12.5
+      ]
+    },
+    {
+      "arm": "baseline",
+      "circuit": "ring",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 19.05,
+      "podiumMean": 3.4,
+      "podiumWithin2": 9,
+      "cleanMeanGap": 5.917293233082707,
+      "wreckedCars": 27,
+      "wrecks": 27,
+      "winShares": [
+        2.5,
+        6,
+        1,
+        2.5,
+        3,
+        1.5,
+        1,
+        2.5
+      ],
+      "idWins": [
+        2.5,
+        6,
+        1,
+        2.5,
+        3,
+        1.5,
+        1,
+        2.5
+      ]
+    },
+    {
+      "arm": "sprint-one-lap",
+      "circuit": "sprint",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 6.15,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 1.7,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        12.5,
+        7.5
+      ],
+      "idWins": [
+        12.5,
+        7.5
+      ]
+    },
+    {
+      "arm": "sprint-one-lap",
+      "circuit": "sprint",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 6.3,
+      "podiumMean": 4.35,
+      "podiumWithin2": 4,
+      "cleanMeanGap": 3.175,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        10,
+        10,
+        0,
+        0
+      ],
+      "idWins": [
+        10,
+        10,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "sprint-one-lap",
+      "circuit": "sprint",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 6.2,
+      "podiumMean": 2.65,
+      "podiumWithin2": 9,
+      "cleanMeanGap": 4.806666666666667,
+      "wreckedCars": 10,
+      "wrecks": 10,
+      "winShares": [
+        0.5,
+        3,
+        0,
+        2.5,
+        1,
+        2,
+        8,
+        3
+      ],
+      "idWins": [
+        0.5,
+        3,
+        0,
+        2.5,
+        1,
+        2,
+        8,
+        3
+      ]
+    },
+    {
+      "arm": "original-grid",
+      "circuit": "sprint",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.45,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 2.025,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        15,
+        5
+      ],
+      "idWins": [
+        15,
+        5
+      ]
+    },
+    {
+      "arm": "original-grid",
+      "circuit": "sprint",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 15.5,
+      "podiumMean": 6.35,
+      "podiumWithin2": 0,
+      "cleanMeanGap": 4.425,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        4,
+        5,
+        3,
+        8
+      ],
+      "idWins": [
+        4,
+        5,
+        3,
+        8
+      ]
+    },
+    {
+      "arm": "original-grid",
+      "circuit": "sprint",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 16.1,
+      "podiumMean": 5.5,
+      "podiumWithin2": 2,
+      "cleanMeanGap": 7.909090909090909,
+      "wreckedCars": 6,
+      "wrecks": 6,
+      "winShares": [
+        0,
+        0,
+        1,
+        16,
+        1,
+        0,
+        2,
+        0
+      ],
+      "idWins": [
+        0,
+        0,
+        1,
+        16,
+        1,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "arm": "original-grid",
+      "circuit": "ring",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 21.35,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 1.275,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        14,
+        6
+      ],
+      "idWins": [
+        14,
+        6
+      ]
+    },
+    {
+      "arm": "original-grid",
+      "circuit": "ring",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 20.15,
+      "podiumMean": 4.5,
+      "podiumWithin2": 9,
+      "cleanMeanGap": 3.225,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        6.5,
+        6.5,
+        1.5,
+        5.5
+      ],
+      "idWins": [
+        6.5,
+        6.5,
+        1.5,
+        5.5
+      ]
+    },
+    {
+      "arm": "original-grid",
+      "circuit": "ring",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 19.45,
+      "podiumMean": 3.05,
+      "podiumWithin2": 13,
+      "cleanMeanGap": 5.860759493670886,
+      "wreckedCars": 2,
+      "wrecks": 2,
+      "winShares": [
+        2.333333333333333,
+        1,
+        3.3333333333333335,
+        4.833333333333333,
+        3.166666666666667,
+        2,
+        2,
+        1.3333333333333333
+      ],
+      "idWins": [
+        2.333333333333333,
+        1,
+        3.3333333333333335,
+        4.833333333333333,
+        3.166666666666667,
+        2,
+        2,
+        1.3333333333333333
+      ]
+    },
+    {
+      "arm": "rear-row-gap-two",
+      "circuit": "sprint",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.55,
+      "podiumMean": 4.8,
+      "podiumWithin2": 2,
+      "cleanMeanGap": 6.613333333333333,
+      "wreckedCars": 10,
+      "wrecks": 10,
+      "winShares": [
+        2,
+        2,
+        1,
+        7,
+        1.5,
+        4.5,
+        2,
+        0
+      ],
+      "idWins": [
+        2,
+        2,
+        1,
+        7,
+        1.5,
+        4.5,
+        2,
+        0
+      ]
+    },
+    {
+      "arm": "rear-row-gap-two",
+      "circuit": "ring",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17,
+      "podiumMean": 4.65,
+      "podiumWithin2": 8,
+      "cleanMeanGap": 7.342281879194631,
+      "wreckedCars": 11,
+      "wrecks": 11,
+      "winShares": [
+        1,
+        0,
+        0,
+        7.5,
+        1,
+        0.5,
+        3.5,
+        6.5
+      ],
+      "idWins": [
+        1,
+        0,
+        0,
+        7.5,
+        1,
+        0.5,
+        3.5,
+        6.5
+      ]
+    },
+    {
+      "arm": "reward-range-three",
+      "circuit": "sprint",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.15,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 2.45,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        17,
+        3
+      ],
+      "idWins": [
+        17,
+        3
+      ]
+    },
+    {
+      "arm": "reward-range-three",
+      "circuit": "sprint",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17,
+      "podiumMean": 6.2,
+      "podiumWithin2": 2,
+      "cleanMeanGap": 4.4625,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        9,
+        6,
+        5,
+        0
+      ],
+      "idWins": [
+        9,
+        6,
+        5,
+        0
+      ]
+    },
+    {
+      "arm": "reward-range-three",
+      "circuit": "sprint",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.45,
+      "podiumMean": 4.35,
+      "podiumWithin2": 4,
+      "cleanMeanGap": 6.905405405405405,
+      "wreckedCars": 12,
+      "wrecks": 12,
+      "winShares": [
+        1,
+        2,
+        1,
+        6,
+        1,
+        2,
+        6,
+        1
+      ],
+      "idWins": [
+        1,
+        2,
+        1,
+        6,
+        1,
+        2,
+        6,
+        1
+      ]
+    },
+    {
+      "arm": "reward-range-three",
+      "circuit": "ring",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 20.95,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 2.4,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        18,
+        2
+      ],
+      "idWins": [
+        18,
+        2
+      ]
+    },
+    {
+      "arm": "reward-range-three",
+      "circuit": "ring",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 19.35,
+      "podiumMean": 5.25,
+      "podiumWithin2": 9,
+      "cleanMeanGap": 3.7375,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        3.5,
+        1,
+        3,
+        12.5
+      ],
+      "idWins": [
+        3.5,
+        1,
+        3,
+        12.5
+      ]
+    },
+    {
+      "arm": "reward-range-three",
+      "circuit": "ring",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 19.15,
+      "podiumMean": 3.35,
+      "podiumWithin2": 9,
+      "cleanMeanGap": 5.827067669172933,
+      "wreckedCars": 27,
+      "wrecks": 27,
+      "winShares": [
+        2.3333333333333335,
+        5.833333333333334,
+        1,
+        2.5,
+        3,
+        1.5,
+        1.3333333333333333,
+        2.5
+      ],
+      "idWins": [
+        2.3333333333333335,
+        5.833333333333334,
+        1,
+        2.5,
+        3,
+        1.5,
+        1.3333333333333333,
+        2.5
+      ]
+    },
+    {
+      "arm": "reward-locked",
+      "circuit": "sprint",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.15,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 2.45,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        17,
+        3
+      ],
+      "idWins": [
+        17,
+        3
+      ]
+    },
+    {
+      "arm": "reward-locked",
+      "circuit": "sprint",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17,
+      "podiumMean": 6.2,
+      "podiumWithin2": 2,
+      "cleanMeanGap": 4.4625,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        9,
+        6,
+        5,
+        0
+      ],
+      "idWins": [
+        9,
+        6,
+        5,
+        0
+      ]
+    },
+    {
+      "arm": "reward-locked",
+      "circuit": "sprint",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.6,
+      "podiumMean": 4,
+      "podiumWithin2": 4,
+      "cleanMeanGap": 6.635135135135135,
+      "wreckedCars": 12,
+      "wrecks": 12,
+      "winShares": [
+        2.5,
+        0.5,
+        1,
+        5,
+        1,
+        2,
+        6,
+        2
+      ],
+      "idWins": [
+        2.5,
+        0.5,
+        1,
+        5,
+        1,
+        2,
+        6,
+        2
+      ]
+    },
+    {
+      "arm": "reward-locked",
+      "circuit": "ring",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 20.95,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 2.4,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        18,
+        2
+      ],
+      "idWins": [
+        18,
+        2
+      ]
+    },
+    {
+      "arm": "reward-locked",
+      "circuit": "ring",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 19.35,
+      "podiumMean": 5.25,
+      "podiumWithin2": 9,
+      "cleanMeanGap": 3.7375,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        3.5,
+        1,
+        3,
+        12.5
+      ],
+      "idWins": [
+        3.5,
+        1,
+        3,
+        12.5
+      ]
+    },
+    {
+      "arm": "reward-locked",
+      "circuit": "ring",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 19.05,
+      "podiumMean": 3.25,
+      "podiumWithin2": 10,
+      "cleanMeanGap": 5.834586466165414,
+      "wreckedCars": 27,
+      "wrecks": 27,
+      "winShares": [
+        3.5,
+        6,
+        1,
+        2,
+        2,
+        1,
+        1,
+        3.5
+      ],
+      "idWins": [
+        3.5,
+        6,
+        1,
+        2,
+        2,
+        1,
+        1,
+        3.5
+      ]
+    },
+    {
+      "arm": "rotate-seat-ids",
+      "circuit": "sprint",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 16.85,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 2.275,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        15,
+        5
+      ],
+      "idWins": [
+        11,
+        9
+      ]
+    },
+    {
+      "arm": "rotate-seat-ids",
+      "circuit": "sprint",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.05,
+      "podiumMean": 6.3,
+      "podiumWithin2": 3,
+      "cleanMeanGap": 4.525,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        11,
+        6,
+        3,
+        0
+      ],
+      "idWins": [
+        3,
+        3,
+        7,
+        7
+      ]
+    },
+    {
+      "arm": "rotate-seat-ids",
+      "circuit": "sprint",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.6,
+      "podiumMean": 3.7,
+      "podiumWithin2": 6,
+      "cleanMeanGap": 6.374100719424461,
+      "wreckedCars": 21,
+      "wrecks": 21,
+      "winShares": [
+        2.5,
+        2.5,
+        0,
+        2.5,
+        4,
+        1,
+        6.5,
+        1
+      ],
+      "idWins": [
+        3.5,
+        2,
+        1,
+        3,
+        4,
+        3,
+        1.5,
+        2
+      ]
+    },
+    {
+      "arm": "rotate-seat-ids",
+      "circuit": "ring",
+      "count": 2,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 20.85,
+      "podiumMean": null,
+      "podiumWithin2": null,
+      "cleanMeanGap": 2.5,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        18,
+        2
+      ],
+      "idWins": [
+        8,
+        12
+      ]
+    },
+    {
+      "arm": "rotate-seat-ids",
+      "circuit": "ring",
+      "count": 4,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 18.6,
+      "podiumMean": 5.8,
+      "podiumWithin2": 5,
+      "cleanMeanGap": 3.85,
+      "wreckedCars": 0,
+      "wrecks": 0,
+      "winShares": [
+        6,
+        1,
+        2,
+        11
+      ],
+      "idWins": [
+        4,
+        4,
+        4,
+        8
+      ]
+    },
+    {
+      "arm": "rotate-seat-ids",
+      "circuit": "ring",
+      "count": 8,
+      "races": 20,
+      "completed": 20,
+      "winnerMean": 17.5,
+      "podiumMean": 4.35,
+      "podiumWithin2": 10,
+      "cleanMeanGap": 6.34375,
+      "wreckedCars": 32,
+      "wrecks": 32,
+      "winShares": [
+        3.5,
+        5.5,
+        0.5,
+        3.5,
+        2,
+        2,
+        3,
+        0
+      ],
+      "idWins": [
+        1,
+        2,
+        2.5,
+        3,
+        5.5,
+        3,
+        3,
+        0
+      ]
+    }
+  ],
+  "events": {
+    "draftCommitted": 10580,
+    "draftGap1": 6441,
+    "draftMovementOnly": 8882,
+    "lowSpeedContact": 2968,
+    "exitAgreements": 3958,
+    "rub": 2251,
+    "extraMoveAfterStackEnds": 1310,
+    "draftGap2": 3192,
+    "draftGap3": 947,
+    "draftShiftEarned": 1698,
+    "tiedFinish": 412,
+    "pileup": 295
+  },
+  "failures": []
+}

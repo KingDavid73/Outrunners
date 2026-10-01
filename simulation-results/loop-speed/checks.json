@@ -1,0 +1,14 @@
+[
+  "Movement block has no action effects",
+  "Action-only pass does not move",
+  "Post-movement Boost adds exactly one hex",
+  "Post-movement long Draft adds exactly two hexes",
+  "Draft pull-out preserves heading without phantom normal move",
+  "Post-movement Swerve rotates without moving",
+  "Post-movement Brake marks next movement cancellation",
+  "Two-point downshift cooling and gear-1 reset",
+  "Gear 1 retains no action heat",
+  "Second directional turn drops gear; slowdown affects next commitment",
+  "Second directional turn drops gear; slowdown affects current stack",
+  "One movement block covers one hex at gear 1 and three at gear 3"
+]

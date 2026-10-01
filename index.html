@@ -10,6 +10,7 @@
   <header>
     <div class="brand"><span class="brand-mark">↗</span><div><h1>OUTRUNNERS</h1><p>Racing loop prototype <span>01</span></p></div></div>
     <div class="setup">
+      <label>Circuit <select id="circuit" aria-label="Circuit"><option value="ring">The hex ring</option><option value="sprint" selected>Sprint ring · short</option></select></label>
       <label>Cars <select id="player-count" aria-label="Number of cars"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
       <label>Laps <select id="lap-count" aria-label="Number of laps"><option selected>1</option><option>2</option><option>3</option></select></label>
       <button id="restart" class="quiet">New race</button>
@@ -18,12 +19,13 @@
   </header>
   <main>
     <section class="track-panel" aria-label="Race track">
-      <div class="track-top"><div><span class="eyebrow">TEST CIRCUIT</span><h2>The hex ring</h2></div><div class="track-options"><label><input id="preview-toggle" type="checkbox" checked> Preview selected plan</label><span>Clockwise ↻</span></div></div>
+      <div class="track-top"><div><span class="eyebrow">TEST CIRCUIT</span><h2 id="track-name">Sprint ring</h2></div><div class="track-options"><label><input id="preview-toggle" type="checkbox" checked> Preview selected plan</label><span>Clockwise ↻</span></div></div>
       <div id="track-wrap"><svg id="track" viewBox="0 0 880 760" role="img" aria-label="Top-down hex circuit with colored cars"></svg></div>
       <div class="track-bottom"><span><i class="key road-key"></i> Road</span><span><i class="key intent-key"></i> Next move</span><span><i class="key danger-key"></i> Conflict</span><span class="track-tip">Select a car on the track or its card.</span></div>
     </section>
     <aside>
       <section class="round-panel"><div class="round-line"><span id="round-label">ROUND 01</span><button id="undo" class="text-button" disabled>↶ Undo step</button></div><div class="phase-strip"><span data-phase="planning">1 Plan</span><span data-phase="actions">2 Drive + act</span><span data-phase="cleanup">3 Shift</span></div><h2 id="phase-title"></h2><p id="phase-help"></p><div id="conflicts" role="status"></div><div id="cars"></div><div class="controls"><button id="primary" class="primary"></button><button id="run" class="secondary" hidden>Run to next conflict</button></div><p id="control-hint" class="micro"></p></section>
+      <section class="log-panel"><h3>Selected car state</h3><div id="state-inspector"></div></section>
       <section class="log-panel"><div class="log-heading"><h3>Race notes</h3><span id="log-count"></span></div><div id="log" aria-live="polite"></div></section>
     </aside>
   </main>

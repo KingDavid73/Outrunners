@@ -1,0 +1,90 @@
+[
+  {
+    "seed": 104806,
+    "rules": "locked-draft",
+    "players": 8,
+    "issue": "Shared-hex pileup persists through repeated wreck repairs; field unfinished at 150 rounds.",
+    "cars": [
+      {
+        "id": 1,
+        "wrecks": 14,
+        "q": 2,
+        "r": -1,
+        "gear": 1,
+        "heat": 6,
+        "hull": 6
+      },
+      {
+        "id": 4,
+        "wrecks": 14,
+        "q": 2,
+        "r": -1,
+        "gear": 1,
+        "heat": 6,
+        "hull": 6
+      },
+      {
+        "id": 6,
+        "wrecks": 13,
+        "q": 2,
+        "r": -1,
+        "gear": 1,
+        "heat": 6,
+        "hull": 6
+      },
+      {
+        "id": 8,
+        "wrecks": 13,
+        "q": 2,
+        "r": -1,
+        "gear": 1,
+        "heat": 6,
+        "hull": 6
+      }
+    ]
+  },
+  {
+    "seed": 104809,
+    "rules": "locked-draft",
+    "players": 8,
+    "issue": "Shared-hex pileup persists through repeated wreck repairs; field unfinished at 150 rounds.",
+    "cars": [
+      {
+        "id": 2,
+        "wrecks": 15,
+        "q": -1,
+        "r": 2,
+        "gear": 1,
+        "heat": 5,
+        "hull": 6
+      },
+      {
+        "id": 5,
+        "wrecks": 15,
+        "q": -1,
+        "r": 2,
+        "gear": 1,
+        "heat": 5,
+        "hull": 6
+      },
+      {
+        "id": 7,
+        "wrecks": 15,
+        "q": -1,
+        "r": 2,
+        "gear": 1,
+        "heat": 5,
+        "hull": 6
+      },
+      {
+        "id": 8,
+        "wrecks": 15,
+        "q": -1,
+        "r": 2,
+        "gear": 1,
+        "heat": 5,
+        "hull": 6
+      }
+    ]
+  }
+]
