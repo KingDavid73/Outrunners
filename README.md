@@ -1,62 +1,33 @@
 # Outrunners racing loop prototype
 
-Current physical playtest rules: [RULEBOOK.md](RULEBOOK.md). The browser uses core v0.4 reactive timing and the adjusted starter presets. Historical experiments are documented separately.
+A local prototype for core v0.4. One user chooses every player's moves and responses. Supports 1–8 cars, six tracks, basic cars or four starter presets, and 1–5 circuit laps. City and Rally use one route.
 
-Run `npm start`, then open http://127.0.0.1:4173. Requires Node.js; there are no dependencies to install. Run `npm test` for the movement-engine checks.
+## Run
 
-## Playing alone with multiple cars
+Requires Node.js with no package dependencies. Run `npm start`, then open http://127.0.0.1:4173/. Reloading resets the race. Setup selections apply when you click **New race**.
 
-1. Set **Cars** (1â€“8) and **Laps** (1â€“3), then select **New race**. These controls take effect when a new race starts.
-2. Plan every car's directions. Each starts at gear 3, so choose three moves per car. **Fill with forward** fills unused slots. Select a car to preview its line; the preview can be hidden.
-3. **Submit plans** reveals everyone's first command. Later commands stay locked and unrevealed.
-4. Choose **Pass**, **Brake**, a **Swerve**, or **Boost** for each car. **Resolve moves & reveal next** commits those choices together, animates movement, and reveals the next step.
-5. **Run to next conflict** automatically passes clean steps and stops before the next predicted wall or car contact. Resolve an existing conflict manually first. Boosts and swerves can create new contacts; their results are checked when resolved.
-6. At round end, choose shifts for all cars, then **Start round**. The inside of the circuit is a barrier; follow the road clockwise through checkpoints 1, 2, 3, and the finish.
+## Play
 
-The **?** button contains the full prototype rules. **Undo step** restores an earlier race state, including the committed plans and actions. **Race notes** explains damage, overheat, and actions.
+1. Choose Circuit, Cars, Laps and Builds. Reserve selects Burst or Coolant for all starter cars in this prototype. Optional pits work on Foundry Road. Fields above four repeat builds for stress testing.
+2. Start at gear 1 with three movement cards. Stack length is base speed + gear − 1: normally 3/4/5/6/7. Programmed turn limits are 1/2/2/2/0, before build modifiers. **Fill with forward** completes a stack.
+3. Submit all stacks. Only the next card is revealed; cars have not moved yet. Choose every response, then **Resolve moves & reveal next**. All responses resolve together.
+4. Brake consumes only that card without moving or rotating. Swerve replaces it with a Left/Right turn-and-move. Boost and Draft each work once per cycle. Starter actions and reserves use their printed costs and limits.
+5. Repeat reveal, response and movement until the stacks are done. Shift only at cleanup. Up normally adds 1 heat; Down cools 2. Double Down pays exertion before cooling. Gear 1 clears heat; sharing a hex blocks Up.
 
-## Implemented loop choices
+First-gear-only contact is harmless. Rubbing costs 1 hull and exchanges headings. Head-on and pileups cost 2 hull and stop that cycle. Walls cost 1 hull and 1 heat and stop movement. No base bounces; wrecks recover at cleanup.
 
-- One action window after each command reveal, before moving/applying damage. No reaction chains or second-player advantage.
-- Forward/Left/Right commands relative to actual facing. Turns rotate 60Â° and move one hex.
-- Shared hexes are allowed, with a penalty when a new contact starts. Adjacent swaps also count. A pileup deals one penalty per involved car per movement substep.
-- A boost is one extra movement substep, once per round. It cannot jump a wall or intermediate collision. Cars that finished their shorter plan stay put and can still use an unused boost while others have moves left.
-- Heat costs add heat. At gears 4â€“5, turning adds heat. Above the cap: hull damage and forced downshift. No free cooling; downshifts cool.
-- Walls stop the car for this round. Wrecks recover at the next round, rather than eliminating a player. This is deliberately softer than the earlier framework's full missed-round recovery.
-- Checkpoints enforce clockwise lap progress. First crossing the finish starts the race; only a subsequent crossing after all three checkpoints counts as a lap. Exact same-substep finishers share the win.
+**Run to next conflict** explicitly passes for everyone through clean cards. **Undo step** restores the previous state. Finishers leave traffic; after a four-player podium, the remaining car receives fourth place. Same-substep ties remain provisional.
 
-## Scope
+## Rules and components
 
-All players are controlled in one browser by one person. This is a gameplay test, not network multiplayer. It has six tracks, basic cars or the four starter presets, Burst/Coolant reserves, charged weapons and optional Road pits. No custom build editor, track editor or saved games yet. Reloading resets the race.
+- [Complete handbook](RULES.html), [core rules](RULEBOOK.md), [quick start](QUICK_START.md).
+- [Starter builds](STARTER_RULEBOOK.md), [current card sheet](STARTER_KIT_CARDS.html), [card data](STARTER_KIT.json), [theme](STARTER_THEME.md).
+- [Six-track gallery](simulation-results/balance-tracks/TRACKS.html), [layering framework](LAYERING_FRAMEWORK.md), [backlog](BACKLOG.md).
 
-`engine.js` holds deterministic rules separately from the interface in `app.js`, so changes to timing, heat, movement, or contact can be tested without redesigning the screen. `PROJECT_CONTEXT.md` retains the old conversation's direction, and `GAMEPLAY_FRAMEWORK.md` records the broader proposed experiments.
+There is no network multiplayer, custom build editor, track editor or save system. Some connected collisions still group across hexes; physical locality and combined-crossing edge cases remain open. Human tests should assess repeated cooling, cheap Swerves and decision count.
 
-## Circuit and state experiments
+## Development
 
-Choose the original Hex ring or the Sprint ring, then New race. Sprint has roughly half the distance around the middle of the road (radius 3.5 versus 7), with four road lanes instead of five. The default is Sprint with one lap for quick playtests; laps remain configurable from 1–3.
+Run `npm test` for legacy and current prototype regressions. Run `npm run build` after changing simulation-engine, card or track sources. The browser uses **prototype-engine.js** and generated **browser-core.js / prototype-data.js**, built from the tested reactive candidate. **engine.js** remains the historical simulation input.
 
-The selected-car inspector shows coordinates, heading, lap/checkpoint progress, boost availability, recovery status, and other cars' hex distances. Ahead and behind are 60-degree cones relative to the observing car's heading; side covers the other four directional sectors. Adjacent means exactly one hex away; overlapping is reported separately. Other cars' headings are retained too. These are derived from actual positions, not race ranking.
-
-Start, checkpoint, and completed-lap crossing events are recorded for the latest resolved step and logged in Race notes. Boost substeps can each cross a gate. Events do not trigger abilities or grant rewards. Five seconds per complete planning/resolution round is the working fictional timescale; it does not impose a real-time timer.
-
-## Build and expansion framework
-
-See [LAYERING_FRAMEWORK.md](LAYERING_FRAMEWORK.md) for the recovered driver/frame/parts/tuning layers and their integration with the current base rules.
-
-## Four-player starter set
-
-[STARTER_SET.md](STARTER_SET.md) contains the proposed First Grid box and full card rules. [STARTER_CARDS.html](STARTER_CARDS.html) prints its 40 build cards; [STARTER_CARDS.json](STARTER_CARDS.json) contains the 20 designs and four preset builds. Rebuild the card files with node starter-set-cards.mjs. Point values remain provisional; see simulation-results/starter-set/REPORT.md for the first 444-race comparison.
-
-## Road and endurance experiments
-
-[ROAD_AND_ENDURANCE.md](ROAD_AND_ENDURANCE.md) defines Foundry Road, checkpoint/lap drivers, charged weapons and pit service. Run node road-suite.mjs; [findings](simulation-results/road-course/FINDINGS.md) summarize the 336-race comparison. Run node road-suite.mjs --stalemate-check for the focused bot-policy replay. Browser unchanged.
-
-Six-track simulation lab and one modest balance trial: see BALANCE_AND_TRACKS.md and simulation-results/balance-tracks/TRACKS.html. Run node balance-track-suite.mjs. Browser rules remain on the earlier engine.
-
-Current tabletop documentation: [Handbook](RULES.html), [quick start](QUICK_START.md), [core rules v0.3](RULEBOOK.md), [Furnace Run starter rules](STARTER_RULEBOOK.md), [starter setting](STARTER_THEME.md), and [current v0.2 build cards](STARTER_KIT_CARDS.html). Rebuild references with node starter-kit.mjs and node build-rulebook.mjs. STARTER_SET.md and STARTER_CARDS.* preserve the historical v0.1 design.
-
-## Current playable prototype
-
-Core v0.4: commit full stacks, reveal one card, choose simultaneous responses, move, repeat, then shift. Brake skips one card; Swerve replaces that direction. Base speed 3; first-gear start; turn limits; once-per-cycle Boost/Draft. Six tracks and basic/starter modes; optional Road pits. All players are selected by one user. Fields above four repeat starter builds; Reserve selects the same tuning for all cars.
-
-Run npm start and open http://127.0.0.1:4173/. Run npm test for legacy and playable-engine regressions. Run npm run build after changing candidate engine or card/track data; browser-core.js and prototype-data.js are generated from the tested simulation sources. engine.js remains the historical simulation input. See RULES.html for current rules and simulation-results/reactive-timing/REPORT.md for the latest subset.
+Run `node reactive-checks.mjs` for directed reactive checks and `node reactive-suite.mjs` for the latest representative subset. Its [report](simulation-results/reactive-timing/REPORT.md) covers 166 races and 51 checks. Older post-stack reports are historical comparisons: [base speed](simulation-results/base-speed/REPORT.md), [starter set](simulation-results/starter-set/REPORT.md), [Road/endurance](simulation-results/road-course/FINDINGS.md), [six-track balance](BALANCE_AND_TRACKS.md). Use the corresponding suite script to reproduce each; those results do not establish current timing balance.
