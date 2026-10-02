@@ -1,0 +1,5 @@
+[
+  "Every committed path has the requested length and legal turn count",
+  "All 240 races completed without invalid board/resource states",
+  "Gear-1-only fields remain at gear 1 and retain zero heat"
+]

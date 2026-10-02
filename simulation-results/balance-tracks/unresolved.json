@@ -1,0 +1,10 @@
+{
+  "invalid": [],
+  "cutoffs": [],
+  "known": [
+    "Connected collision groups may span multiple hexes; intended physical collisions remain hex-local.",
+    "Tie ranking is provisional.",
+    "Bots use greedy shifting and route planning, not optimal racing.",
+    "City and rally are one-route formats; Lapper intentionally has no refresh there."
+  ]
+}

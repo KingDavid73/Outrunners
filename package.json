@@ -2,5 +2,5 @@
   "name": "outrunners-loop-prototype",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.mjs", "test": "node --test engine.test.mjs" }
+  "scripts": { "start": "node server.mjs", "build": "node build-prototype.mjs", "test": "node --test engine.test.mjs prototype.test.mjs" }
 }

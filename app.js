@@ -1,5 +1,6 @@
 import { createRace, CIRCUITS, carState, clone, RULES, COLORS, COMMANDS, DIRECTIONS, key, same, road, position, hexDistance,
-  destination, intent, canMove, planReady, predictedConflicts, actionAllowed, submitPlans, resolveTick, nextRound, legalFacings } from './engine.js';
+  destination, intent, canMove, planReady, predictedConflicts, actionAllowed, submitPlans, resolveTick, nextRound, legalFacings, stackLength, turnCap, responseAllowed, draftSelection } from './prototype-engine.js';
+import {tracks,actionCost} from './prototype-data.js';
 
 const $ = id => document.getElementById(id);
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -21,8 +22,9 @@ const pathLine = (a, b, cls, color) => { const p = point(a), q = point(b); retur
 
 function buildTrack() {
   const track = CIRCUITS[race.circuit];
-  SIZE = race.circuit === 'sprint' ? 38 : 23;
-  $('track-name').textContent = track.name;
+  if(!['ring','sprint'].includes(race.circuit)){buildCourse();return;}
+  ORIGIN.x=440;ORIGIN.y=380;SIZE = race.circuit === 'sprint' ? 38 : 23;
+  $('track-name').textContent = track.name; document.querySelector('.track-options>span').textContent='Clockwise ↻';
   let cells = '';
   for (let q = -10; q <= 10; q++) for (let r = -10; r <= 10; r++) {
     if (hexDistance(q, r) <= track.outer + 1 && hexDistance(q, r) >= track.inner - 1) cells += polygon({ q, r }, road(q, r, race.circuit) ? 'cell' : 'offroad');
@@ -61,6 +63,18 @@ function buildTrack() {
   });
 }
 
+function buildCourse(){
+ const def=tracks[race.circuit],cells=def.road;
+ const coords=cells.map(position),xs=coords.map(p=>p.x),ys=coords.map(p=>p.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+ SIZE=Math.min(760/(maxX-minX+3),630/(maxY-minY+3));ORIGIN.x=440-(minX+maxX)/2*SIZE;ORIGIN.y=380-(minY+maxY)/2*SIZE;
+ $('track-name').textContent=def.name; document.querySelector('.track-options>span').textContent=def.format==='unordered'?'Checkpoints in any order':def.format==='point-to-point'?'Point to point':'Ordered checkpoints';
+ const checkpoints=def.checkpoints??[{q:8,r:-5},{q:0,r:5},{q:-7,r:0}],finish=def.finish??{q:0,r:-8};
+ const marks=checkpoints.map((c,i)=>({...c,label:String(i+1)})).concat({...finish,label:'FINISH'});
+ $('track').innerHTML=cells.map(c=>polygon(c,'cell')).join('')+(race.circuit==='road'?'':marks.flatMap(c=>[{q:c.q,r:c.r},...DIRECTIONS.map(([dq,dr])=>({q:c.q+dq,r:c.r+dr}))].filter(p=>road(p.q,p.r,race.circuit)).map(p=>polygon(p,'intent-cell',c.label==='FINISH'?'#cbe980':'#e7ac62'))).join(''))+marks.map(c=>{const p=point(c);return polygon(c,'intent-cell',c.label==='FINISH'?'#cbe980':'#e7ac62')+'<text class="gate-label" x="'+p.x+'" y="'+(p.y+4)+'">'+c.label+'</text>';}).join('')+'<text id="center-title" x="440" y="30" text-anchor="middle" class="center-title"></text><text id="center-phase" x="440" y="52" text-anchor="middle" class="center-phase"></text><g id="paths-layer"></g><g id="cars-layer"></g>';
+ if(race.pitsEnabled)for(const c of cells.filter(c=>c.r===-10&&c.q>=-4&&c.q<=4))$('paths-layer').insertAdjacentHTML('beforebegin',polygon(c,'intent-cell','#83dfab'));
+ race.cars.forEach(car=>{const group=document.createElementNS(svgNS,'g');group.id='car-token-'+car.id;group.dataset.car=car.id;group.setAttribute('class','car');group.setAttribute('tabindex','0');group.setAttribute('role','button');group.innerHTML='<circle class="selection-ring" r="22" stroke="'+car.color+'"/><g class="vehicle"><rect x="-14" y="-8" width="28" height="16" rx="5" fill="'+car.color+'"/><path d="M8 -5L14 0L8 5" fill="#e8f5ff"/></g><text class="car-label" y=".5">'+car.id+'</text>';$('cars-layer').appendChild(group);});
+}
+
 function renderTrack() {
   const shown = animationFrame || race;
   let overlay = '';
@@ -87,7 +101,7 @@ function renderTrack() {
   const occupants = new Map();
   shown.cars.forEach(car => { const k = key(car); if (!occupants.has(k)) occupants.set(k, []); occupants.get(k).push(car.id); });
   shown.cars.forEach(car => {
-    const group = $(`car-token-${car.id}`), p = point(car), shared = occupants.get(key(car));
+    const group = $(`car-token-${car.id}`); if(!group)return; const p = point(car), shared = occupants.get(key(car));
     const index = shared.indexOf(car.id), angle = index * Math.PI * 2 / shared.length;
     const offset = shared.length > 1 ? { x: Math.cos(angle) * 10, y: Math.sin(angle) * 10 } : { x: 0, y: 0 };
     group.style.transform = `translate(${p.x + offset.x}px, ${p.y + offset.y}px)`;
@@ -103,29 +117,34 @@ function renderTrack() {
 function status(car) {
   if (car.wrecked) return 'Recovering';
   if (car.stalled) return 'Stopped';
-  if (race.phase === 'planning') return `${car.plan.length}/${car.gear} planned`;
+  if (race.phase === 'planning') return `${car.plan.length}/${stackLength(car)} planned`;
   if (race.phase === 'actions') return canMove(car, race.tick) ? `Move ${car.plan[race.tick]}` : 'No moves left';
   return `Lap ${Math.min(car.lap + 1, race.laps)}/${race.laps}`;
 }
 
 function cardHTML(car) {
-  const commands = Array.from({ length: car.gear }, (_, i) => {
+  const commands = Array.from({ length: stackLength(car) }, (_, i) => {
     const command = car.plan[i], revealed = race.phase === 'actions' && i === race.tick, done = race.phase !== 'planning' && i < race.tick;
     const concealed = race.phase === 'actions' && i > race.tick;
     return `<span class="command${!command ? ' empty' : ''}${done ? ' done' : ''}${revealed ? ' revealed' : ''}" title="${concealed ? 'Unrevealed command' : command || 'Empty slot'}">${concealed ? '·' : glyph[command] || i + 1}</span>`;
   }).join('');
-  const stats = `<div class="stats"><span>Gear <b>${car.gear}</b></span><span class="${car.heat >= 5 ? 'hot' : ''}">Heat <b>${car.heat}/6</b></span><span class="${car.hull <= 3 ? 'hurt' : ''}">Hull <b>${car.hull}/6</b></span></div>`;
+  const stats = `<div class="stats"><span>Gear <b>${car.gear}${car.gear===5?' · top':''}</b></span><span class="${car.heat >= 5 ? 'hot' : ''}">Heat <b>${car.heat}/${car.heatCap}</b></span><span class="${car.hull <= 3 ? 'hurt' : ''}">Hull <b>${car.hull}/${car.maxHull}</b></span></div><p class="micro">${stackLength(car)} movement cards · ${turnCap(car)} programmed turns${car.mods.chargedWeapon?' · Ammo '+car.ammo:''}${car.mods.engineSpecial?' · Reserve '+(car.specialSpent?'spent':car.tuning):''}${car.serviceThisCycle?' · Pit service':''}</p>`;
   let controls = '';
   if (race.phase === 'planning') {
-    controls = `<div class="commands" aria-label="${car.name} movement sequence">${commands}</div><div class="input-row">${COMMANDS.map(command => `<button data-command="${command}" aria-label="${car.name} ${command === 'F' ? 'Forward' : command === 'L' ? 'Left' : 'Right'}" ${car.plan.length >= car.gear ? 'disabled' : ''}>${glyph[command]} ${command === 'F' ? 'Forward' : command === 'L' ? 'Left' : 'Right'}</button>`).join('')}<button class="small" data-edit="back" aria-label="Undo last command for ${car.name}" ${car.plan.length ? '' : 'disabled'}>⌫</button></div><div class="plan-tools"><button data-edit="fill" ${car.plan.length >= car.gear ? 'disabled' : ''}>Fill with forward</button><button data-edit="clear" ${car.plan.length ? '' : 'disabled'}>Clear</button></div>`;
+    controls = `<div class="commands" aria-label="${car.name} movement sequence">${commands}</div><div class="input-row">${COMMANDS.map(command => `<button data-command="${command}" aria-label="${car.name} ${command === 'F' ? 'Forward' : command === 'L' ? 'Left' : 'Right'}" ${car.plan.length >= stackLength(car) || command!=='F'&&car.plan.filter(c=>c!=='F').length>=turnCap(car) ? 'disabled' : ''}>${glyph[command]} ${command === 'F' ? 'Forward' : command === 'L' ? 'Left' : 'Right'}</button>`).join('')}<button class="small" data-edit="back" aria-label="Undo last command for ${car.name}" ${car.plan.length ? '' : 'disabled'}>⌫</button></div><div class="plan-tools"><button data-edit="fill" ${car.plan.length >= stackLength(car) ? 'disabled' : ''}>Fill with forward</button><button data-edit="clear" ${car.plan.length ? '' : 'disabled'}>Clear</button></div>`;
   } else if (race.phase === 'actions') {
-    const actions = [['pass', 'Pass', 'no heat'], ['brake', 'Brake', '+1 heat'], ['boost', 'Boost', car.boostUsed ? 'used this round' : '+2 heat · +1 hex'], ['left', '↖ Swerve left', '+2 heat'], ['straight', '↑ Straighten', '+2 heat'], ['right', '↗ Swerve right', '+2 heat']];
-    controls = `<div class="commands">${commands}</div><div class="action-buttons">${actions.map(([action, label, detail]) => `<button data-action="${action}" class="${car.action === action ? 'active' : ''}" aria-pressed="${car.action === action}" ${actionAllowed(car, race.tick, action) ? '' : 'disabled'}>${label}<small>${detail}</small></button>`).join('')}</div>`;
+    const actions = [['pass','Pass','keep revealed move'],['brake','Brake','skip this card · +1 heat'],['boost','Boost',car.boostUsed?'used this cycle':`+${actionCost(car,'boost')} heat · +1 hex`],['left','↖ Swerve left',`replace card · +${actionCost(car,'left')} heat`],['right','↗ Swerve right',`replace card · +${actionCost(car,'right')} heat`],['draft','Draft',car.draftUsed?'used this cycle':'locked gap benefit · no heat']];
+    if(car.mods.vent)actions.push(['vent','Vent','remove up to 2 heat']);
+    if(car.mods.engineSpecial)actions.push([car.tuning,car.tuning==='burst'?'Burst reserve':'Coolant reserve',car.specialSpent?'spent':car.tuning==='burst'?`+2 hex · +${actionCost(car,'burst')} heat`:'remove up to 3 heat']);
+    if(car.mods.chargedWeapon)actions.push(['chargePulse','Capacitor Pulse','2 hull · 1 charge · +1 heat']);
+    if(race.pitsEnabled)actions.push(['pit','Pit service','commit next cycle if still in lane']);
+    controls = `<div class="commands">${commands}</div><div class="action-buttons">${actions.map(([action, label, detail]) => `<button data-action="${action}" class="${car.action === action ? 'active' : ''}" aria-pressed="${car.action === action}" ${responseAllowed(car,race,action) ? '' : 'disabled'}>${label}<small>${detail}</small></button>`).join('')}</div>`;
+    if(car.action==='draft')controls+=`<div class="input-row">${['L','R'].map(side=>`<button data-draft-side="${side}" ${draftSelection({...car,draftSide:side},race)?'':'disabled'} class="${(car.draftSide??'L')===side?'active':''}">Draft ${side==='L'?'left':'right'}</button>`).join('')}</div>`;
   } else if (race.phase === 'cleanup') {
     if (car.wrecked) controls = '<p class="micro">Returns with full hull, zero heat, and gear 1.</p>';
     else if (car.forcedDownshift) controls = `<p class="micro">Overheated → forced gear ${Math.max(1, car.gear - 1)}.</p>`;
-    else controls = `<div class="cleanup-select">${[[-1, '↓ Down'], [0, 'Hold'], [1, '↑ Up']].map(([shift, label]) => `<button data-shift="${shift}" class="${(shifts[car.id] || 0) === shift ? 'active' : ''}" aria-pressed="${(shifts[car.id] || 0) === shift}" ${shift === -1 && car.gear === 1 || shift === 1 && car.gear === 5 ? 'disabled' : ''}>${label}</button>`).join('')}</div>`;
-    if (car.stalled || car.wrecked) {
+    else controls = `<div class="cleanup-select">${[[-2, '↓↓ Double Down'], [-1, '↓ Down'], [0, 'Hold'], [1, '↑ Up']].map(([shift, label]) => `<button data-shift="${shift}" class="${(shifts[car.id] || 0) === shift ? 'active' : ''}" aria-pressed="${(shifts[car.id] || 0) === shift}" ${shift === -2 && car.gear < 3 || shift === -1 && car.gear === 1 || shift === 1 && (car.gear === 5 || race.cars.some(o=>o.id!==car.id&&same(o,car))) ? 'disabled' : ''}>${label}</button>`).join('')}</div>`;
+    if ((car.stalled || car.wrecked) && !car.severeCrash) {
       const options = legalFacings(car, race.circuit), chosen = facings[car.id] ?? (options.includes(car.facing) ? car.facing : options[0]);
       controls += `<p class="recovery-label">Recovery heading</p><select class="recovery-select" data-facing="${car.id}" aria-label="${car.name} recovery heading">${options.map(i => `<option value="${i}" ${i === chosen ? 'selected' : ''}>${directionNames[i]}</option>`).join('')}</select>`;
     }
@@ -134,15 +153,15 @@ function cardHTML(car) {
 }
 
 function render() {
-  const total = race.cars.reduce((n, c) => n + c.gear, 0), entered = race.cars.reduce((n, c) => n + c.plan.length, 0);
+  const total = race.cars.reduce((n, c) => n + stackLength(c), 0), entered = race.cars.reduce((n, c) => n + c.plan.length, 0);
   const conflicts = race.phase === 'actions' && !busy ? predictedConflicts(race) : [];
   $('round-label').textContent = `ROUND ${String(race.round).padStart(2, '0')}${race.phase === 'actions' ? ` / STEP ${race.tick + 1}` : ''}`;
   document.querySelectorAll('[data-phase]').forEach(el => el.classList.toggle('current', el.dataset.phase === race.phase));
   $('phase-title').textContent = busy ? 'Moving together…' : { planning: 'Choose every racing line.', actions: `Step ${race.tick + 1}: react, or pass.`, cleanup: 'Set your next gear.', finished: race.winners.length > 1 ? 'A shared finish.' : `Car ${race.winners[0]} takes it.` }[race.phase];
   $('phase-help').textContent = {
-    planning: 'You control all cars. Queue one direction per gear, then reveal the first move together.',
+    planning: 'Commit full stacks: base speed 3 + gear − 1. Turn allowance is 1 / 2 / 2 / 2 / 0 before build modifiers.',
     actions: 'Dashed hexes show planned destinations. Choose one action per car; movement and damage resolve together.',
-    cleanup: 'Down cools 1 heat. Up adds 1 heat. Your gear is the number of moves you must plan next round.',
+    cleanup: 'Shift only after the full stack. Down cools 2; Up adds 1 heat. Double Down exerts 2 heat before cooling.',
     finished: 'The first car through all checkpoints and the finish wins. Start a new race to try another line.'
   }[race.phase];
   $('conflicts').innerHTML = conflicts.map(c => `<div>⚠ ${c.text}</div>`).join('');
@@ -152,18 +171,21 @@ function render() {
   $('run').hidden = race.phase !== 'actions'; $('run').disabled = busy || conflicts.length > 0;
   $('run').title = conflicts.length ? 'Resolve this conflict first.' : 'Pass automatically until the next predicted conflict.';
   $('undo').disabled = busy || !history.length;
-  $('restart').disabled = busy; $('player-count').disabled = busy; $('lap-count').disabled = busy; $('circuit').disabled = busy;
+  $('restart').disabled = busy; $('player-count').disabled = busy; $('lap-count').disabled = busy; $('circuit').disabled = busy; $('build-mode').disabled=busy; $('tuning').disabled=busy; $('pits').disabled=busy; $('lap-count').disabled=busy||['city','rally'].includes($('circuit').value);
   $('control-hint').textContent = {
-    planning: 'Turn 60° and move one hex. All cars start in gear 3.',
+    planning: 'Start at gear 1 with three cards. Only the current card is revealed after commitment.',
     actions: 'Future commands stay locked. A car with no moves left stays on the track; it can still boost once.',
-    cleanup: 'No automatic cooling. At gear 4–5, each turn adds 1 heat.',
+    cleanup: 'Gear 1 clears heat. Clean movement adds no heat. Sharing a hex blocks Up.',
     finished: 'Change Cars or Laps above, then start a new race.'
   }[race.phase];
   $('log-count').textContent = `${race.log.length} events`;
   $('log').innerHTML = race.log.length ? race.log.slice(-16).reverse().map(entry => `<div class="log-entry"><time>ROUND ${entry.round} · STEP ${entry.tick}</time>${entry.message}</div>`).join('') : '<p class="empty-log">Contact, actions, and mistakes will appear here.</p>';
   if (busy) $('cars').querySelectorAll('button, select').forEach(el => { el.disabled = true; });
-  const state = carState(race, selected);
-  $('state-inspector').innerHTML = `<p class="micro">Car ${selected} · Hex (${state.q}, ${state.r}) · ${directionNames[state.facing]}<br>Completed laps ${state.lap}/${race.laps} · Next: ${state.nextCheckpoint === 0 ? 'finish / start' : 'checkpoint ' + state.nextCheckpoint}<br>${state.wrecked ? 'Wrecked' : state.stalled ? 'Stopped' : 'Running'} · Boost ${state.boostAvailable ? 'ready' : 'used'}<br>Last step crossings: ${state.crossings.map(e => e.kind === 'checkpoint' ? 'checkpoint ' + e.gate : e.kind).join(', ') || 'none'}</p><p class="micro">${state.neighbors.map(n => `Car ${n.id}: ${n.distance} hex${n.distance === 1 ? '' : 'es'} · ${n.relative}${n.adjacent ? ' · adjacent' : ''}${n.sameHeading ? ' · same heading' : ''}`).join('<br>') || 'No other cars'}</p><p class="micro">Ahead / behind use this car’s heading and a 60° cone. Adjacent means one hex away. No abilities activate yet.</p>`;
+  const state = race.cars.length ? carState(race, selected) : null;
+  if(state){
+  $('state-inspector').innerHTML = `<p class="micro">Car ${selected} · Hex (${state.q}, ${state.r}) · ${directionNames[state.facing]}<br>Completed laps ${state.lap}/${race.laps} · Next: ${state.nextCheckpoint === 0 ? 'finish / start' : 'checkpoint ' + state.nextCheckpoint}<br>${state.wrecked ? 'Wrecked' : state.stalled ? 'Stopped' : 'Running'} · Boost ${state.boostAvailable ? 'ready' : 'used'}<br>Last step crossings: ${state.crossings.map(e => e.kind === 'checkpoint' ? 'checkpoint ' + e.gate : e.kind).join(', ') || 'none'}</p><p class="micro">${state.neighbors.map(n => `Car ${n.id}: ${n.distance} hex${n.distance === 1 ? '' : 'es'} · ${n.relative}${n.adjacent ? ' · adjacent' : ''}${n.sameHeading ? ' · same heading' : ''}`).join('<br>') || 'No other cars'}</p><p class="micro">Ahead / behind use this car’s heading and a 60° cone. Adjacent means one hex away. Range and relative position are derived from the board.</p>`;
+  }else $('state-inspector').innerHTML='<p>All racers finished.</p>';
+  $('cars').insertAdjacentHTML('beforeend',race.finishedCars.map(c=>`<article class="car-card"><h3>🏁 ${c.name}</h3><p>${c.assignedLast?'Remaining place assigned':`Finished cycle ${c.finishStamp.round}, step ${c.finishStamp.step}`}</p></article>`).join(''));
   renderTrack();
 }
 
@@ -177,6 +199,7 @@ async function move() {
     animationFrame = frame; renderTrack(); await wait(reducedMotion ? 40 : 420);
   }
   animationFrame = null; race = result.race; shifts = {}; facings = {};
+  if(!race.cars.some(c=>c.id===selected))selected=race.cars[0]?.id??selected;
   busy = false; render();
 }
 
@@ -195,7 +218,8 @@ async function runToConflict() {
 
 function restart() {
   running = false; history = []; shifts = {}; facings = {}; selected = 1;
-  race = createRace(Number($('player-count').value), Number($('lap-count').value), $('circuit').value);
+  const oneRoute=['city','rally'].includes($('circuit').value);if(oneRoute)$('lap-count').value='1';
+  race = createRace(Number($('player-count').value), Number($('lap-count').value), $('circuit').value,$('build-mode').value,$('tuning').value,$('pits').checked);
   buildTrack(); render();
 }
 
@@ -203,11 +227,12 @@ $('cars').addEventListener('click', event => {
   const button = event.target.closest('button'), card = event.target.closest('[data-car]');
   if (!button || !card || busy || button.disabled) return;
   const car = race.cars.find(c => c.id === Number(card.dataset.car)); selected = car.id;
-  if (button.dataset.command) car.plan.push(button.dataset.command);
+  if (button.dataset.command && car.plan.length<stackLength(car) && (button.dataset.command==='F'||car.plan.filter(c=>c!=='F').length<turnCap(car))) car.plan.push(button.dataset.command);
   if (button.dataset.edit === 'back') car.plan.pop();
   if (button.dataset.edit === 'clear') car.plan = [];
-  if (button.dataset.edit === 'fill') while (car.plan.length < car.gear) car.plan.push('F');
-  if (button.dataset.action) car.action = button.dataset.action;
+  if (button.dataset.edit === 'fill') while (car.plan.length < stackLength(car)) car.plan.push('F');
+  if (button.dataset.action){car.action=button.dataset.action;if(car.action==='draft')car.draftSide=['L','R'].find(side=>draftSelection({...car,draftSide:side},race));if(car.action==='chargePulse')car.pulseTarget=race.cars.find(o=>o.id!==car.id&&same(o,destination(car,'F')))?.id;}
+  if (button.dataset.draftSide)car.draftSide=button.dataset.draftSide;
   if (button.dataset.shift) shifts[car.id] = Number(button.dataset.shift);
   render();
 });

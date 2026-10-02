@@ -1,0 +1,267 @@
+{
+  "version": "0.1",
+  "status": "Untested design proposal",
+  "pointCap": 10,
+  "cards": [
+    {
+      "id": "D01",
+      "name": "Mara Voss",
+      "type": "Driver",
+      "points": 2,
+      "count": 1,
+      "text": "Boost costs you 1 less heat.",
+      "note": "Applies to Burst Reserve too. Minimum cost zero."
+    },
+    {
+      "id": "D02",
+      "name": "Iri Vale",
+      "type": "Driver",
+      "points": 2,
+      "count": 1,
+      "text": "Swerve Left and Swerve Right cost you 1 less heat.",
+      "note": ""
+    },
+    {
+      "id": "D03",
+      "name": "Dax Rook",
+      "type": "Driver",
+      "points": 1,
+      "count": 1,
+      "text": "When ordinary two-car rubbing exchanges headings, keep your incoming heading instead.",
+      "note": "The other car receives your incoming heading normally. Damage and severe crashes are unchanged."
+    },
+    {
+      "id": "D04",
+      "name": "Sol Renn",
+      "type": "Driver",
+      "points": 1,
+      "count": 1,
+      "text": "After you actually take a free cleanup upshift earned by Draft, remove 1 heat.",
+      "note": "No trigger if the shift is blocked or declined."
+    },
+    {
+      "id": "F01",
+      "name": "Arrow",
+      "type": "Frame",
+      "points": 3,
+      "count": 1,
+      "text": "While in top gear, add 1 Forward card to your movement stack.",
+      "note": "Base speed 3 · gears 1–5 · heat 6 · hull 6. Four slots: engine, tires, body, utility. Start gear 1. Movement 3/4/5/6/8. Top gear remains straight-only."
+    },
+    {
+      "id": "F02",
+      "name": "Switchback",
+      "type": "Frame",
+      "points": 3,
+      "count": 1,
+      "text": "In gear 2, you may include up to three turn cards in your stack.",
+      "note": "Base speed 3 · gears 1–5 · heat 6 · hull 6. Four slots: engine, tires, body, utility. Start gear 1."
+    },
+    {
+      "id": "F03",
+      "name": "Bulwark",
+      "type": "Frame",
+      "points": 3,
+      "count": 1,
+      "text": "Your maximum hull is 8.",
+      "note": "Base speed 3 · gears 1–5 · heat 6 · hull 6. Four slots: engine, tires, body, utility. Start gear 1. Start and recover at modified maximum hull."
+    },
+    {
+      "id": "F04",
+      "name": "Relay",
+      "type": "Frame",
+      "points": 3,
+      "count": 1,
+      "text": "Your heat capacity is 7.",
+      "note": "Base speed 3 · gears 1–5 · heat 6 · hull 6. Four slots: engine, tires, body, utility. Start gear 1. Overheat above your modified cap."
+    },
+    {
+      "id": "E00",
+      "name": "Stock Engine",
+      "type": "Engine",
+      "points": 0,
+      "count": 4,
+      "text": "No public modifier.",
+      "note": "",
+      "tuning": [
+        {
+          "name": "Coolant Reserve",
+          "text": "Action — once per race: remove up to 3 heat. Heat cost 0."
+        },
+        {
+          "name": "Burst Reserve",
+          "text": "Action — once per race: Boost up to two hexes straight ahead instead of one. Heat cost 2; normal Boost modifiers apply."
+        }
+      ]
+    },
+    {
+      "id": "E01",
+      "name": "Cooling Engine",
+      "type": "Engine",
+      "points": 1,
+      "count": 2,
+      "text": "Your voluntary Down or Exerted Double Down removes 1 additional heat.",
+      "note": "Exertion is paid first. One cooling payment; no forced-downshift cooling.",
+      "tuning": [
+        {
+          "name": "Coolant Reserve",
+          "text": "Action — once per race: remove up to 3 heat. Heat cost 0."
+        },
+        {
+          "name": "Burst Reserve",
+          "text": "Action — once per race: Boost up to two hexes straight ahead instead of one. Heat cost 2; normal Boost modifiers apply."
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "Efficient Engine",
+      "type": "Engine",
+      "points": 2,
+      "count": 2,
+      "text": "Your ordinary cleanup Up costs 1 less heat.",
+      "note": "Does not grant an extra shift.",
+      "tuning": [
+        {
+          "name": "Coolant Reserve",
+          "text": "Action — once per race: remove up to 3 heat. Heat cost 0."
+        },
+        {
+          "name": "Burst Reserve",
+          "text": "Action — once per race: Boost up to two hexes straight ahead instead of one. Heat cost 2; normal Boost modifiers apply."
+        }
+      ]
+    },
+    {
+      "id": "T00",
+      "name": "Standard Tires",
+      "type": "Tires / suspension",
+      "points": 0,
+      "count": 4,
+      "text": "No modifier.",
+      "note": ""
+    },
+    {
+      "id": "T01",
+      "name": "Street Tires",
+      "type": "Tires / suspension",
+      "points": 1,
+      "count": 2,
+      "text": "Swerve Left and Swerve Right cost you 1 less heat.",
+      "note": "Reductions stack, minimum zero. Top-gear prohibition remains."
+    },
+    {
+      "id": "T02",
+      "name": "Cornering Tires",
+      "type": "Tires / suspension",
+      "points": 2,
+      "count": 2,
+      "text": "In gears 3 and 4, you may include up to three turn cards in your stack.",
+      "note": "No extra movement spaces."
+    },
+    {
+      "id": "A00",
+      "name": "Standard Body",
+      "type": "Aero / body",
+      "points": 0,
+      "count": 4,
+      "text": "No modifier.",
+      "note": ""
+    },
+    {
+      "id": "A01",
+      "name": "Light Armor",
+      "type": "Aero / body",
+      "points": 1,
+      "count": 2,
+      "text": "Your maximum hull increases by 1.",
+      "note": "Applies on setup and wreck recovery."
+    },
+    {
+      "id": "A02",
+      "name": "Bumper",
+      "type": "Aero / body",
+      "points": 2,
+      "count": 2,
+      "text": "Reduce your hull loss from the first damaging car-contact substep each cycle by 1.",
+      "note": "Automatic. Reset each cycle. Harmless contact does not use it. No protection from walls, heat, or Pulse. Stopping/headings remain."
+    },
+    {
+      "id": "U00",
+      "name": "Empty Utility Mount",
+      "type": "Weapon / utility",
+      "points": 0,
+      "count": 4,
+      "text": "No modifier.",
+      "note": ""
+    },
+    {
+      "id": "U01",
+      "name": "Vent Kit",
+      "type": "Weapon / utility",
+      "points": 1,
+      "count": 2,
+      "text": "Action: remove up to 2 heat. Heat cost 0.",
+      "note": "Replaces your ordinary action."
+    },
+    {
+      "id": "U02",
+      "name": "Pulse Emitter",
+      "type": "Weapon / utility",
+      "points": 2,
+      "count": 2,
+      "text": "Action: choose a car in the adjacent hex directly ahead. After action movement, if it remains in that hex, it loses 1 hull. Heat cost 2.",
+      "note": "Lock car and hex. Misses still spend heat. Resolve valid shots together after movement; no collision or heading change."
+    }
+  ],
+  "builds": [
+    {
+      "name": "Straight-line racer",
+      "color": "Blue",
+      "ids": [
+        "D01",
+        "F01",
+        "E02",
+        "T00",
+        "A01",
+        "U02"
+      ]
+    },
+    {
+      "name": "Technical racer",
+      "color": "Purple",
+      "ids": [
+        "D02",
+        "F02",
+        "E01",
+        "T02",
+        "A01",
+        "U01"
+      ]
+    },
+    {
+      "name": "Contact racer",
+      "color": "Orange",
+      "ids": [
+        "D03",
+        "F03",
+        "E01",
+        "T01",
+        "A02",
+        "U02"
+      ]
+    },
+    {
+      "name": "Thermal racer",
+      "color": "Yellow",
+      "ids": [
+        "D04",
+        "F04",
+        "E02",
+        "T01",
+        "A02",
+        "U01"
+      ]
+    }
+  ]
+}

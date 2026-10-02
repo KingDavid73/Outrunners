@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {candidateSource} from './simulate.mjs';
-async function build({stop=true,draft=false,freeShift=false,fullRace=false,lowGearSafe=false,redesignedDraft=false,blockSharingShift=false,draftReward='follow',gearOneReset=false,downCooling=1,cornerSlowdown='none',cornerHeat=true,rollingWindows=false,maxStraight=false,doubleDownshift=false}={}) {
+async function build({stop=true,draft=false,freeShift=false,fullRace=false,lowGearSafe=false,redesignedDraft=false,blockSharingShift=false,draftReward='follow',gearOneReset=false,downCooling=1,cornerSlowdown='none',cornerHeat=true,rollingWindows=false,maxStraight=false,doubleDownshift=false,transformSource}={}) {
   let s=candidateSource;
   if(lowGearSafe){
     const marker='      group.forEach(i => involved.add(i));';
@@ -156,6 +156,7 @@ export function draftDestination(car,race){
     s=s.replace('    if(!car.wrecked&&!car.forcedDownshift&&Number(shifts[car.id])===-2&&car.gear>=3)', "    if(!car.wrecked&&!car.forcedDownshift&&Number(shifts[car.id])===-2&&car.gear<3)throw new Error('Double downshift requires gear 3 or higher.');\n    if(!car.wrecked&&!car.forcedDownshift&&Number(shifts[car.id])===-2&&car.gear>=3)");
   }
   if(fullRace){const a=s.indexOf('    const finishers = next.cars.filter'),b=s.indexOf('    frames.push(clone(next));',a);assert.ok(a>=0&&b>a);s=s.slice(0,a)+`    for(const car of next.cars.filter(c=>c.lap>=next.laps&&!c.finishStamp)){car.finishStamp={round:next.round,step:next.tick+1,extraIndex:boostStep?extraIndex:0,boostStep};car.stalled=true;car.q=100+car.id;car.r=0;}\n`.replace('boostStep?extraIndex:0',redesignedDraft?'boostStep?extraIndex:0':'boostStep?1:0')+s.slice(b);}
+  if(transformSource)s=transformSource(s);
   return import('data:text/javascript;base64,'+Buffer.from(s).toString('base64'));
 }
 

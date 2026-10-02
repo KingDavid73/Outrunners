@@ -1,0 +1,9 @@
+{
+  "invalid": [],
+  "cutoffs": [],
+  "known": [
+    "Historical connected-contact grouping retained; intended hex-local pileup edge remains open.",
+    "Costs can cancel attacks; action-movement crashes cancel pending stationary actions; valid simultaneous Pulse hits are batched.",
+    "Oval tracks and greedy bots are not optimal human play."
+  ]
+}

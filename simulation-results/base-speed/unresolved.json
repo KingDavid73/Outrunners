@@ -1,0 +1,9 @@
+{
+  "invalid": [],
+  "cutoffs": [],
+  "known": [
+    "Connected-incident collision grouping remains historical; hex-local pileups not tested.",
+    "Greedy shift policy and symmetric oval tracks; not optimized human driving.",
+    "First-gear-only cohort is a policy diagnostic, not a proposed new rule."
+  ]
+}

@@ -35,3 +35,20 @@ Shared-hex cleanup upshift blocking (including free Draft shifts), with Boost st
 - Specify remaining-car ordering and unanimous consent when ending a race after the podium.
 
 See simulation-results/rules-audit/REPORT.md for observations. Proposed rules here have not changed the browser or historical simulation results.
+
+- Base-speed revision: standard base speed 3; stack length = base speed + gear - 1 (3 to 7 spaces), standard start gear 1. Update browser and simulation candidate before retesting; historical results use the old distance formula. Review gear-1 heat reset/contact and wreck recovery with the faster minimum movement.
+
+- Base-speed follow-up: 240 races completed with no invalid states; see simulation-results/base-speed/REPORT.md. Revised standard first-gear starts tighten podiums, but low-gear sharing/shift policy keeps bots at gear 1 often. Gear-3 rolling starts reduce Ring race length substantially and increase wall hits. Mixed-policy and technical-track tests remain useful; no browser changes.
+
+- Starter layer tested: 444 races and 21 directed checks; all finished without invalid states. See simulation-results/starter-set/REPORT.md. Compare Burst versus Coolant tuning, Yellow thermal identity, and top-gear exposure on varied tracks before adjusting points. Card effects are simulation-only. Action-movement stop/wreck cancels pending stationary effects; valid Pulse hits batch simultaneously.
+
+- Foundry Road/endurance suite: 335/336 full fields completed, 35 directed checks, zero invalid states. Road/lap/checkpoint/pit candidates in ROAD_AND_ENDURANCE.md; findings in simulation-results/road-course/FINDINGS.md. Multi-lap podium gaps exceed target. Isolate durable build / retained-heading advantage, compare service payoff and pit policy, and test contact-aware driving before changing card prices. One repeated-head-on bot loop is logged; visible head-on avoidance finishes that replay without a rule change. Browser unchanged.
+
+- Six-track trial: figure eight, unordered-checkpoint city, and point-to-point rally implemented in simulation. One modest adjusted profile tested against original values in 256 races; all finished, zero invalid states. Road three-lap podium gap improves 7.75 to 6.83, but Sprint and eight-car figure-eight gaps worsen. Durable build still dominates long figure-eight fields. See BALANCE_AND_TRACKS.md. Keep collision locality, starting-slot fairness and ties open; reconcile course formats and current rules with the playable browser before presenting it as the current game.
+
+## Reactive timing subset — October 1, 2026
+
+- Keep reveal-card → simultaneous secret responses → movement; shift only at stack end. Brake consumes one card and Swerve replaces its direction.
+- Investigate the logged solo first-gear Road braking stall; no new recovery rule is implied.
+- Human-test repeated Vent and discounted Swerve opportunities, decision count per stack, and whether high-speed steering commitment remains meaningful.
+- Latest comparison: simulation-results/reactive-timing/REPORT.md. Historical post-stack reports are not current timing balance evidence.

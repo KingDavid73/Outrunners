@@ -1,0 +1,2168 @@
+{
+  "total": 444,
+  "completed": 444,
+  "invalid": [],
+  "summaries": [
+    {
+      "cohort": "baseline",
+      "track": "sprint",
+      "races": 10,
+      "completed": 10,
+      "winnerCycles": 4,
+      "podiumGap": 1.3,
+      "within2": 10,
+      "placeGaps": [
+        0,
+        1.1,
+        1.3,
+        1.4
+      ],
+      "meanHeat": 0.3333333333333333,
+      "gear1Pct": 74.24242424242425,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 40,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 30,
+        "pileup": 11,
+        "sharedHexUpshiftBlocked": 11,
+        "rub": 2
+      },
+      "actions": {
+        "boost": 61,
+        "right": 23,
+        "pass": 75
+      }
+    },
+    {
+      "cohort": "baseline",
+      "track": "ring",
+      "races": 10,
+      "completed": 10,
+      "winnerCycles": 7.1,
+      "podiumGap": 2.2,
+      "within2": 7,
+      "placeGaps": [
+        0,
+        1.3,
+        2.2,
+        2.2
+      ],
+      "meanHeat": 0.8005865102639296,
+      "gear1Pct": 60.117302052785924,
+      "gear5Pct": 0.2932551319648094,
+      "wreckedCars": 2,
+      "entrants": 40,
+      "walls": 6,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 30,
+        "pileup": 12,
+        "sharedHexUpshiftBlocked": 21,
+        "draftCommitted": 15,
+        "draftMovementOnly": 14,
+        "rub": 7,
+        "draftShiftEarned": 1,
+        "freeDraftShiftUsed": 1
+      },
+      "actions": {
+        "boost": 121,
+        "right": 16,
+        "pass": 141,
+        "draft": 15,
+        "left": 9
+      }
+    },
+    {
+      "cohort": "identical-Blue",
+      "track": "sprint",
+      "races": 10,
+      "completed": 10,
+      "winnerCycles": 4,
+      "podiumGap": 2,
+      "within2": 10,
+      "placeGaps": [
+        0,
+        1.4,
+        2,
+        2
+      ],
+      "meanHeat": 0.004672897196261682,
+      "gear1Pct": 80.37383177570094,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 40,
+      "walls": 1,
+      "specialUsed": 30,
+      "events": {
+        "lowSpeedContact": 30,
+        "specialBurst": 30,
+        "draftCommitted": 10,
+        "draftMovementOnly": 10,
+        "rub": 1
+      },
+      "actions": {
+        "burst": 30,
+        "right": 25,
+        "boost": 79,
+        "draft": 10,
+        "pass": 28,
+        "left": 3
+      }
+    },
+    {
+      "cohort": "identical-Blue",
+      "track": "ring",
+      "races": 10,
+      "completed": 10,
+      "winnerCycles": 6.9,
+      "podiumGap": 1.2,
+      "within2": 10,
+      "placeGaps": [
+        0,
+        0.6,
+        1.2,
+        2.2
+      ],
+      "meanHeat": 0.6044303797468354,
+      "gear1Pct": 44.620253164556964,
+      "gear5Pct": 12.658227848101266,
+      "wreckedCars": 1,
+      "entrants": 40,
+      "walls": 28,
+      "specialUsed": 38,
+      "events": {
+        "lowSpeedContact": 30,
+        "specialBurst": 38,
+        "draftCommitted": 16,
+        "draftMovementOnly": 15,
+        "pileup": 9,
+        "sharedHexUpshiftBlocked": 13,
+        "rub": 16,
+        "pulseMiss": 3,
+        "pulseHit": 1,
+        "draftShiftEarned": 1,
+        "freeDraftShiftUsed": 1
+      },
+      "actions": {
+        "burst": 38,
+        "right": 23,
+        "boost": 83,
+        "draft": 16,
+        "pass": 115,
+        "pulse": 4
+      }
+    },
+    {
+      "cohort": "identical-Purple",
+      "track": "sprint",
+      "races": 10,
+      "completed": 10,
+      "winnerCycles": 4,
+      "podiumGap": 2,
+      "within2": 10,
+      "placeGaps": [
+        0,
+        1.3,
+        2,
+        2
+      ],
+      "meanHeat": 0.22065727699530516,
+      "gear1Pct": 82.62910798122066,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 40,
+      "walls": 0,
+      "specialUsed": 30,
+      "events": {
+        "lowSpeedContact": 30,
+        "specialBurst": 30,
+        "draftCommitted": 10,
+        "draftMovementOnly": 10,
+        "vent": 10
+      },
+      "actions": {
+        "burst": 30,
+        "right": 21,
+        "boost": 81,
+        "draft": 10,
+        "pass": 19,
+        "vent": 10,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "identical-Purple",
+      "track": "ring",
+      "races": 10,
+      "completed": 10,
+      "winnerCycles": 8.1,
+      "podiumGap": 1,
+      "within2": 9,
+      "placeGaps": [
+        0,
+        0.3,
+        1,
+        1.4
+      ],
+      "meanHeat": 0.5868945868945868,
+      "gear1Pct": 51.566951566951566,
+      "gear5Pct": 12.250712250712251,
+      "wreckedCars": 6,
+      "entrants": 40,
+      "walls": 31,
+      "specialUsed": 31,
+      "events": {
+        "lowSpeedContact": 30,
+        "specialBurst": 31,
+        "vent": 70,
+        "pileup": 13,
+        "sharedHexUpshiftBlocked": 26,
+        "draftCommitted": 21,
+        "draftShiftEarned": 9,
+        "freeDraftShiftUsed": 6,
+        "rub": 14,
+        "draftMovementOnly": 12
+      },
+      "actions": {
+        "burst": 31,
+        "right": 26,
+        "pass": 95,
+        "vent": 70,
+        "boost": 71,
+        "draft": 21
+      }
+    },
+    {
+      "cohort": "identical-Orange",
+      "track": "sprint",
+      "races": 10,
+      "completed": 10,
+      "winnerCycles": 4,
+      "podiumGap": 2,
+      "within2": 10,
+      "placeGaps": [
+        0,
+        1.4,
+        2,
+        2
+      ],
+      "meanHeat": 0.34579439252336447,
+      "gear1Pct": 80.37383177570094,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 40,
+      "walls": 0,
+      "specialUsed": 30,
+      "events": {
+        "lowSpeedContact": 30,
+        "specialBurst": 30,
+        "draftCommitted": 10,
+        "draftMovementOnly": 10,
+        "rub": 1,
+        "bumper": 2
+      },
+      "actions": {
+        "burst": 30,
+        "right": 25,
+        "boost": 78,
+        "draft": 10,
+        "pass": 28,
+        "left": 3
+      }
+    },
+    {
+      "cohort": "identical-Orange",
+      "track": "ring",
+      "races": 10,
+      "completed": 10,
+      "winnerCycles": 7,
+      "podiumGap": 0.9,
+      "within2": 9,
+      "placeGaps": [
+        0,
+        0.3,
+        0.9,
+        1.5
+      ],
+      "meanHeat": 1.0358306188925082,
+      "gear1Pct": 48.20846905537459,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 40,
+      "walls": 0,
+      "specialUsed": 34,
+      "events": {
+        "lowSpeedContact": 31,
+        "specialBurst": 34,
+        "draftCommitted": 36,
+        "draftMovementOnly": 25,
+        "pileup": 11,
+        "bumper": 44,
+        "sharedHexUpshiftBlocked": 13,
+        "draftShiftEarned": 11,
+        "freeDraftShiftUsed": 6,
+        "pulseMiss": 2,
+        "rub": 5
+      },
+      "actions": {
+        "burst": 34,
+        "right": 21,
+        "boost": 52,
+        "draft": 36,
+        "pass": 123,
+        "pulse": 2
+      }
+    },
+    {
+      "cohort": "identical-Yellow",
+      "track": "sprint",
+      "races": 10,
+      "completed": 10,
+      "winnerCycles": 4,
+      "podiumGap": 2,
+      "within2": 10,
+      "placeGaps": [
+        0,
+        1.5,
+        2,
+        2
+      ],
+      "meanHeat": 0.018604651162790697,
+      "gear1Pct": 80,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 40,
+      "walls": 1,
+      "specialUsed": 30,
+      "events": {
+        "lowSpeedContact": 30,
+        "specialBurst": 30,
+        "draftCommitted": 10,
+        "draftMovementOnly": 10,
+        "rub": 1,
+        "bumper": 2
+      },
+      "actions": {
+        "burst": 30,
+        "right": 24,
+        "boost": 80,
+        "draft": 10,
+        "pass": 30,
+        "left": 1
+      }
+    },
+    {
+      "cohort": "identical-Yellow",
+      "track": "ring",
+      "races": 10,
+      "completed": 10,
+      "winnerCycles": 7.6,
+      "podiumGap": 1.4,
+      "within2": 8,
+      "placeGaps": [
+        0,
+        0.7,
+        1.4,
+        2.8
+      ],
+      "meanHeat": 0.3087818696883853,
+      "gear1Pct": 39.093484419263454,
+      "gear5Pct": 18.413597733711047,
+      "wreckedCars": 0,
+      "entrants": 40,
+      "walls": 42,
+      "specialUsed": 35,
+      "events": {
+        "lowSpeedContact": 31,
+        "specialBurst": 35,
+        "draftCommitted": 18,
+        "draftMovementOnly": 16,
+        "pileup": 12,
+        "bumper": 66,
+        "sharedHexUpshiftBlocked": 25,
+        "rub": 14,
+        "vent": 14,
+        "draftShiftEarned": 2,
+        "freeDraftShiftUsed": 2
+      },
+      "actions": {
+        "burst": 35,
+        "right": 27,
+        "boost": 40,
+        "draft": 18,
+        "pass": 178,
+        "left": 3,
+        "vent": 14
+      }
+    },
+    {
+      "cohort": "mixed-burst",
+      "track": "sprint",
+      "races": 40,
+      "completed": 40,
+      "winnerCycles": 4,
+      "podiumGap": 2,
+      "within2": 40,
+      "placeGaps": [
+        0,
+        1.425,
+        2,
+        2
+      ],
+      "meanHeat": 0.15402567094515754,
+      "gear1Pct": 80.7467911318553,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 160,
+      "walls": 3,
+      "specialUsed": 120,
+      "events": {
+        "lowSpeedContact": 120,
+        "specialBurst": 120,
+        "draftCommitted": 40,
+        "draftMovementOnly": 40,
+        "rub": 3,
+        "bumper": 2,
+        "vent": 11
+      },
+      "actions": {
+        "burst": 120,
+        "right": 96,
+        "boost": 318,
+        "draft": 40,
+        "pass": 105,
+        "left": 9,
+        "vent": 11
+      }
+    },
+    {
+      "cohort": "mixed-burst",
+      "track": "ring",
+      "races": 40,
+      "completed": 40,
+      "winnerCycles": 7.225,
+      "podiumGap": 1.3,
+      "within2": 37,
+      "placeGaps": [
+        0,
+        0.7,
+        1.3,
+        1.8
+      ],
+      "meanHeat": 0.6001529051987767,
+      "gear1Pct": 46.788990825688074,
+      "gear5Pct": 10.168195718654435,
+      "wreckedCars": 4,
+      "entrants": 160,
+      "walls": 105,
+      "specialUsed": 137,
+      "events": {
+        "lowSpeedContact": 123,
+        "specialBurst": 137,
+        "draftCommitted": 87,
+        "draftMovementOnly": 60,
+        "pileup": 43,
+        "bumper": 120,
+        "sharedHexUpshiftBlocked": 76,
+        "draftShiftEarned": 27,
+        "rub": 48,
+        "vent": 97,
+        "freeDraftShiftUsed": 14,
+        "pulseHit": 7,
+        "pulseMiss": 1
+      },
+      "actions": {
+        "burst": 137,
+        "right": 94,
+        "boost": 243,
+        "draft": 87,
+        "pass": 493,
+        "left": 4,
+        "vent": 97,
+        "pulse": 8
+      }
+    },
+    {
+      "cohort": "mixed-coolant",
+      "track": "sprint",
+      "races": 40,
+      "completed": 40,
+      "winnerCycles": 4,
+      "podiumGap": 1.325,
+      "within2": 40,
+      "placeGaps": [
+        0,
+        1.1,
+        1.325,
+        1.4
+      ],
+      "meanHeat": 0.15889029003783103,
+      "gear1Pct": 73.26607818411097,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 160,
+      "walls": 1,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 120,
+        "pileup": 45,
+        "bumper": 98,
+        "sharedHexUpshiftBlocked": 47,
+        "vent": 14,
+        "rub": 10,
+        "pulseHit": 2
+      },
+      "actions": {
+        "boost": 240,
+        "right": 90,
+        "pass": 289,
+        "vent": 14,
+        "pulse": 2,
+        "left": 1
+      }
+    },
+    {
+      "cohort": "mixed-coolant",
+      "track": "ring",
+      "races": 40,
+      "completed": 40,
+      "winnerCycles": 7.725,
+      "podiumGap": 1.2,
+      "within2": 32,
+      "placeGaps": [
+        0,
+        1.075,
+        1.2,
+        1.45
+      ],
+      "meanHeat": 0.34512635379061374,
+      "gear1Pct": 71.40794223826715,
+      "gear5Pct": 6.064981949458484,
+      "wreckedCars": 14,
+      "entrants": 160,
+      "walls": 68,
+      "specialUsed": 23,
+      "events": {
+        "lowSpeedContact": 120,
+        "pileup": 47,
+        "bumper": 105,
+        "sharedHexUpshiftBlocked": 51,
+        "pulseHit": 53,
+        "draftCommitted": 44,
+        "draftMovementOnly": 41,
+        "pulseMiss": 9,
+        "rub": 19,
+        "vent": 46,
+        "coolant": 23,
+        "draftShiftEarned": 3,
+        "freeDraftShiftUsed": 3
+      },
+      "actions": {
+        "boost": 659,
+        "right": 43,
+        "pass": 348,
+        "pulse": 62,
+        "draft": 44,
+        "vent": 46,
+        "coolant": 23,
+        "left": 8
+      }
+    },
+    {
+      "cohort": "isolated-D01",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.3717948717948718,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 7,
+        "pass": 30
+      }
+    },
+    {
+      "cohort": "isolated-D01",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 1.75,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        0.75,
+        1.75,
+        2
+      ],
+      "meanHeat": 0.7384615384615385,
+      "gear1Pct": 64.61538461538461,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "draftCommitted": 6,
+        "draftMovementOnly": 6
+      },
+      "actions": {
+        "boost": 66,
+        "right": 9,
+        "pass": 33,
+        "draft": 6,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-D02",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.38461538461538464,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 8,
+        "pass": 29
+      }
+    },
+    {
+      "cohort": "isolated-D02",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 2.5,
+      "within2": 2,
+      "placeGaps": [
+        0,
+        1.25,
+        2.5,
+        2.5
+      ],
+      "meanHeat": 0.9343065693430657,
+      "gear1Pct": 55.47445255474452,
+      "gear5Pct": 0,
+      "wreckedCars": 2,
+      "entrants": 16,
+      "walls": 3,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "draftCommitted": 6,
+        "draftMovementOnly": 6,
+        "rub": 5
+      },
+      "actions": {
+        "boost": 41,
+        "right": 10,
+        "pass": 63,
+        "draft": 6,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-D03",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.3717948717948718,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1,
+        "draftCommitted": 1,
+        "draftMovementOnly": 1
+      },
+      "actions": {
+        "boost": 24,
+        "right": 7,
+        "pass": 30,
+        "draft": 1
+      }
+    },
+    {
+      "cohort": "isolated-D03",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 1.75,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.75,
+        2.25
+      ],
+      "meanHeat": 0.9090909090909091,
+      "gear1Pct": 56.06060606060606,
+      "gear5Pct": 0.7575757575757576,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 1,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "draftCommitted": 9,
+        "draftMovementOnly": 8,
+        "rub": 3,
+        "draftShiftEarned": 1,
+        "freeDraftShiftUsed": 1
+      },
+      "actions": {
+        "boost": 39,
+        "right": 9,
+        "pass": 58,
+        "draft": 9,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-D04",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.3717948717948718,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 7,
+        "pass": 30
+      }
+    },
+    {
+      "cohort": "isolated-D04",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 2.5,
+      "within2": 2,
+      "placeGaps": [
+        0,
+        1,
+        2.5,
+        2.5
+      ],
+      "meanHeat": 0.8602941176470589,
+      "gear1Pct": 55.14705882352941,
+      "gear5Pct": 0,
+      "wreckedCars": 1,
+      "entrants": 16,
+      "walls": 3,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 13,
+        "draftCommitted": 6,
+        "draftMovementOnly": 6,
+        "rub": 4
+      },
+      "actions": {
+        "boost": 40,
+        "right": 9,
+        "pass": 64,
+        "draft": 6,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-F01",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.3717948717948718,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 7,
+        "pass": 30
+      }
+    },
+    {
+      "cohort": "isolated-F01",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 2.5,
+      "within2": 2,
+      "placeGaps": [
+        0,
+        1,
+        2.5,
+        2.5
+      ],
+      "meanHeat": 0.8602941176470589,
+      "gear1Pct": 55.14705882352941,
+      "gear5Pct": 0,
+      "wreckedCars": 1,
+      "entrants": 16,
+      "walls": 3,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 13,
+        "draftCommitted": 6,
+        "draftMovementOnly": 6,
+        "rub": 4
+      },
+      "actions": {
+        "boost": 40,
+        "right": 9,
+        "pass": 64,
+        "draft": 6,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-F02",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.4358974358974359,
+      "gear1Pct": 66.66666666666667,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 4,
+        "sharedHexUpshiftBlocked": 4,
+        "rub": 2
+      },
+      "actions": {
+        "boost": 26,
+        "right": 8,
+        "pass": 28
+      }
+    },
+    {
+      "cohort": "isolated-F02",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 1.5,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        0.75,
+        1.5,
+        2
+      ],
+      "meanHeat": 1.248062015503876,
+      "gear1Pct": 43.41085271317829,
+      "gear5Pct": 0.7751937984496124,
+      "wreckedCars": 3,
+      "entrants": 16,
+      "walls": 4,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 4,
+        "sharedHexUpshiftBlocked": 3,
+        "draftCommitted": 14,
+        "draftMovementOnly": 11,
+        "rub": 8,
+        "draftShiftEarned": 3,
+        "freeDraftShiftUsed": 1
+      },
+      "actions": {
+        "boost": 31,
+        "right": 5,
+        "pass": 63,
+        "draft": 14,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-F03",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.3717948717948718,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 7,
+        "pass": 30
+      }
+    },
+    {
+      "cohort": "isolated-F03",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 2.5,
+      "within2": 2,
+      "placeGaps": [
+        0,
+        1,
+        2.5,
+        2.5
+      ],
+      "meanHeat": 0.8897058823529411,
+      "gear1Pct": 54.411764705882355,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 3,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 15,
+        "draftCommitted": 5,
+        "draftMovementOnly": 5,
+        "rub": 5
+      },
+      "actions": {
+        "boost": 39,
+        "right": 9,
+        "pass": 66,
+        "draft": 5,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-F04",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.3717948717948718,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 7,
+        "pass": 30
+      }
+    },
+    {
+      "cohort": "isolated-F04",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 2.5,
+      "within2": 2,
+      "placeGaps": [
+        0,
+        1,
+        2.5,
+        2.5
+      ],
+      "meanHeat": 0.8823529411764706,
+      "gear1Pct": 55.14705882352941,
+      "gear5Pct": 0,
+      "wreckedCars": 1,
+      "entrants": 16,
+      "walls": 3,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 13,
+        "draftCommitted": 5,
+        "draftMovementOnly": 5,
+        "rub": 4
+      },
+      "actions": {
+        "boost": 40,
+        "right": 9,
+        "pass": 65,
+        "draft": 5,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-E00",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 2,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1.5,
+        2,
+        2
+      ],
+      "meanHeat": 0.3372093023255814,
+      "gear1Pct": 81.3953488372093,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 12,
+      "events": {
+        "lowSpeedContact": 12,
+        "specialBurst": 12,
+        "draftCommitted": 4,
+        "draftMovementOnly": 4
+      },
+      "actions": {
+        "burst": 12,
+        "right": 10,
+        "boost": 32,
+        "draft": 4,
+        "pass": 12
+      }
+    },
+    {
+      "cohort": "isolated-E00",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7.25,
+      "podiumGap": 1,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        0,
+        1,
+        1.25
+      ],
+      "meanHeat": 0.928,
+      "gear1Pct": 56,
+      "gear5Pct": 0,
+      "wreckedCars": 1,
+      "entrants": 16,
+      "walls": 1,
+      "specialUsed": 14,
+      "events": {
+        "lowSpeedContact": 12,
+        "specialBurst": 14,
+        "draftCommitted": 16,
+        "draftMovementOnly": 12,
+        "pileup": 4,
+        "sharedHexUpshiftBlocked": 3,
+        "draftShiftEarned": 4,
+        "freeDraftShiftUsed": 2,
+        "rub": 4
+      },
+      "actions": {
+        "burst": 14,
+        "right": 17,
+        "boost": 18,
+        "draft": 16,
+        "pass": 43,
+        "left": 3
+      }
+    },
+    {
+      "cohort": "isolated-E01",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 2,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1.5,
+        2,
+        2
+      ],
+      "meanHeat": 0.3372093023255814,
+      "gear1Pct": 81.3953488372093,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 12,
+      "events": {
+        "lowSpeedContact": 12,
+        "specialBurst": 12,
+        "draftCommitted": 4,
+        "draftMovementOnly": 4
+      },
+      "actions": {
+        "burst": 12,
+        "right": 10,
+        "boost": 32,
+        "draft": 4,
+        "pass": 12
+      }
+    },
+    {
+      "cohort": "isolated-E01",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7.25,
+      "podiumGap": 1,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        0,
+        1,
+        1.25
+      ],
+      "meanHeat": 0.976,
+      "gear1Pct": 52,
+      "gear5Pct": 0,
+      "wreckedCars": 1,
+      "entrants": 16,
+      "walls": 1,
+      "specialUsed": 14,
+      "events": {
+        "lowSpeedContact": 12,
+        "specialBurst": 14,
+        "draftCommitted": 15,
+        "draftMovementOnly": 14,
+        "pileup": 4,
+        "sharedHexUpshiftBlocked": 3,
+        "draftShiftEarned": 1,
+        "freeDraftShiftUsed": 1,
+        "rub": 4
+      },
+      "actions": {
+        "burst": 14,
+        "right": 15,
+        "boost": 18,
+        "draft": 15,
+        "pass": 46,
+        "left": 3
+      }
+    },
+    {
+      "cohort": "isolated-E02",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 2,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1.5,
+        2,
+        2
+      ],
+      "meanHeat": 0,
+      "gear1Pct": 81.3953488372093,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 12,
+      "events": {
+        "lowSpeedContact": 12,
+        "specialBurst": 12,
+        "draftCommitted": 4,
+        "draftMovementOnly": 4
+      },
+      "actions": {
+        "burst": 12,
+        "right": 10,
+        "boost": 32,
+        "draft": 4,
+        "pass": 12
+      }
+    },
+    {
+      "cohort": "isolated-E02",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7.5,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        0.75,
+        1.25,
+        1.5
+      ],
+      "meanHeat": 0.3208955223880597,
+      "gear1Pct": 47.76119402985075,
+      "gear5Pct": 14.17910447761194,
+      "wreckedCars": 2,
+      "entrants": 16,
+      "walls": 16,
+      "specialUsed": 15,
+      "events": {
+        "lowSpeedContact": 12,
+        "specialBurst": 15,
+        "draftCommitted": 8,
+        "draftMovementOnly": 8,
+        "pileup": 3,
+        "sharedHexUpshiftBlocked": 3,
+        "rub": 5
+      },
+      "actions": {
+        "burst": 15,
+        "right": 14,
+        "boost": 19,
+        "draft": 8,
+        "pass": 60,
+        "left": 4
+      }
+    },
+    {
+      "cohort": "isolated-T01",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.38461538461538464,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 8,
+        "pass": 29
+      }
+    },
+    {
+      "cohort": "isolated-T01",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 2.5,
+      "within2": 2,
+      "placeGaps": [
+        0,
+        1.25,
+        2.5,
+        2.5
+      ],
+      "meanHeat": 0.9343065693430657,
+      "gear1Pct": 55.47445255474452,
+      "gear5Pct": 0,
+      "wreckedCars": 2,
+      "entrants": 16,
+      "walls": 3,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "draftCommitted": 6,
+        "draftMovementOnly": 6,
+        "rub": 5
+      },
+      "actions": {
+        "boost": 41,
+        "right": 10,
+        "pass": 63,
+        "draft": 6,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-T02",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.3717948717948718,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 7,
+        "pass": 30
+      }
+    },
+    {
+      "cohort": "isolated-T02",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 1.75,
+      "within2": 3,
+      "placeGaps": [
+        0,
+        1,
+        1.75,
+        2.25
+      ],
+      "meanHeat": 0.8787878787878788,
+      "gear1Pct": 57.57575757575758,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 1,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "draftCommitted": 6,
+        "draftMovementOnly": 5,
+        "rub": 1,
+        "draftShiftEarned": 1,
+        "freeDraftShiftUsed": 1
+      },
+      "actions": {
+        "boost": 43,
+        "right": 10,
+        "pass": 56,
+        "draft": 6,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-A01",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.3717948717948718,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 7,
+        "pass": 30
+      }
+    },
+    {
+      "cohort": "isolated-A01",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 2.5,
+      "within2": 2,
+      "placeGaps": [
+        0,
+        1,
+        2.5,
+        2.5
+      ],
+      "meanHeat": 0.8529411764705882,
+      "gear1Pct": 55.14705882352941,
+      "gear5Pct": 0,
+      "wreckedCars": 1,
+      "entrants": 16,
+      "walls": 3,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 14,
+        "draftCommitted": 6,
+        "draftMovementOnly": 5,
+        "rub": 5,
+        "draftShiftEarned": 1,
+        "freeDraftShiftUsed": 1
+      },
+      "actions": {
+        "boost": 39,
+        "right": 9,
+        "pass": 65,
+        "draft": 6,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-A02",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.3717948717948718,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "bumper": 21,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 7,
+        "pass": 30
+      }
+    },
+    {
+      "cohort": "isolated-A02",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 2.5,
+      "within2": 2,
+      "placeGaps": [
+        0,
+        1,
+        2.5,
+        2.5
+      ],
+      "meanHeat": 0.8897058823529411,
+      "gear1Pct": 54.411764705882355,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 3,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "bumper": 29,
+        "sharedHexUpshiftBlocked": 15,
+        "draftCommitted": 5,
+        "draftMovementOnly": 5,
+        "rub": 5
+      },
+      "actions": {
+        "boost": 39,
+        "right": 9,
+        "pass": 66,
+        "draft": 5,
+        "left": 2
+      }
+    },
+    {
+      "cohort": "isolated-U01",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.28205128205128205,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "vent": 7,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 7,
+        "pass": 23,
+        "vent": 7
+      }
+    },
+    {
+      "cohort": "isolated-U01",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7.75,
+      "podiumGap": 1.5,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        0.5,
+        1.5,
+        2
+      ],
+      "meanHeat": 0.6571428571428571,
+      "gear1Pct": 58.57142857142857,
+      "gear5Pct": 8.571428571428571,
+      "wreckedCars": 2,
+      "entrants": 16,
+      "walls": 8,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "draftCommitted": 7,
+        "draftMovementOnly": 5,
+        "vent": 25,
+        "rub": 3,
+        "draftShiftEarned": 2,
+        "freeDraftShiftUsed": 2
+      },
+      "actions": {
+        "boost": 47,
+        "right": 9,
+        "pass": 34,
+        "draft": 7,
+        "vent": 25,
+        "left": 4
+      }
+    },
+    {
+      "cohort": "isolated-U02",
+      "track": "sprint",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 4,
+      "podiumGap": 1.25,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1,
+        1.25,
+        1.25
+      ],
+      "meanHeat": 0.3717948717948718,
+      "gear1Pct": 71.7948717948718,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 5,
+        "rub": 1
+      },
+      "actions": {
+        "boost": 25,
+        "right": 7,
+        "pass": 30
+      }
+    },
+    {
+      "cohort": "isolated-U02",
+      "track": "ring",
+      "races": 4,
+      "completed": 4,
+      "winnerCycles": 7,
+      "podiumGap": 2,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "meanHeat": 0.38235294117647056,
+      "gear1Pct": 82.3529411764706,
+      "gear5Pct": 0,
+      "wreckedCars": 0,
+      "entrants": 16,
+      "walls": 0,
+      "specialUsed": 0,
+      "events": {
+        "lowSpeedContact": 12,
+        "pileup": 4,
+        "sharedHexUpshiftBlocked": 4,
+        "pulseHit": 12
+      },
+      "actions": {
+        "boost": 77,
+        "right": 2,
+        "pass": 29,
+        "pulse": 12
+      }
+    },
+    {
+      "cohort": "mixed-eight",
+      "track": "sprint",
+      "races": 24,
+      "completed": 24,
+      "winnerCycles": 4,
+      "podiumGap": 1.125,
+      "within2": 23,
+      "placeGaps": [
+        0,
+        0.6666666666666666,
+        1.125,
+        1.2916666666666667,
+        1.625,
+        1.9166666666666667,
+        2.25,
+        2.5
+      ],
+      "meanHeat": 0.29971181556195964,
+      "gear1Pct": 66.09029779058598,
+      "gear5Pct": 0.5763688760806917,
+      "wreckedCars": 6,
+      "entrants": 192,
+      "walls": 23,
+      "specialUsed": 41,
+      "events": {
+        "lowSpeedContact": 145,
+        "specialBurst": 40,
+        "pulseMiss": 22,
+        "pileup": 36,
+        "bumper": 100,
+        "draftCommitted": 37,
+        "draftMovementOnly": 35,
+        "sharedHexUpshiftBlocked": 41,
+        "pulseHit": 4,
+        "vent": 23,
+        "rub": 41,
+        "coolant": 1,
+        "draftShiftEarned": 2,
+        "freeDraftShiftUsed": 2
+      },
+      "actions": {
+        "burst": 40,
+        "pass": 363,
+        "pulse": 26,
+        "boost": 248,
+        "draft": 37,
+        "right": 99,
+        "vent": 23,
+        "left": 25,
+        "coolant": 1
+      }
+    },
+    {
+      "cohort": "mixed-eight",
+      "track": "ring",
+      "races": 24,
+      "completed": 24,
+      "winnerCycles": 7.208333333333333,
+      "podiumGap": 1.4166666666666667,
+      "within2": 20,
+      "placeGaps": [
+        0,
+        0.9166666666666666,
+        1.4166666666666667,
+        1.7916666666666667,
+        2,
+        2.2083333333333335,
+        2.5416666666666665,
+        3.375
+      ],
+      "meanHeat": 0.43568945538818077,
+      "gear1Pct": 59.15411355735805,
+      "gear5Pct": 6.662804171494786,
+      "wreckedCars": 37,
+      "entrants": 192,
+      "walls": 77,
+      "specialUsed": 88,
+      "events": {
+        "lowSpeedContact": 146,
+        "specialBurst": 75,
+        "pulseMiss": 44,
+        "pileup": 113,
+        "bumper": 223,
+        "sharedHexUpshiftBlocked": 142,
+        "draftCommitted": 141,
+        "draftMovementOnly": 98,
+        "vent": 85,
+        "rub": 39,
+        "draftShiftEarned": 43,
+        "freeDraftShiftUsed": 10,
+        "pulseHit": 27,
+        "coolant": 13
+      },
+      "actions": {
+        "burst": 75,
+        "pass": 694,
+        "pulse": 71,
+        "boost": 369,
+        "right": 56,
+        "left": 45,
+        "draft": 141,
+        "vent": 85,
+        "coolant": 13
+      }
+    }
+  ],
+  "mixedBuilds": [
+    {
+      "cohort": "mixed-burst",
+      "track": "sprint",
+      "build": "Blue",
+      "entries": 40,
+      "meanPlace": 2.4,
+      "winShare": 10,
+      "meanCycles": 5.275,
+      "meanGap": 1.275,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-burst",
+      "track": "sprint",
+      "build": "Purple",
+      "entries": 40,
+      "meanPlace": 2.55,
+      "winShare": 10,
+      "meanCycles": 5.375,
+      "meanGap": 1.375,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-burst",
+      "track": "sprint",
+      "build": "Orange",
+      "entries": 40,
+      "meanPlace": 2.6125,
+      "winShare": 10,
+      "meanCycles": 5.45,
+      "meanGap": 1.45,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-burst",
+      "track": "sprint",
+      "build": "Yellow",
+      "entries": 40,
+      "meanPlace": 2.4375,
+      "winShare": 10,
+      "meanCycles": 5.325,
+      "meanGap": 1.325,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-burst",
+      "track": "ring",
+      "build": "Blue",
+      "entries": 40,
+      "meanPlace": 2.6,
+      "winShare": 7.833333333333333,
+      "meanCycles": 8.225,
+      "meanGap": 1,
+      "wrecks": 2
+    },
+    {
+      "cohort": "mixed-burst",
+      "track": "ring",
+      "build": "Purple",
+      "entries": 40,
+      "meanPlace": 2.6875,
+      "winShare": 6.5,
+      "meanCycles": 8.175,
+      "meanGap": 0.95,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-burst",
+      "track": "ring",
+      "build": "Orange",
+      "entries": 40,
+      "meanPlace": 1.8125,
+      "winShare": 19.833333333333336,
+      "meanCycles": 7.725,
+      "meanGap": 0.5,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-burst",
+      "track": "ring",
+      "build": "Yellow",
+      "entries": 40,
+      "meanPlace": 2.9,
+      "winShare": 5.833333333333333,
+      "meanCycles": 8.575,
+      "meanGap": 1.35,
+      "wrecks": 2
+    },
+    {
+      "cohort": "mixed-coolant",
+      "track": "sprint",
+      "build": "Blue",
+      "entries": 40,
+      "meanPlace": 2.7,
+      "winShare": 10,
+      "meanCycles": 4.975,
+      "meanGap": 0.975,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-coolant",
+      "track": "sprint",
+      "build": "Purple",
+      "entries": 40,
+      "meanPlace": 2.45,
+      "winShare": 10,
+      "meanCycles": 4.95,
+      "meanGap": 0.95,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-coolant",
+      "track": "sprint",
+      "build": "Orange",
+      "entries": 40,
+      "meanPlace": 2.4625,
+      "winShare": 10,
+      "meanCycles": 4.925,
+      "meanGap": 0.925,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-coolant",
+      "track": "sprint",
+      "build": "Yellow",
+      "entries": 40,
+      "meanPlace": 2.3875,
+      "winShare": 10,
+      "meanCycles": 4.975,
+      "meanGap": 0.975,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-coolant",
+      "track": "ring",
+      "build": "Blue",
+      "entries": 40,
+      "meanPlace": 2.2375,
+      "winShare": 13.833333333333334,
+      "meanCycles": 8.25,
+      "meanGap": 0.525,
+      "wrecks": 3
+    },
+    {
+      "cohort": "mixed-coolant",
+      "track": "ring",
+      "build": "Purple",
+      "entries": 40,
+      "meanPlace": 2.0125,
+      "winShare": 15.833333333333336,
+      "meanCycles": 8.65,
+      "meanGap": 0.925,
+      "wrecks": 4
+    },
+    {
+      "cohort": "mixed-coolant",
+      "track": "ring",
+      "build": "Orange",
+      "entries": 40,
+      "meanPlace": 2.8875,
+      "winShare": 4,
+      "meanCycles": 8.775,
+      "meanGap": 1.05,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-coolant",
+      "track": "ring",
+      "build": "Yellow",
+      "entries": 40,
+      "meanPlace": 2.8625,
+      "winShare": 6.333333333333333,
+      "meanCycles": 8.95,
+      "meanGap": 1.225,
+      "wrecks": 7
+    },
+    {
+      "cohort": "mixed-eight",
+      "track": "sprint",
+      "build": "Blue",
+      "entries": 48,
+      "meanPlace": 4.322916666666667,
+      "winShare": 5.5,
+      "meanCycles": 5.3125,
+      "meanGap": 1.3125,
+      "wrecks": 2
+    },
+    {
+      "cohort": "mixed-eight",
+      "track": "sprint",
+      "build": "Purple",
+      "entries": 48,
+      "meanPlace": 4.614583333333333,
+      "winShare": 6,
+      "meanCycles": 5.479166666666667,
+      "meanGap": 1.4791666666666667,
+      "wrecks": 3
+    },
+    {
+      "cohort": "mixed-eight",
+      "track": "sprint",
+      "build": "Orange",
+      "entries": 48,
+      "meanPlace": 4.291666666666667,
+      "winShare": 8,
+      "meanCycles": 5.4375,
+      "meanGap": 1.4375,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-eight",
+      "track": "sprint",
+      "build": "Yellow",
+      "entries": 48,
+      "meanPlace": 4.770833333333333,
+      "winShare": 4.5,
+      "meanCycles": 5.458333333333333,
+      "meanGap": 1.4583333333333333,
+      "wrecks": 1
+    },
+    {
+      "cohort": "mixed-eight",
+      "track": "ring",
+      "build": "Blue",
+      "entries": 48,
+      "meanPlace": 4.09375,
+      "winShare": 9.5,
+      "meanCycles": 8.666666666666666,
+      "meanGap": 1.4583333333333333,
+      "wrecks": 13
+    },
+    {
+      "cohort": "mixed-eight",
+      "track": "ring",
+      "build": "Purple",
+      "entries": 48,
+      "meanPlace": 4.854166666666667,
+      "winShare": 3,
+      "meanCycles": 9.1875,
+      "meanGap": 1.9791666666666667,
+      "wrecks": 15
+    },
+    {
+      "cohort": "mixed-eight",
+      "track": "ring",
+      "build": "Orange",
+      "entries": 48,
+      "meanPlace": 4.3125,
+      "winShare": 7,
+      "meanCycles": 8.875,
+      "meanGap": 1.6666666666666667,
+      "wrecks": 0
+    },
+    {
+      "cohort": "mixed-eight",
+      "track": "ring",
+      "build": "Yellow",
+      "entries": 48,
+      "meanPlace": 4.739583333333333,
+      "winShare": 4.5,
+      "meanCycles": 9.229166666666666,
+      "meanGap": 2.0208333333333335,
+      "wrecks": 9
+    }
+  ]
+}

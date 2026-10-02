@@ -1,0 +1,1467 @@
+{
+  "total": 256,
+  "completed": 256,
+  "invalid": [],
+  "summaries": [
+    {
+      "cohort": "original-1lap",
+      "track": "sprint",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 4,
+      "podiumGap": 1.8333333333333333,
+      "within2": 12,
+      "placeGaps": [
+        0,
+        1.1666666666666667,
+        1.8333333333333333,
+        2
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.7916666666666665,
+          "meanCycles": 5.416666666666667,
+          "meanGap": 1.4166666666666667,
+          "wins": 3
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.1666666666666665,
+          "meanCycles": 5.083333333333333,
+          "meanGap": 1.0833333333333333,
+          "wins": 3
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 2.75,
+          "meanCycles": 5.333333333333333,
+          "meanGap": 1.3333333333333333,
+          "wins": 3
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 2.2916666666666665,
+          "meanCycles": 5.166666666666667,
+          "meanGap": 1.1666666666666667,
+          "wins": 3
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 36,
+        "specialBurst": 36,
+        "checkpointCool": 36,
+        "checkpointCoolHeatRemoved": 8,
+        "draftCommitted": 12,
+        "draftMovementOnly": 12,
+        "rub": 2,
+        "bumper": 2,
+        "vent": 1,
+        "ammoSpent": 2,
+        "pulseHit": 1,
+        "pulseMiss": 1
+      }
+    },
+    {
+      "cohort": "original-1lap",
+      "track": "ring",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 7.166666666666667,
+      "podiumGap": 1.1666666666666667,
+      "within2": 12,
+      "placeGaps": [
+        0,
+        0.5833333333333334,
+        1.1666666666666667,
+        2.25
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.0416666666666665,
+          "meanCycles": 7.916666666666667,
+          "meanGap": 0.75,
+          "wins": 6
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.8333333333333335,
+          "meanCycles": 8.5,
+          "meanGap": 1.3333333333333333,
+          "wins": 3
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 2.5416666666666665,
+          "meanCycles": 8,
+          "meanGap": 0.8333333333333334,
+          "wins": 1
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 2.5833333333333335,
+          "meanCycles": 8.25,
+          "meanGap": 1.0833333333333333,
+          "wins": 2
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 37,
+        "specialBurst": 47,
+        "checkpointCool": 36,
+        "checkpointCoolHeatRemoved": 21,
+        "pileup": 5,
+        "bumper": 22,
+        "vent": 25,
+        "sharedHexUpshiftBlocked": 13,
+        "ammoSpent": 15,
+        "pulseHit": 11,
+        "draftCommitted": 24,
+        "draftShiftEarned": 11,
+        "rub": 18,
+        "pulseMiss": 4,
+        "freeDraftShiftUsed": 7,
+        "draftMovementOnly": 13
+      }
+    },
+    {
+      "cohort": "original-1lap",
+      "track": "road",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 9.75,
+      "podiumGap": 3.4166666666666665,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1.8333333333333333,
+        3.4166666666666665,
+        4.75
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 1.625,
+          "meanCycles": 10.583333333333334,
+          "meanGap": 0.8333333333333334,
+          "wins": 6.5
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 3.1666666666666665,
+          "meanCycles": 13.333333333333334,
+          "meanGap": 3.5833333333333335,
+          "wins": 0
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.8333333333333333,
+          "meanCycles": 11.333333333333334,
+          "meanGap": 1.5833333333333333,
+          "wins": 5.5
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 3.375,
+          "meanCycles": 13.75,
+          "meanGap": 4,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 8,
+        "specialBurst": 47,
+        "rub": 42,
+        "bumper": 47,
+        "draftCommitted": 28,
+        "draftMovementOnly": 19,
+        "ammoSpent": 9,
+        "pulseHit": 4,
+        "vent": 46,
+        "checkpointCool": 36,
+        "checkpointCoolHeatRemoved": 34,
+        "draftShiftEarned": 9,
+        "freeDraftShiftUsed": 8,
+        "headOn": 1,
+        "pulseMiss": 5,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 13
+      }
+    },
+    {
+      "cohort": "original-1lap",
+      "track": "figure8",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 7.5,
+      "podiumGap": 2.3333333333333335,
+      "within2": 7,
+      "placeGaps": [
+        0,
+        1.0833333333333333,
+        2.3333333333333335,
+        5.083333333333333
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.5416666666666665,
+          "meanCycles": 9.833333333333334,
+          "meanGap": 2.3333333333333335,
+          "wins": 2.3333333333333335
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.3333333333333335,
+          "meanCycles": 9.5,
+          "meanGap": 2,
+          "wins": 4.833333333333333
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.7916666666666667,
+          "meanCycles": 7.833333333333333,
+          "meanGap": 0.3333333333333333,
+          "wins": 4.833333333333333
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 3.3333333333333335,
+          "meanCycles": 11.333333333333334,
+          "meanGap": 3.8333333333333335,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 24,
+        "checkpointCool": 48,
+        "checkpointCoolHeatRemoved": 25,
+        "pileup": 14,
+        "bumper": 41,
+        "sharedHexUpshiftBlocked": 27,
+        "draftCommitted": 17,
+        "draftMovementOnly": 17,
+        "specialBurst": 18,
+        "vent": 24,
+        "rub": 29,
+        "ammoSpent": 16,
+        "pulseHit": 14,
+        "pulseMiss": 2
+      }
+    },
+    {
+      "cohort": "original-1lap",
+      "track": "city",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 8.75,
+      "podiumGap": 3.3333333333333335,
+      "within2": 6,
+      "placeGaps": [
+        0,
+        1.25,
+        3.3333333333333335,
+        10.166666666666666
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 1.9166666666666667,
+          "meanCycles": 9.75,
+          "meanGap": 1,
+          "wins": 5
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.8333333333333335,
+          "meanCycles": 15.333333333333334,
+          "meanGap": 6.583333333333333,
+          "wins": 3
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.75,
+          "meanCycles": 9.666666666666666,
+          "meanGap": 0.9166666666666666,
+          "wins": 4
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 3.5,
+          "meanCycles": 15,
+          "meanGap": 6.25,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "specialBurst": 47,
+        "checkpointCool": 36,
+        "checkpointCoolHeatRemoved": 29,
+        "rub": 30,
+        "draftCommitted": 25,
+        "draftMovementOnly": 19,
+        "vent": 85,
+        "headOn": 4,
+        "bumper": 37,
+        "sharedHexUpshiftBlocked": 12,
+        "ammoSpent": 15,
+        "pulseMiss": 6,
+        "draftShiftEarned": 6,
+        "freeDraftShiftUsed": 4,
+        "pileup": 4,
+        "pulseHit": 9,
+        "lowSpeedContact": 4
+      }
+    },
+    {
+      "cohort": "original-1lap",
+      "track": "rally",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 6.833333333333333,
+      "podiumGap": 1.4166666666666667,
+      "within2": 12,
+      "placeGaps": [
+        0,
+        0.75,
+        1.4166666666666667,
+        3.3333333333333335
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.625,
+          "meanCycles": 8.166666666666666,
+          "meanGap": 1.3333333333333333,
+          "wins": 3
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.8333333333333335,
+          "meanCycles": 8.166666666666666,
+          "meanGap": 1.3333333333333333,
+          "wins": 2
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 2.4583333333333335,
+          "meanCycles": 8.083333333333334,
+          "meanGap": 1.25,
+          "wins": 2.5
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 2.0833333333333335,
+          "meanCycles": 8.416666666666666,
+          "meanGap": 1.5833333333333333,
+          "wins": 4.5
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 16,
+        "checkpointCool": 48,
+        "checkpointCoolHeatRemoved": 27,
+        "pileup": 11,
+        "bumper": 39,
+        "sharedHexUpshiftBlocked": 22,
+        "rub": 27,
+        "ammoSpent": 13,
+        "pulseHit": 5,
+        "draftCommitted": 16,
+        "specialBurst": 29,
+        "draftShiftEarned": 8,
+        "freeDraftShiftUsed": 2,
+        "vent": 12,
+        "pulseMiss": 8,
+        "draftMovementOnly": 8
+      }
+    },
+    {
+      "cohort": "original-3lap",
+      "track": "sprint",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 12.25,
+      "podiumGap": 3.1666666666666665,
+      "within2": 6,
+      "placeGaps": [
+        0,
+        1.75,
+        3.1666666666666665,
+        5.166666666666667
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.7916666666666665,
+          "meanCycles": 15.166666666666666,
+          "meanGap": 2.9166666666666665,
+          "wins": 0.5
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.625,
+          "meanCycles": 15.166666666666666,
+          "meanGap": 2.9166666666666665,
+          "wins": 1
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.625,
+          "meanCycles": 12.666666666666666,
+          "meanGap": 0.4166666666666667,
+          "wins": 8.5
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 2.9583333333333335,
+          "meanCycles": 16.083333333333332,
+          "meanGap": 3.8333333333333335,
+          "wins": 2
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 36,
+        "specialBurst": 41,
+        "checkpointCool": 108,
+        "checkpointCoolHeatRemoved": 66,
+        "draftCommitted": 20,
+        "draftMovementOnly": 16,
+        "vent": 25,
+        "rub": 25,
+        "bumper": 26,
+        "lapRefresh": 11,
+        "ammoSpent": 3,
+        "draftShiftEarned": 4,
+        "pulseHit": 3,
+        "freeDraftShiftUsed": 3,
+        "sharedHexUpshiftBlocked": 19,
+        "pileup": 4
+      }
+    },
+    {
+      "cohort": "original-3lap",
+      "track": "ring",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 19.083333333333332,
+      "podiumGap": 5.75,
+      "within2": 1,
+      "placeGaps": [
+        0,
+        2.3333333333333335,
+        5.75,
+        8.166666666666666
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.2083333333333335,
+          "meanCycles": 21.25,
+          "meanGap": 2.1666666666666665,
+          "wins": 3
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 3.0833333333333335,
+          "meanCycles": 25.083333333333332,
+          "meanGap": 6,
+          "wins": 1
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.8333333333333333,
+          "meanCycles": 20.833333333333332,
+          "meanGap": 1.75,
+          "wins": 5.5
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 2.875,
+          "meanCycles": 25.416666666666668,
+          "meanGap": 6.333333333333333,
+          "wins": 2.5
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 37,
+        "specialBurst": 70,
+        "checkpointCool": 108,
+        "checkpointCoolHeatRemoved": 80,
+        "pileup": 5,
+        "bumper": 51,
+        "vent": 125,
+        "sharedHexUpshiftBlocked": 34,
+        "ammoSpent": 24,
+        "pulseHit": 18,
+        "draftCommitted": 43,
+        "draftShiftEarned": 16,
+        "lapRefresh": 23,
+        "rub": 49,
+        "pulseMiss": 6,
+        "freeDraftShiftUsed": 10,
+        "draftMovementOnly": 27
+      }
+    },
+    {
+      "cohort": "original-3lap",
+      "track": "road",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 27.583333333333332,
+      "podiumGap": 7.75,
+      "within2": 0,
+      "placeGaps": [
+        0,
+        4.166666666666667,
+        7.75,
+        10.666666666666666
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 1.5,
+          "meanCycles": 29.666666666666668,
+          "meanGap": 2.0833333333333335,
+          "wins": 6
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 3.0416666666666665,
+          "meanCycles": 35.25,
+          "meanGap": 7.666666666666667,
+          "wins": 0
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.6666666666666667,
+          "meanCycles": 30,
+          "meanGap": 2.4166666666666665,
+          "wins": 6
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 3.7916666666666665,
+          "meanCycles": 38,
+          "meanGap": 10.416666666666666,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 8,
+        "specialBurst": 69,
+        "rub": 90,
+        "bumper": 99,
+        "draftCommitted": 36,
+        "draftMovementOnly": 23,
+        "ammoSpent": 14,
+        "pulseHit": 9,
+        "vent": 165,
+        "checkpointCool": 108,
+        "checkpointCoolHeatRemoved": 88,
+        "draftShiftEarned": 13,
+        "freeDraftShiftUsed": 12,
+        "headOn": 2,
+        "lapRefresh": 23,
+        "pulseMiss": 5,
+        "pitCommitted": 18,
+        "pitService": 17,
+        "pitHullRepaired": 34,
+        "pitChargesReloaded": 5,
+        "sharedHexUpshiftBlocked": 32,
+        "pileup": 6
+      }
+    },
+    {
+      "cohort": "original-3lap",
+      "track": "figure8",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 21.833333333333332,
+      "podiumGap": 10.5,
+      "within2": 0,
+      "placeGaps": [
+        0,
+        6,
+        10.5,
+        22.166666666666668
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.75,
+          "meanCycles": 30.666666666666668,
+          "meanGap": 8.833333333333334,
+          "wins": 0
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.5,
+          "meanCycles": 30.5,
+          "meanGap": 8.666666666666666,
+          "wins": 0
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1,
+          "meanCycles": 21.833333333333332,
+          "meanGap": 0,
+          "wins": 12
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 3.75,
+          "meanCycles": 43,
+          "meanGap": 21.166666666666668,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 28,
+        "checkpointCool": 144,
+        "checkpointCoolHeatRemoved": 98,
+        "pileup": 22,
+        "bumper": 112,
+        "sharedHexUpshiftBlocked": 61,
+        "draftCommitted": 30,
+        "draftMovementOnly": 25,
+        "specialBurst": 62,
+        "vent": 145,
+        "rub": 82,
+        "ammoSpent": 23,
+        "pulseHit": 20,
+        "pulseMiss": 3,
+        "headOn": 19,
+        "lapRefresh": 16,
+        "draftShiftEarned": 5,
+        "freeDraftShiftUsed": 5
+      }
+    },
+    {
+      "cohort": "adjusted-1lap",
+      "track": "sprint",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 4,
+      "podiumGap": 1.8333333333333333,
+      "within2": 12,
+      "placeGaps": [
+        0,
+        1.1666666666666667,
+        1.8333333333333333,
+        2
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.7916666666666665,
+          "meanCycles": 5.416666666666667,
+          "meanGap": 1.4166666666666667,
+          "wins": 3
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.1666666666666665,
+          "meanCycles": 5.083333333333333,
+          "meanGap": 1.0833333333333333,
+          "wins": 3
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 2.75,
+          "meanCycles": 5.333333333333333,
+          "meanGap": 1.3333333333333333,
+          "wins": 3
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 2.2916666666666665,
+          "meanCycles": 5.166666666666667,
+          "meanGap": 1.1666666666666667,
+          "wins": 3
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 36,
+        "specialBurst": 36,
+        "checkpointCool": 36,
+        "checkpointCoolHeatRemoved": 8,
+        "draftCommitted": 12,
+        "draftMovementOnly": 12,
+        "rub": 2,
+        "bumper": 2,
+        "vent": 1,
+        "ammoSpent": 2,
+        "pulseHit": 1,
+        "pulseMiss": 1
+      }
+    },
+    {
+      "cohort": "adjusted-1lap",
+      "track": "ring",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 7.166666666666667,
+      "podiumGap": 1.1666666666666667,
+      "within2": 12,
+      "placeGaps": [
+        0,
+        0.5833333333333334,
+        1.1666666666666667,
+        2.1666666666666665
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.0416666666666665,
+          "meanCycles": 7.916666666666667,
+          "meanGap": 0.75,
+          "wins": 6
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.8333333333333335,
+          "meanCycles": 8.416666666666666,
+          "meanGap": 1.25,
+          "wins": 3
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 2.5416666666666665,
+          "meanCycles": 8,
+          "meanGap": 0.8333333333333334,
+          "wins": 1
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 2.5833333333333335,
+          "meanCycles": 8.25,
+          "meanGap": 1.0833333333333333,
+          "wins": 2
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 37,
+        "specialBurst": 47,
+        "checkpointCool": 36,
+        "checkpointCoolHeatRemoved": 24,
+        "pileup": 5,
+        "bumper": 22,
+        "vent": 23,
+        "sharedHexUpshiftBlocked": 14,
+        "ammoSpent": 15,
+        "pulseHit": 11,
+        "draftCommitted": 25,
+        "draftShiftEarned": 12,
+        "rub": 18,
+        "pulseMiss": 4,
+        "freeDraftShiftUsed": 7,
+        "draftMovementOnly": 13
+      }
+    },
+    {
+      "cohort": "adjusted-1lap",
+      "track": "road",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 9.833333333333334,
+      "podiumGap": 3.5,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1.5833333333333333,
+        3.5,
+        5
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 1.625,
+          "meanCycles": 10.666666666666666,
+          "meanGap": 0.8333333333333334,
+          "wins": 6.5
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 3.4166666666666665,
+          "meanCycles": 14,
+          "meanGap": 4.166666666666667,
+          "wins": 0
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.9583333333333333,
+          "meanCycles": 11.25,
+          "meanGap": 1.4166666666666667,
+          "wins": 5.5
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 3,
+          "meanCycles": 13.5,
+          "meanGap": 3.6666666666666665,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 8,
+        "specialBurst": 46,
+        "rub": 36,
+        "bumper": 40,
+        "draftCommitted": 27,
+        "draftMovementOnly": 18,
+        "ammoSpent": 9,
+        "pulseHit": 4,
+        "vent": 49,
+        "checkpointCool": 36,
+        "checkpointCoolHeatRemoved": 42,
+        "draftShiftEarned": 9,
+        "freeDraftShiftUsed": 8,
+        "pulseMiss": 5,
+        "pileup": 5,
+        "sharedHexUpshiftBlocked": 13
+      }
+    },
+    {
+      "cohort": "adjusted-1lap",
+      "track": "figure8",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 7.5,
+      "podiumGap": 2.3333333333333335,
+      "within2": 7,
+      "placeGaps": [
+        0,
+        1.0833333333333333,
+        2.3333333333333335,
+        5.083333333333333
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.5416666666666665,
+          "meanCycles": 9.833333333333334,
+          "meanGap": 2.3333333333333335,
+          "wins": 2.3333333333333335
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.3333333333333335,
+          "meanCycles": 9.5,
+          "meanGap": 2,
+          "wins": 4.833333333333333
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.7916666666666667,
+          "meanCycles": 7.833333333333333,
+          "meanGap": 0.3333333333333333,
+          "wins": 4.833333333333333
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 3.3333333333333335,
+          "meanCycles": 11.333333333333334,
+          "meanGap": 3.8333333333333335,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 24,
+        "checkpointCool": 48,
+        "checkpointCoolHeatRemoved": 26,
+        "pileup": 14,
+        "bumper": 41,
+        "sharedHexUpshiftBlocked": 27,
+        "draftCommitted": 17,
+        "draftMovementOnly": 17,
+        "specialBurst": 18,
+        "vent": 24,
+        "rub": 29,
+        "ammoSpent": 16,
+        "pulseHit": 14,
+        "pulseMiss": 2
+      }
+    },
+    {
+      "cohort": "adjusted-1lap",
+      "track": "city",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 8.583333333333334,
+      "podiumGap": 3.25,
+      "within2": 6,
+      "placeGaps": [
+        0,
+        1.4166666666666667,
+        3.25,
+        11.333333333333334
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.2083333333333335,
+          "meanCycles": 9.916666666666666,
+          "meanGap": 1.3333333333333333,
+          "wins": 3.5
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.75,
+          "meanCycles": 15.25,
+          "meanGap": 6.666666666666667,
+          "wins": 4
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.75,
+          "meanCycles": 9.416666666666666,
+          "meanGap": 0.8333333333333334,
+          "wins": 4.5
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 3.2916666666666665,
+          "meanCycles": 15.75,
+          "meanGap": 7.166666666666667,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "specialBurst": 48,
+        "checkpointCool": 36,
+        "checkpointCoolHeatRemoved": 43,
+        "rub": 33,
+        "draftCommitted": 28,
+        "draftMovementOnly": 24,
+        "vent": 82,
+        "headOn": 4,
+        "bumper": 38,
+        "sharedHexUpshiftBlocked": 17,
+        "ammoSpent": 16,
+        "pulseMiss": 7,
+        "pulseHit": 9,
+        "draftShiftEarned": 4,
+        "lowSpeedContact": 4,
+        "pileup": 4,
+        "freeDraftShiftUsed": 2
+      }
+    },
+    {
+      "cohort": "adjusted-1lap",
+      "track": "rally",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 6.833333333333333,
+      "podiumGap": 1.5,
+      "within2": 11,
+      "placeGaps": [
+        0,
+        0.75,
+        1.5,
+        3.4166666666666665
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.5833333333333335,
+          "meanCycles": 8.25,
+          "meanGap": 1.4166666666666667,
+          "wins": 3
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.7916666666666665,
+          "meanCycles": 8.333333333333334,
+          "meanGap": 1.5,
+          "wins": 1.5
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 2.5,
+          "meanCycles": 8.083333333333334,
+          "meanGap": 1.25,
+          "wins": 3
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 2.125,
+          "meanCycles": 8.333333333333334,
+          "meanGap": 1.5,
+          "wins": 4.5
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 16,
+        "checkpointCool": 48,
+        "checkpointCoolHeatRemoved": 36,
+        "pileup": 11,
+        "bumper": 39,
+        "sharedHexUpshiftBlocked": 23,
+        "rub": 27,
+        "ammoSpent": 13,
+        "pulseHit": 5,
+        "draftCommitted": 16,
+        "specialBurst": 31,
+        "draftShiftEarned": 8,
+        "freeDraftShiftUsed": 2,
+        "vent": 9,
+        "pulseMiss": 8,
+        "draftMovementOnly": 8
+      }
+    },
+    {
+      "cohort": "adjusted-3lap",
+      "track": "sprint",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 12.25,
+      "podiumGap": 3.6666666666666665,
+      "within2": 3,
+      "placeGaps": [
+        0,
+        2.25,
+        3.6666666666666665,
+        6
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.5,
+          "meanCycles": 14.916666666666666,
+          "meanGap": 2.6666666666666665,
+          "wins": 1
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 3,
+          "meanCycles": 15.916666666666666,
+          "meanGap": 3.6666666666666665,
+          "wins": 1
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.25,
+          "meanCycles": 12.75,
+          "meanGap": 0.5,
+          "wins": 9
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 3.25,
+          "meanCycles": 17.333333333333332,
+          "meanGap": 5.083333333333333,
+          "wins": 1
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 36,
+        "specialBurst": 40,
+        "checkpointCool": 108,
+        "checkpointCoolHeatRemoved": 73,
+        "draftCommitted": 20,
+        "draftMovementOnly": 16,
+        "lapCool": 24,
+        "lapCoolHeatRemoved": 12,
+        "vent": 22,
+        "rub": 31,
+        "bumper": 35,
+        "sharedHexUpshiftBlocked": 23,
+        "lapRefresh": 11,
+        "ammoSpent": 2,
+        "draftShiftEarned": 4,
+        "pulseHit": 2,
+        "freeDraftShiftUsed": 4,
+        "pileup": 3,
+        "headOn": 2
+      }
+    },
+    {
+      "cohort": "adjusted-3lap",
+      "track": "ring",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 19.083333333333332,
+      "podiumGap": 5.416666666666667,
+      "within2": 1,
+      "placeGaps": [
+        0,
+        2.5,
+        5.416666666666667,
+        8
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.0416666666666665,
+          "meanCycles": 21.25,
+          "meanGap": 2.1666666666666665,
+          "wins": 4
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 3.0833333333333335,
+          "meanCycles": 25.5,
+          "meanGap": 6.416666666666667,
+          "wins": 1
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 2.0416666666666665,
+          "meanCycles": 20.916666666666668,
+          "meanGap": 1.8333333333333333,
+          "wins": 5
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 2.8333333333333335,
+          "meanCycles": 24.583333333333332,
+          "meanGap": 5.5,
+          "wins": 2
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 37,
+        "specialBurst": 71,
+        "checkpointCool": 108,
+        "checkpointCoolHeatRemoved": 104,
+        "pileup": 5,
+        "bumper": 52,
+        "vent": 120,
+        "sharedHexUpshiftBlocked": 22,
+        "ammoSpent": 27,
+        "pulseHit": 21,
+        "draftCommitted": 51,
+        "draftShiftEarned": 21,
+        "lapCool": 24,
+        "lapCoolHeatRemoved": 12,
+        "lapRefresh": 23,
+        "rub": 46,
+        "pulseMiss": 6,
+        "freeDraftShiftUsed": 13,
+        "draftMovementOnly": 30,
+        "headOn": 2
+      }
+    },
+    {
+      "cohort": "adjusted-3lap",
+      "track": "road",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 28.5,
+      "podiumGap": 6.833333333333333,
+      "within2": 2,
+      "placeGaps": [
+        0,
+        3.0833333333333335,
+        6.833333333333333,
+        9.416666666666666
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 1.9166666666666667,
+          "meanCycles": 30.583333333333332,
+          "meanGap": 2.0833333333333335,
+          "wins": 3
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 3.25,
+          "meanCycles": 36.25,
+          "meanGap": 7.75,
+          "wins": 1
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.4583333333333333,
+          "meanCycles": 30,
+          "meanGap": 1.5,
+          "wins": 8
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 3.375,
+          "meanCycles": 36.5,
+          "meanGap": 8,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 8,
+        "specialBurst": 71,
+        "rub": 79,
+        "bumper": 91,
+        "draftCommitted": 38,
+        "draftMovementOnly": 24,
+        "ammoSpent": 15,
+        "pulseHit": 10,
+        "vent": 168,
+        "checkpointCool": 108,
+        "checkpointCoolHeatRemoved": 115,
+        "draftShiftEarned": 14,
+        "freeDraftShiftUsed": 13,
+        "lapCool": 24,
+        "lapCoolHeatRemoved": 11,
+        "lapRefresh": 23,
+        "pitCommitted": 14,
+        "pitService": 14,
+        "pitHullRepaired": 41,
+        "pitChargesReloaded": 4,
+        "sharedHexUpshiftBlocked": 30,
+        "pulseMiss": 5,
+        "pileup": 7,
+        "headOn": 2
+      }
+    },
+    {
+      "cohort": "adjusted-3lap",
+      "track": "figure8",
+      "races": 12,
+      "completed": 12,
+      "winnerCycles": 21.25,
+      "podiumGap": 10.083333333333334,
+      "within2": 0,
+      "placeGaps": [
+        0,
+        5.5,
+        10.083333333333334,
+        20.416666666666668
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 2.4166666666666665,
+          "meanCycles": 27.833333333333332,
+          "meanGap": 6.583333333333333,
+          "wins": 1
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 2.4583333333333335,
+          "meanCycles": 29.75,
+          "meanGap": 8.5,
+          "wins": 0
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 1.125,
+          "meanCycles": 21.75,
+          "meanGap": 0.5,
+          "wins": 11
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 4,
+          "meanCycles": 41.666666666666664,
+          "meanGap": 20.416666666666668,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 27,
+        "checkpointCool": 144,
+        "checkpointCoolHeatRemoved": 102,
+        "pileup": 22,
+        "bumper": 103,
+        "sharedHexUpshiftBlocked": 54,
+        "draftCommitted": 27,
+        "draftMovementOnly": 23,
+        "specialBurst": 60,
+        "vent": 134,
+        "rub": 66,
+        "ammoSpent": 21,
+        "pulseHit": 18,
+        "pulseMiss": 3,
+        "lapCool": 24,
+        "lapCoolHeatRemoved": 10,
+        "lapRefresh": 16,
+        "draftShiftEarned": 4,
+        "freeDraftShiftUsed": 4,
+        "headOn": 17
+      }
+    },
+    {
+      "cohort": "original-eight",
+      "track": "figure8",
+      "races": 8,
+      "completed": 8,
+      "winnerCycles": 14.25,
+      "podiumGap": 2.875,
+      "within2": 4,
+      "placeGaps": [
+        0,
+        1.75,
+        2.875,
+        4.625,
+        6.75,
+        8.125,
+        11.5,
+        20.375
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 4.5625,
+          "meanCycles": 19.75,
+          "meanGap": 5.5,
+          "wins": 0
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 4.09375,
+          "meanCycles": 19.5625,
+          "meanGap": 5.3125,
+          "wins": 1.5
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 2.46875,
+          "meanCycles": 16.25,
+          "meanGap": 2,
+          "wins": 6.5
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 6.875,
+          "meanCycles": 29.4375,
+          "meanGap": 15.1875,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 34,
+        "ammoSpent": 37,
+        "draftCommitted": 41,
+        "checkpointCool": 128,
+        "checkpointCoolHeatRemoved": 77,
+        "draftMovementOnly": 28,
+        "pulseHit": 34,
+        "rub": 104,
+        "bumper": 182,
+        "pileup": 54,
+        "vent": 98,
+        "specialBurst": 49,
+        "sharedHexUpshiftBlocked": 96,
+        "pulseMiss": 3,
+        "headOn": 28,
+        "lapRefresh": 4,
+        "draftShiftEarned": 13,
+        "freeDraftShiftUsed": 7
+      }
+    },
+    {
+      "cohort": "adjusted-eight",
+      "track": "figure8",
+      "races": 8,
+      "completed": 8,
+      "winnerCycles": 14.5,
+      "podiumGap": 4.375,
+      "within2": 2,
+      "placeGaps": [
+        0,
+        2.375,
+        4.375,
+        5.625,
+        7.25,
+        8.75,
+        12.375,
+        17.375
+      ],
+      "builds": [
+        {
+          "build": "Blue",
+          "meanPlace": 4.875,
+          "meanCycles": 22.0625,
+          "meanGap": 7.5625,
+          "wins": 1
+        },
+        {
+          "build": "Purple",
+          "meanPlace": 4,
+          "meanCycles": 20.125,
+          "meanGap": 5.625,
+          "wins": 1
+        },
+        {
+          "build": "Orange",
+          "meanPlace": 2.59375,
+          "meanCycles": 17.3125,
+          "meanGap": 2.8125,
+          "wins": 6
+        },
+        {
+          "build": "Yellow",
+          "meanPlace": 6.53125,
+          "meanCycles": 27.5625,
+          "meanGap": 13.0625,
+          "wins": 0
+        }
+      ],
+      "events": {
+        "lowSpeedContact": 35,
+        "ammoSpent": 38,
+        "draftCommitted": 44,
+        "checkpointCool": 128,
+        "checkpointCoolHeatRemoved": 95,
+        "draftMovementOnly": 29,
+        "pulseHit": 36,
+        "rub": 124,
+        "bumper": 203,
+        "pileup": 58,
+        "vent": 97,
+        "specialBurst": 54,
+        "sharedHexUpshiftBlocked": 93,
+        "lapCool": 16,
+        "lapCoolHeatRemoved": 8,
+        "pulseMiss": 2,
+        "headOn": 20,
+        "lapRefresh": 4,
+        "draftShiftEarned": 15,
+        "freeDraftShiftUsed": 10
+      }
+    }
+  ],
+  "checksPassed": [
+    "Arrow adds a straight at top gear, not a turn",
+    "Handling permissions work only at named gears",
+    "Stacked Swerve discounts clamp at zero",
+    "Modified maximum hull recovers; special remains spent",
+    "Relay overheats above seven",
+    "Cooling Engine adds one to voluntary cooling",
+    "Efficient Engine removes ordinary upshift heat",
+    "Sol cools only after an actually performed Draft upshift",
+    "Burst checks two consecutive hexes and inherits Boost discount",
+    "Burst stops its extra movement on intervening contact",
+    "Coolant reduces heat once; cannot reuse spent special",
+    "Pulse hits its locked adjacent target",
+    "Moving target causes Pulse miss; cost remains",
+    "Lethal simultaneous Pulse shots both resolve",
+    "Cost-caused wreck cancels Pulse",
+    "Bumper prevents one rubbing damage; Dax keeps incoming heading",
+    "Harmless low-gear contact does not consume Bumper",
+    "Bumper does not protect a second contact and resets next cycle",
+    "Bumper does not reduce wall damage",
+    "Stacked discounts apply during actual Swerve resolution",
+    "Cooling Engine changes only the post-exertion cooling payment",
+    "sprint: eight legal, unique, reachable starting spaces",
+    "ring: eight legal, unique, reachable starting spaces",
+    "road: eight legal, unique, reachable starting spaces",
+    "figure8: eight legal, unique, reachable starting spaces",
+    "city: eight legal, unique, reachable starting spaces",
+    "rally: eight legal, unique, reachable starting spaces",
+    "City accepts all six checkpoint orders and locks early finish",
+    "Repeated city checkpoint and staying in zone earn no new progress",
+    "Figure eight requires both lobes, rejects out-of-order zones",
+    "Rally finish requires every ordered checkpoint",
+    "City and rally reject multiple laps",
+    "Adjusted checkpoint cooling removes two; original removes one",
+    "Lapper cools and refreshes on nonfinal lap, not final finish",
+    "Custom checkpoints cool once; rally has no mid-stage lap refresh",
+    "Pit adjustment repairs three, original repairs two; neither refreshes engine",
+    "Figure-eight crossing uses ordinary same-hex damage",
+    "Dax keeps rub heading at gear three, exchanges at gear four after adjustment",
+    "Committed pit service ignores attempted movement and action"
+  ]
+}
