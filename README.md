@@ -1,4 +1,4 @@
-# Outrunners — racing loop prototype
+# Outrunners racing loop prototype
 
 Current physical playtest rules: [RULEBOOK.md](RULEBOOK.md). The browser uses core v0.4 reactive timing and the adjusted starter presets. Historical experiments are documented separately.
 
@@ -6,7 +6,7 @@ Run `npm start`, then open http://127.0.0.1:4173. Requires Node.js; there are no
 
 ## Playing alone with multiple cars
 
-1. Set **Cars** (1–8) and **Laps** (1–3), then select **New race**. These controls take effect when a new race starts.
+1. Set **Cars** (1â€“8) and **Laps** (1â€“3), then select **New race**. These controls take effect when a new race starts.
 2. Plan every car's directions. Each starts at gear 3, so choose three moves per car. **Fill with forward** fills unused slots. Select a car to preview its line; the preview can be hidden.
 3. **Submit plans** reveals everyone's first command. Later commands stay locked and unrevealed.
 4. Choose **Pass**, **Brake**, a **Swerve**, or **Boost** for each car. **Resolve moves & reveal next** commits those choices together, animates movement, and reveals the next step.
@@ -18,10 +18,10 @@ The **?** button contains the full prototype rules. **Undo step** restores an ea
 ## Implemented loop choices
 
 - One action window after each command reveal, before moving/applying damage. No reaction chains or second-player advantage.
-- Forward/Left/Right commands relative to actual facing. Turns rotate 60° and move one hex.
+- Forward/Left/Right commands relative to actual facing. Turns rotate 60Â° and move one hex.
 - Shared hexes are allowed, with a penalty when a new contact starts. Adjacent swaps also count. A pileup deals one penalty per involved car per movement substep.
 - A boost is one extra movement substep, once per round. It cannot jump a wall or intermediate collision. Cars that finished their shorter plan stay put and can still use an unused boost while others have moves left.
-- Heat costs add heat. At gears 4–5, turning adds heat. Above the cap: hull damage and forced downshift. No free cooling; downshifts cool.
+- Heat costs add heat. At gears 4â€“5, turning adds heat. Above the cap: hull damage and forced downshift. No free cooling; downshifts cool.
 - Walls stop the car for this round. Wrecks recover at the next round, rather than eliminating a player. This is deliberately softer than the earlier framework's full missed-round recovery.
 - Checkpoints enforce clockwise lap progress. First crossing the finish starts the race; only a subsequent crossing after all three checkpoints counts as a lap. Exact same-substep finishers share the win.
 
@@ -33,7 +33,7 @@ All players are controlled in one browser by one person. This is a gameplay test
 
 ## Circuit and state experiments
 
-Choose the original Hex ring or the Sprint ring, then New race. Sprint has roughly half the distance around the middle of the road (radius 3.5 versus 7), with four road lanes instead of five. The default is Sprint with one lap for quick playtests; laps remain configurable from 1�3.
+Choose the original Hex ring or the Sprint ring, then New race. Sprint has roughly half the distance around the middle of the road (radius 3.5 versus 7), with four road lanes instead of five. The default is Sprint with one lap for quick playtests; laps remain configurable from 1–3.
 
 The selected-car inspector shows coordinates, heading, lap/checkpoint progress, boost availability, recovery status, and other cars' hex distances. Ahead and behind are 60-degree cones relative to the observing car's heading; side covers the other four directional sectors. Adjacent means exactly one hex away; overlapping is reported separately. Other cars' headings are retained too. These are derived from actual positions, not race ranking.
 
