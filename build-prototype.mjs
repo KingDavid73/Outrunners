@@ -8,3 +8,4 @@ const kit=JSON.parse(await fs.readFile('STARTER_KIT.json','utf8'));
 await fs.writeFile('prototype-data.js','// Generated prototype boards and starter builds.\nexport const tracks='+JSON.stringify(catalog)+';\nexport const grids='+JSON.stringify(Object.fromEntries(Object.keys(catalog).map(id=>[id,Array.from({length:8},(_,i)=>starts(id,i+1))])))+';\nexport const kit='+JSON.stringify(kit)+';\n');
 await fs.appendFile('prototype-data.js','export const library='+JSON.stringify(await cardData(kit))+';\n');
 await fs.appendFile('prototype-data.js','\nexport const equip='+equip.toString()+';\nexport const finalizeEquipment='+finalizeEquipment.toString()+';\nexport const movementLength='+movementLength.toString()+'+(c.mods?.diesel&&c.gear===4?1:0)'+';\nexport const turnCap='+turnCap.toString()+';\nexport const actionCost='+actionCost.toString().replace('?2-(c.mods?.boostDiscount','?3-(c.mods?.boostDiscount')+';\n');
+await import('./build-policy.mjs');

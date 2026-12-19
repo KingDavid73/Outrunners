@@ -13,7 +13,7 @@ export function install(c,ids,mode){
  fit(c,ids,mode);
  if(['new','delay','cross','fragile','bonus'].includes(mode))c.exception=mode==='fragile'?'Tank':['cross','bonus'].includes(mode)?'Express':c.signature;
 }
-function available(c,r){
+export function available(c,r){
  return c.exception&&!c.spentCard&&!c.stalled&&!c.wrecked&&!c.serviceThisCycle&&(c.timing!=='delay'||r.round>=5);
 }
 function spend(r,c){

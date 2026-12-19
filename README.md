@@ -1,6 +1,6 @@
 # Outrunners racing loop prototype
 
-A local prototype for Tabletop 0.6. One user chooses every player's moves and responses. Supports 1–8 cars, six tracks, basic cars, four starters or custom builds, and 1–5 circuit laps. City and Rally use one route.
+A local prototype for Tabletop 0.6. You control Car 1 by default. AI opponents use the simulation profiles. Supports 1–8 cars, six tracks, basic cars, four starters or custom builds, and 1–5 circuit laps. City and Rally use one route.
 
 ## Physical play
 
@@ -12,17 +12,19 @@ Requires Node.js with no package dependencies. Run `npm start`, then open http:/
 
 ## Play
 
+**Drivers** sets each seat to Human, Reckless, Planner, Opportunist or Conservative independently of the build. **All human** restores manual testing. AI stacks commit before you plan. Responses use only public positions and the current reveal. AI drivers handle their own shifts, recovery headings, Focus and Signatures.
+
 **Garage** opens 16 presets and a six-slot editor. The initial field is Speed, Handling, Hunter and Express. Pick each car’s Reserve and optional Signature, then select **Start race**. Open the driver and frame line on a car to inspect equipment. Select actions first for matching modifiers. Overdrive can be armed before choosing a spent action. Focus reactions prompt during resolution. Perfect Line prompts before a reveal when a different order is possible. You can keep your existing stack.
 
 1. Choose Circuit, Cars, Laps and Builds. Reserve selects Burst or Coolant for all starter cars in this prototype. Optional pits work on Foundry Road. Fields above four repeat builds for stress testing.
 2. Start at gear 1 with three movement cards. Stack length is base speed + gear − 1: normally 3/4/5/6/7. Programmed turn limits are 1/2/2/2/0, before build modifiers. **Fill with forward** completes a stack.
-3. Submit all stacks. Only the next card is revealed; cars have not moved yet. Choose every response, then **Resolve moves & reveal next**. All responses resolve together.
+3. Submit all stacks. Only the next card is revealed; cars have not moved yet. Choose your responses, then **Resolve moves & reveal next**. All responses resolve together.
 4. Brake consumes only that card without moving or rotating. Swerve replaces it with a Left/Right turn-and-move. Boost, Swerve and Draft each exhaust on use. Boost and Burst cost 3 heat before reductions. Starter actions and reserves use their printed costs and limits.
 5. Repeat reveal, response and movement until the stacks are done. Shift only at cleanup. Up normally adds 1 heat; Down cools 2. Double Down pays exertion before cooling. Gear 1 clears heat; sharing a hex blocks Up.
 
 First-gear-only contact is harmless. Rubbing costs 1 hull and exchanges headings. Head-on and pileups cost 2 hull and stop that cycle. Walls cost 1 hull and 1 heat and stop movement. No base bounces; wrecks recover at cleanup.
 
-**Run to next conflict** explicitly passes for everyone through clean cards. **Undo step** restores the previous state. Finishers leave traffic; after a four-player podium, the remaining car receives fourth place. Same-move finishes tie. After the podium, remaining drivers may agree to share their place.
+**Run to next conflict** explicitly passes for human drivers through clean cards. **Undo step** restores the previous state. Finishers leave traffic; after a four-player podium, the remaining car receives fourth place. Same-move finishes tie. After the podium, remaining drivers may agree to share their place.
 
 ## Rules and components
 

@@ -54,3 +54,44 @@ test('Once-per-cycle Swerve, heat cap and diesel movement',()=>{
  assert.equal(E.responseAllowed(n.cars[0],n,'left'),false);
  n.phase='cleanup';n.cars[0].heat=6;assert.equal(E.nextRound(n,{1:-2}).cars[0].gear,4);
 });
+
+import * as B from './bots.js';
+test('Bots commit first and cannot read hidden moves, targets or responses',()=>{
+ const r=B.assignDrivers(E.createRace(4,1,'ring','starter'),B.defaults,123);
+ assert.deepEqual(r.cars.map(c=>c.plan.length),[0,3,3,3]);
+ r.cars[0].plan=['F','L','F'];
+ const a=E.submitPlans(r),b=E.clone(a);
+ Object.assign(b.cars[0],{plan:['F','F','R'],action:'brake',pulseTarget:2,activate:true,guard:true,spend:1,draftSide:'R'});
+ assert.deepEqual(B.publicView(a),B.publicView(b));
+ assert.ok(B.publicView(a).cars.every(c=>c.plan.length===1));
+ B.respondBots(a);B.respondBots(b);
+ assert.deepEqual(a.cars.slice(1),b.cars.slice(1));
+ assert.equal(b.cars[0].action,'brake');
+});
+test('All human control preserves manual stacks and responses',()=>{
+ let r=B.assignDrivers(E.createRace(),[]);
+ assert.ok(r.cars.every(c=>!c.plan.length));
+ for(const c of r.cars)c.plan=['F','F','R'];
+ r=E.submitPlans(r);
+ r.cars[1].action='boost';
+ const original=E.clone(r);
+ B.respondBots(r);
+ assert.deepEqual(r,original);
+});
+test('All four profiles race all six courses with both halves of the preset library',()=>{
+ const builds=Object.entries(library.presets).map(([name,b])=>({...b,name,tuning:'burst'}));
+ for(const [i,id] of Object.keys(E.CIRCUITS).entries()){
+  const field=i%2?builds.slice(8):builds.slice(0,8);
+  let r=B.assignDrivers(E.createRace(8,id==='sprint'?2:1,id,'garage','burst',true,field),[...B.profiles,...B.profiles],42);
+  while(r.phase!=='finished'&&r.round<=45){
+   r=E.submitPlans(r);
+   while(r.phase==='actions'){
+    for(const c of r.cars)if(E.canReorder(c,r))B.reorderBot(c,r);
+    B.respondBots(r);
+    r=E.resolveTick(r,B.botReaction).race;
+   }
+   if(r.phase==='cleanup')r=B.shiftBots(r);
+  }
+  assert.equal(r.finishedCars.length,8,id);
+ }
+});

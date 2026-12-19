@@ -1,3 +1,4 @@
+import {profiles,defaults,botReaction} from './bots.js';
 import {library} from './prototype-data.js';
 import {canArm,targets} from './prototype-engine.js';
 const {parts,presets,signatures}=library;
@@ -16,9 +17,25 @@ export function equipment(c){
  return `<details class="equipment"><summary>${parts[c.pilot].name} · ${parts[c.buildIds[1]].name}</summary>${info({ids:c.buildIds})}</details>
  ${flags.length?'<div class="flags">'+flags.join(' · ')+'</div>':''}`;
 }
+const controllers=[...defaults];
+export const seats=()=>controllers.slice();
+function controller(i,value){
+ return '<label>Car '+(i+1)+' control<select data-field="controller">'+option('','Human',value)+profiles.map(p=>option(p,'AI · '+p,value)).join('')+'</select></label>';
+}
 export function garage(start){
  let data=[],draft=[];
  const count=()=>Number($('player-count').value);
+ function showSeats(values){
+  $('seats').innerHTML=Array.from({length:count()},(_,i)=>controller(i,values[i]||'')).join('');
+ }
+ $('drivers').onclick=()=>{showSeats(controllers);$('drivers-modal').showModal();};
+ $('manual').onclick=()=>showSeats([]);
+ $('solo').onclick=()=>showSeats(defaults);
+ $('cancel-drivers').onclick=()=>$('drivers-modal').close();
+ $('start-drivers').onclick=()=>{
+  $('seats').querySelectorAll('select').forEach((el,i)=>controllers[i]=el.value);
+  $('drivers-modal').close();start();
+ };
  function fill(){
   while(data.length<count())data.push(preset(initial[data.length],$('tuning').value));
   return data.slice(0,count());
@@ -26,6 +43,7 @@ export function garage(start){
  function show(){
   $('loadouts').innerHTML=draft.map((b,i)=>`<section data-index="${i}">
    <div class="dialog-heading"><strong>Car ${i+1}</strong><span class="${points(b)>10?'hurt':''}">${points(b)} / 10 pt</span></div>
+   ${controller(i,b.controller)}
    <label>Preset<select data-field="name">${b.name==='Custom'?'<option>Custom</option>':''}${Object.keys(presets).map(n=>option(n,n,b.name)).join('')}</select></label>
    ${b.ids.map((id,j)=>`<label>${slots[j]}<select data-field="${j}">${Object.keys(parts).sort().filter(k=>k[0]===id[0]).map(k=>option(k,parts[k].name+' · '+parts[k].points,id)).join('')}</select></label>`).join('')}
    <label>Reserve<select data-field="tuning">${option('burst','Burst',b.tuning)+option('coolant','Coolant',b.tuning)}</select></label>
@@ -44,17 +62,18 @@ export function garage(start){
   $('warning').textContent=invalid?'Reduce each build to 10 points.':warnings.join(' / ');
   $('start-built').disabled=invalid;
  }
- $('garage').onclick=()=>{draft=structuredClone(fill());show();$('garage-modal').showModal();};
+ $('garage').onclick=()=>{draft=structuredClone(fill()).map((b,i)=>({...b,controller:controllers[i]}));show();$('garage-modal').showModal();};
  $('loadouts').onchange=e=>{
   const i=+e.target.closest('section').dataset.index,k=e.target.dataset.field,b=draft[i],v=e.target.value;
-  if(k==='name')draft[i]=preset(v,b.tuning);
+  if(k==='name')draft[i]={...preset(v,b.tuning),controller:b.controller};
+  else if(k==='controller')b.controller=v;
   else if(k==='signature'||k==='tuning')b[k]=v;
   else{b.ids[+k]=v;b.name='Custom';}
   show();
   $('loadouts').querySelector(`[data-index="${i}"] [data-field="${k}"]`).focus({preventScroll:true});
  };
  $('cancel-build').onclick=()=>$('garage-modal').close();
- $('start-built').onclick=()=>{data=draft;$('build-mode').value='garage';$('garage-modal').close();start();};
+ $('start-built').onclick=()=>{data=draft;draft.forEach((b,i)=>controllers[i]=b.controller);$('build-mode').value='garage';$('garage-modal').close();start();};
  $('build-mode').onchange=()=>{if($('build-mode').value==='garage')$('garage').click();};
  return fill;
 }
@@ -79,7 +98,7 @@ export function powerControls(c,r){
  }
  if(c.card){
   const sig=signatures[c.card],active=c.activeRule&&r.phase!=='cleanup';
-  html+=`<div class="power">${acting&&!c.spentCard&&c.card!=='Perfect Line'?`<button data-sig class="${c.activate?'active':''}" aria-pressed="${!!c.activate}" ${canArm(c)?'':'disabled'}>${c.activate?'✓ ':''}${c.card}</button>`:`<b>${c.card} · ${active?'active':c.spentCard?'spent':'ready'}</b>`}</div>${!c.spentCard||active?`<p class="micro">${sig.text} ${sig.note}</p>`:''}`;
+  html+=`<div class="power">${acting&&!c.spentCard&&c.card!=='Perfect Line'?`<button data-sig class="${c.activate?'active':''}" aria-pressed="${!!c.activate}" ${canArm(c)?'':'disabled'}>${c.activate?'✓ ':''}${c.card}</button>`:`<b>${c.card} · ${active?'active':c.spentCard?'spent':'ready'}</b>`}</div>${!c.spentCard||active?`<p class="micro">${sig.text} ${sig.note??''}</p>`:''}`;
  }
  return html;
 }
@@ -103,6 +122,7 @@ export async function reactions(r,resolve){
  for(;;){
   let i=0;
   try{return resolve(r,(c,options,why)=>{
+   if(c.profile)return botReaction(c,options,why);
    if(i<answers.length)return answers[i++];
    throw {prompt:true,c,options,why};
   });}catch(e){

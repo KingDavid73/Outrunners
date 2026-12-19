@@ -2,7 +2,7 @@ import {podiumRunner} from './tabletop-audit.mjs';
 import assert from 'node:assert/strict';
 
 // Preferences affect decisions only. None changes equipment or permissions.
-const styles={
+export const styles={
  Reckless:{contact:.22,heat:.24,overflow:1.3,up:4,down:0,avoid:1,bias:{boost:.45,burst:.5,brake:-1.15,chargePulse:.45}},
  Conservative:{contact:1.7,heat:.9,overflow:8,up:1,down:3,avoid:7,bias:{brake:.14,vent:.3,boost:-.25}},
  Planner:{contact:1,heat:.6,up:2,down:2,avoid:4,reserve:.95,bias:{pass:.26,brake:-.25}},
