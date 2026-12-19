@@ -10,3 +10,47 @@ test('Brake consumes one revealed card, next move resumes; no mid-stack shift',(
 test('Swerve replaces direction and moves once; Boost remains once per cycle',()=>{let r=scene();r.cars[0].action='right';r=E.resolveTick(r).race;assert.deepEqual([r.cars[0].q,r.cars[0].r,r.cars[0].facing],[0,-5,1]);r=scene();r.cars[0].action='boost';r=E.resolveTick(r).race;assert.equal(r.cars[0].q,2);assert.equal(E.responseAllowed(r.cars[0],r,'boost'),false);});
 test('Single-route finish removes car and ends race',()=>{let r=E.createRace(1,1,'rally');Object.assign(r.cars[0],{q:10,r:-1,facing:0,routeState:4,started:true,lap:0,plan:['F','F','F']});r=E.submitPlans(r);r=E.resolveTick(r).race;assert.equal(r.phase,'finished');assert.equal(r.cars.length,0);assert.equal(r.finishedCars.length,1);assert.deepEqual(r.winners,[1]);});
 test('Pit commitment makes the next cycle stationary and repairs at its end',()=>{let r=E.createRace(1,3,'road','starter','burst',true);Object.assign(r.cars[0],{q:0,r:-10,plan:['F','F','F'],hull:3});r=E.submitPlans(r);r.cars[0].action='pit';while(r.phase==='actions')r=E.resolveTick(r).race;r=E.nextRound(r);assert.ok(r.cars[0].serviceThisCycle);assert.equal(E.stackLength(r.cars[0]),0);assert.equal(E.responseAllowed(r.cars[0],r,'boost'),false);r=E.submitPlans(r);assert.equal(r.phase,'cleanup');r=E.nextRound(r);assert.equal(r.cars[0].hull,6);});
+import {library,actionCost} from './prototype-data.js';
+const rig=(name,signature)=>({name,...library.presets[name],...(signature?{signature}:{})});
+function duel(name,signature){
+ const r=E.createRace(2,1,'ring','garage','burst',false,[rig(name,signature),rig('Handling')]);
+ r.phase='actions';
+ r.cars.forEach((c,i)=>Object.assign(c,{q:i*2,r:-7,gear:3,facing:0,plan:Array(5).fill('F'),action:'pass'}));
+ return r;
+}
+test('All 16 garage presets have legal starts on six circuits',()=>{
+ for(const track of Object.keys(E.CIRCUITS))for(const name of Object.keys(library.presets)){
+  const r=E.createRace(1,1,track,'garage','burst',false,[rig(name)]);
+  const c=r.cars[0];assert.equal(c.buildIds.length,6);assert.equal(E.stackLength(c),3);
+  assert.equal(c.buildIds.reduce((n,id)=>n+library.parts[id].points,0),10);
+ }
+});
+test('Manual Seeker and Heavy Round resolve with a selectable Focus reaction',()=>{
+ const r=duel('Hunter'),c=r.cars[0];
+ Object.assign(c,{action:'fire',pulseTarget:2,activate:true,focus:1});
+ assert.equal(E.targets(c,r,'fire')[0].id,2);
+ const shot=E.resolveTick(r,(_,options)=>options.includes('magazine')?'magazine':'').race;
+ assert.equal(shot.cars[0].ammo,2);assert.equal(shot.cars[0].focus,0);assert.ok(shot.cars[0].spentCard);
+ assert.equal(shot.cars[1].hull,3);assert.equal(E.resolveTick(r).race.cars[0].focus,2);
+});
+test('Manual Unstoppable prevents contact without overriding severe stops',()=>{
+ const r=duel('Tank');r.cars[0].focus=2;r.cars[1].facing=3;
+ const c=E.resolveTick(r,()=> 'unstoppable').race.cars[0];
+ assert.equal(c.focus,0);assert.equal(c.hull,9);assert.ok(c.stalled);
+});
+test('Redline, Overdrive and Perfect Line are player choices',()=>{
+ let r=duel('Speed','Redline');r.cars[1].q=5;
+ Object.assign(r.cars[0],{activate:true,heat:5,action:'boost'});
+ assert.equal(actionCost(r.cars[0],'boost'),3);
+ let c=E.resolveTick(r).race.cars[0];assert.equal(c.hull,7);assert.equal(c.heat,6);
+ r=duel('Hunter','Overdrive');Object.assign(r.cars[0],{activate:true,boostUsed:true,draftUsed:true,action:'boost'});
+ assert.ok(E.responseAllowed(r.cars[0],r,'boost'));assert.equal(E.resolveTick(r).race.cars[0].draftUsed,false);
+ r=duel('Handling','Perfect Line');c=r.cars[0];c.plan=['F','F','L'];r.tick=1;
+ assert.throws(()=>E.changeLine(c,r,['L','L']));E.changeLine(c,r,['L','F']);assert.equal(c.plan.join(''),'FLF');assert.ok(c.spentCard);
+});
+test('Once-per-cycle Swerve, heat cap and diesel movement',()=>{
+ const r=duel('Express');r.cars[0].gear=4;assert.equal(E.stackLength(r.cars[0]),7);
+ r.cars[0].action='right';const n=E.resolveTick(r).race;
+ assert.equal(E.responseAllowed(n.cars[0],n,'left'),false);
+ n.phase='cleanup';n.cars[0].heat=6;assert.equal(E.nextRound(n,{1:-2}).cars[0].gear,4);
+});

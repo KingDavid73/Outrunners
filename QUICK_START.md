@@ -1,5 +1,7 @@
 # Outrunners — quick start
 
+**Archived browser 0.4.** For the current prototype and physical play use the [tabletop rules](TABLETOP_RULES.md) and [player reference](PLAYER_REFERENCE.html).
+
 **Core v0.4 · Four players · Sprint Ring · One lap.** Learn with identical basic cars, then use the [starter builds](STARTER_RULEBOOK.md). The browser offers this reactive timing with basic or starter cars.
 
 ## Put the game on the table

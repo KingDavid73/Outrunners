@@ -3,3 +3,24 @@
 @media(min-width:1500px){main{grid-template-columns:minmax(0,1fr) 420px}.action-buttons button{font-size:11px}}@media(max-width:1000px){header{padding:18px}main{padding:18px;gap:16px;grid-template-columns:minmax(0,1fr) 330px}.track-top{padding:16px}.track-options{font-size:10px}.track-bottom{gap:10px;padding:12px}.track-tip{display:none}footer{padding:0 18px 18px}}@media(max-width:760px){header{flex-wrap:wrap;gap:15px}.brand h1{font-size:17px}.setup{gap:9px}.setup label{font-size:11px}main{display:flex;flex-direction:column}.track-panel{position:static}#track{min-height:0;max-height:62vh}.track-top h2{font-size:17px}.track-options{font-size:10px}aside{display:block}.log-panel{margin-top:16px}#cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.car-card{margin:0}.stats{gap:7px}.car-state{font-size:9px}footer span{display:none}}@media(prefers-reduced-motion:reduce){svg .car{transition:none}}
 
 .setup{flex-wrap:wrap}#state-inspector .micro{line-height:1.7}
+
+a{color:#badefd}
+#garage{color:var(--accent);border-color:#687c44}
+#garage-modal{max-width:1180px;max-height:92vh}
+#loadouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px}
+#loadouts section{background:#141c23;border:1px solid #394754;padding:14px;border-radius:9px}
+#loadouts .dialog-heading{font-weight:700;margin-bottom:13px;color:var(--accent)}
+#loadouts label,.power{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:#c6d1db;margin:7px 0}
+#loadouts select,.power select{min-width:0;width:71%;font-size:12px;padding:7px 2px}
+#loadouts p,.equipment p{font-size:11px;line-height:1.5;color:#b4c5d3}
+.garage-foot{display:flex;align-items:center;gap:16px;position:sticky;bottom:-24px;background:#1b252d;padding:14px 0}
+.hurt,#warning{color:var(--danger)}
+summary{font-size:11px;cursor:pointer;color:#b9d9ee;margin-top:8px}
+.power button{flex:1;font-size:11px;padding:7px}
+button.active,.flags{color:var(--accent);border-color:#a4c566;background:#303e28}
+.flags{padding:4px;font-size:11px}
+#decision-body button{width:100%;margin:4px 0}
+#decision h2{font-size:18px}
+.commands{flex-wrap:wrap}
+@media(max-width:760px){#cars{display:block}.car-card{margin-top:10px}.track-panel{width:100%}.setup{max-width:100%}.setup select{max-width:190px}}
+@media(min-width:1100px){main{grid-template-columns:minmax(0,1fr) 420px}.micro,.stats,.action-buttons small{font-size:11px}.action-buttons button{font-size:12px}}

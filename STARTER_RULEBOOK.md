@@ -1,5 +1,7 @@
 # First Grid: Furnace Run — four-player starter rulebook
 
+**Archived browser 0.4.** For the current prototype and physical play use the [tabletop rules](TABLETOP_RULES.md) and [player reference](PLAYER_REFERENCE.html).
+
 **Starter playtest v0.2 · Core rules v0.4 · October 1, 2026.** Four rival crews arrive on the industrial world of Kestrel Nine to compete for a place on the interplanetary circuit. Choose a rig, tune it secretly, and commit to a line through the pack.
 
 Use [RULEBOOK.md](RULEBOOK.md) for movement, contact, heat and finishing. This supplement explains the current four presets, their cards and optional service. It adopts the adjusted trial from the latest six-track suite; it has simulation coverage and still needs human testing. The older First Grid v0.1 card sheet is a historical version. Use **STARTER_KIT.json / STARTER_KIT_CARDS.html** with this book. The playable browser offers these presets alongside basic cars.
@@ -50,25 +52,25 @@ For a teaching progression, first play identical cars using the quick start. The
 | Orange | 7 | 6 | 3 / 4 / 5 / 6 / 7 | 1 / 2 / 2 / 2 / 0 |
 | Yellow | 6 | **7** | 3 / 4 / 5 / 6 / 7 | 1 / 2 / 2 / 2 / 0 |
 
-### Blue: make the straight count
+### Blue · Afterburn
 
 Mara's Boost costs one heat instead of two, including Burst Reserve. Efficient Engine makes ordinary Up heat-free. Arrow adds one Forward in fifth gear, giving eight straight movement cards; it does not permit a turn, Swerve or sideways Draft at top speed. Light Armor gives seven hull. Capacitor Pulse offers two threatening shots, not unlimited damage.
 
 **Play:** build speed before a long straight, use cheap Boost to exploit a clean exit, and downshift at the end of your stack before committing to the next corner. Position matters more than always selecting Up. **Tradeoff:** normal steering limits and no repeatable cooling action. Good on straights; the top-speed bonus may contribute little on a compact track.
 
-### Purple: turn the checkpoint route into an advantage
+### Purple · Needle
 
 Switchback allows three turns at gear 2; Cornering Tires allows three at gears 3–4. Iri's Gate Reader profile removes up to two heat when she earns a required checkpoint. Cooling Engine makes voluntary Down/Double Down cool three once. Vent removes up to two heat as the chosen action. Light Armor gives seven hull.
 
 **Play:** choose lines other cars cannot fit into their steering pool, and time exertion so a required checkpoint helps manage strain. **Tradeoff:** no weapon or extra top-speed distance. The preset uses Gate Reader, so it does **not** also receive the alternate Iri profile's Swerve discount. Useful on technical routes and checkpoint collection; low first-gear heat may leave its cooling unused.
 
-### Orange: survive the pack without ignoring it
+### Orange · Shiftbreaker
 
 Bulwark has seven hull in this trial. Bumper reduces the first damaging car-contact substep each cycle by one. At gears 1–3, Dax keeps his incoming heading during ordinary rubbing; at gears 4–5, he exchanges headings normally. Street Tires lowers Swerve heat to one. Cooling Engine provides three-point voluntary downshift cooling. Capacitor Pulse has two charges.
 
 **Play:** maintain a usable heading through crowded lower-speed sections and use the mitigation to stay in the race. **Tradeoff:** severe contact still stops the car; walls, heat and weapons ignore Bumper. High-speed rubbing can redirect Dax. He is sturdy, not crash-proof. Contact-heavy layouts may favor this package; that is an intended specialization.
 
-### Yellow: spend the car over several laps
+### Yellow · Longlight
 
 Relay raises heat capacity to seven; Efficient Engine makes ordinary Up heat-free. Vent is a repeatable cooling action, and Bumper protects the first damaging contact substep each cycle. Sol's Lapper profile refreshes a spent engine special and removes up to two heat at each completed **nonfinal** lap.
 

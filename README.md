@@ -1,6 +1,10 @@
 # Outrunners racing loop prototype
 
-A local prototype for core v0.4. One user chooses every player's moves and responses. Supports 1–8 cars, six tracks, basic cars or four starter presets, and 1–5 circuit laps. City and Rally use one route.
+A local prototype for Tabletop 0.6. One user chooses every player's moves and responses. Supports 1–8 cars, six tracks, basic cars, four starters or custom builds, and 1–5 circuit laps. City and Rally use one route.
+
+## Physical play
+
+[Tabletop 0.6 and cut sheets](TABLETOP.html) · [Rulebook source](TABLETOP_RULES.md) · [Four printable references](PLAYER_REFERENCE.html). Use the current card sheets linked in section 11. Run `node build-print.mjs` to rebuild the handbook and decks.
 
 ## Run
 
@@ -8,26 +12,28 @@ Requires Node.js with no package dependencies. Run `npm start`, then open http:/
 
 ## Play
 
+**Garage** opens 16 presets and a six-slot editor. The initial field is Speed, Handling, Hunter and Express. Pick each car’s Reserve and optional Signature, then select **Start race**. Open the driver and frame line on a car to inspect equipment. Select actions first for matching modifiers. Overdrive can be armed before choosing a spent action. Focus reactions prompt during resolution. Perfect Line prompts before a reveal when a different order is possible. You can keep your existing stack.
+
 1. Choose Circuit, Cars, Laps and Builds. Reserve selects Burst or Coolant for all starter cars in this prototype. Optional pits work on Foundry Road. Fields above four repeat builds for stress testing.
 2. Start at gear 1 with three movement cards. Stack length is base speed + gear − 1: normally 3/4/5/6/7. Programmed turn limits are 1/2/2/2/0, before build modifiers. **Fill with forward** completes a stack.
 3. Submit all stacks. Only the next card is revealed; cars have not moved yet. Choose every response, then **Resolve moves & reveal next**. All responses resolve together.
-4. Brake consumes only that card without moving or rotating. Swerve replaces it with a Left/Right turn-and-move. Boost and Draft each work once per cycle. Starter actions and reserves use their printed costs and limits.
+4. Brake consumes only that card without moving or rotating. Swerve replaces it with a Left/Right turn-and-move. Boost, Swerve and Draft each exhaust on use. Boost and Burst cost 3 heat before reductions. Starter actions and reserves use their printed costs and limits.
 5. Repeat reveal, response and movement until the stacks are done. Shift only at cleanup. Up normally adds 1 heat; Down cools 2. Double Down pays exertion before cooling. Gear 1 clears heat; sharing a hex blocks Up.
 
 First-gear-only contact is harmless. Rubbing costs 1 hull and exchanges headings. Head-on and pileups cost 2 hull and stop that cycle. Walls cost 1 hull and 1 heat and stop movement. No base bounces; wrecks recover at cleanup.
 
-**Run to next conflict** explicitly passes for everyone through clean cards. **Undo step** restores the previous state. Finishers leave traffic; after a four-player podium, the remaining car receives fourth place. Same-substep ties remain provisional.
+**Run to next conflict** explicitly passes for everyone through clean cards. **Undo step** restores the previous state. Finishers leave traffic; after a four-player podium, the remaining car receives fourth place. Same-move finishes tie. After the podium, remaining drivers may agree to share their place.
 
 ## Rules and components
 
-- [Complete handbook](RULES.html), [core rules](RULEBOOK.md), [quick start](QUICK_START.md).
+- [Complete handbook](RULES.html), [current rules](TABLETOP_RULES.md), [browser v0.4 archive](RULEBOOK.md).
 - [Starter builds](STARTER_RULEBOOK.md), [current card sheet](STARTER_KIT_CARDS.html), [card data](STARTER_KIT.json), [theme](STARTER_THEME.md).
 - [Six-track gallery](simulation-results/balance-tracks/TRACKS.html), [layering framework](LAYERING_FRAMEWORK.md), [backlog](BACKLOG.md).
 
-There is no network multiplayer, custom build editor, track editor or save system. Some connected collisions still group across hexes; physical locality and combined-crossing edge cases remain open. Human tests should assess repeated cooling, cheap Swerves and decision count.
+Play is local with one person entering all choices. Refreshing resets the game. The older browser v0.4 handbook chapters document a previous release.
 
 ## Development
 
-Run `npm test` for legacy and current prototype regressions. Run `npm run build` after changing simulation-engine, card or track sources. The browser uses **prototype-engine.js** and generated **browser-core.js / prototype-data.js**, built from the tested reactive candidate. **engine.js** remains the historical simulation input.
+Run `npm test` for legacy and current prototype regressions. Run `npm run build` after changing simulation-engine, card or track sources. The browser uses **prototype-engine.js** and generated **browser-core.js / prototype-data.js**, built from the tabletop simulation chain with interactive decisions in interactive-build.mjs. **engine.js** remains the historical simulation input.
 
 Run `node reactive-checks.mjs` for directed reactive checks and `node reactive-suite.mjs` for the latest representative subset. Its [report](simulation-results/reactive-timing/REPORT.md) covers 166 races and 51 checks. Older post-stack reports are historical comparisons: [base speed](simulation-results/base-speed/REPORT.md), [starter set](simulation-results/starter-set/REPORT.md), [Road/endurance](simulation-results/road-course/FINDINGS.md), [six-track balance](BALANCE_AND_TRACKS.md). Use the corresponding suite script to reproduce each; those results do not establish current timing balance.

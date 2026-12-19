@@ -1,0 +1,124 @@
+import {library} from './prototype-data.js';
+import {canArm,targets} from './prototype-engine.js';
+const {parts,presets,signatures}=library;
+const $=id=>document.getElementById(id);
+const option=(value,label,current)=>`<option value="${value}" ${value===current?'selected':''}>${label}</option>`;
+const slots=['Driver','Frame','Engine','Tires','Body','Utility'];
+const initial=['Speed','Handling','Hunter','Express','Tank','Ace','Sniper','Decoy'];
+const points=b=>b.ids.reduce((n,id)=>n+parts[id].points,0);
+function preset(name,tuning){return {...structuredClone(presets[name]),name,tuning};}
+function info(b){
+ return b.ids.map(id=>`<p><b>${parts[id].name}</b> · ${parts[id].text}</p>`).join('');
+}
+export function equipment(c){
+ if(!c.buildIds.length)return '';
+ const flags=[c.draftShift&&'Free Up',c.forcedDownshift&&'Forced Down',c.prize&&'Free Boost',c.mods.shield&&(c.shieldSpent?'Shield spent':'Shield ready'),c.jamming&&'Countermeasures',c.bumperUsed&&'Bumper spent',c.wallSaved&&'Tires spent',c.rewarded&&(c.mods.salvage||c.mods.predator)&&'Body spent'].filter(Boolean);
+ return `<details class="equipment"><summary>${parts[c.pilot].name} · ${parts[c.buildIds[1]].name}</summary>${info({ids:c.buildIds})}</details>
+ ${flags.length?'<div class="flags">'+flags.join(' · ')+'</div>':''}`;
+}
+export function garage(start){
+ let data=[],draft=[];
+ const count=()=>Number($('player-count').value);
+ function fill(){
+  while(data.length<count())data.push(preset(initial[data.length],$('tuning').value));
+  return data.slice(0,count());
+ }
+ function show(){
+  $('loadouts').innerHTML=draft.map((b,i)=>`<section data-index="${i}">
+   <div class="dialog-heading"><strong>Car ${i+1}</strong><span class="${points(b)>10?'hurt':''}">${points(b)} / 10 pt</span></div>
+   <label>Preset<select data-field="name">${b.name==='Custom'?'<option>Custom</option>':''}${Object.keys(presets).map(n=>option(n,n,b.name)).join('')}</select></label>
+   ${b.ids.map((id,j)=>`<label>${slots[j]}<select data-field="${j}">${Object.keys(parts).sort().filter(k=>k[0]===id[0]).map(k=>option(k,parts[k].name+' · '+parts[k].points,id)).join('')}</select></label>`).join('')}
+   <label>Reserve<select data-field="tuning">${option('burst','Burst',b.tuning)+option('coolant','Coolant',b.tuning)}</select></label>
+   <label>Signature<select data-field="signature">${option('','None',b.signature)+Object.keys(signatures).map(n=>option(n,n,b.signature)).join('')}</select></label>
+   <p>${signatures[b.signature]?.text??'No Signature'}</p>
+   <details><summary>Card text</summary>${info(b)}</details>
+  </section>`).join('');
+  const warnings=draft.flatMap((b,i)=>{
+   const why=[];
+   if(b.signature==='Heavy Round'&&!b.ids.includes('U04'))why.push('Heavy Round needs Seeker');
+   if(b.ids.includes('U06')&&!parts[b.ids[0]].powers)why.push('Unstoppable needs Focus');
+   if(b.ids.includes('D14')&&!['U03','U04','U05'].includes(b.ids[5]))why.push('Zed needs a weapon');
+   return why.map(w=>'Car '+(i+1)+' · '+w);
+  });
+  const invalid=draft.some(b=>points(b)>10);
+  $('warning').textContent=invalid?'Reduce each build to 10 points.':warnings.join(' / ');
+  $('start-built').disabled=invalid;
+ }
+ $('garage').onclick=()=>{draft=structuredClone(fill());show();$('garage-modal').showModal();};
+ $('loadouts').onchange=e=>{
+  const i=+e.target.closest('section').dataset.index,k=e.target.dataset.field,b=draft[i],v=e.target.value;
+  if(k==='name')draft[i]=preset(v,b.tuning);
+  else if(k==='signature'||k==='tuning')b[k]=v;
+  else{b.ids[+k]=v;b.name='Custom';}
+  show();
+  $('loadouts').querySelector(`[data-index="${i}"] [data-field="${k}"]`).focus({preventScroll:true});
+ };
+ $('cancel-build').onclick=()=>$('garage-modal').close();
+ $('start-built').onclick=()=>{data=draft;$('build-mode').value='garage';$('garage-modal').close();start();};
+ $('build-mode').onchange=()=>{if($('build-mode').value==='garage')$('garage').click();};
+ return fill;
+}
+export function powerControls(c,r){
+ const acting=r.phase==='actions'&&!c.stalled&&!c.wrecked&&!c.serviceThisCycle;
+ let html='';
+ if(c.action==='fire'||c.action==='chargePulse'){
+  html+=`<label class="power">Target<select data-target>${targets(c,r,c.action).map(t=>option(t.id,t.name,c.pulseTarget)).join('')}</select></label>`;
+ }
+ const powers=parts[c.pilot]?.powers;
+ if(acting&&powers&&['D10','D11','D12'].includes(c.pilot)){
+  const eligible=c.pilot==='D12'?['left','right'].includes(c.action):c.action==='boost';
+  const canPay=eligible&&!(c.activate&&['Hairpin','Afterburner'].includes(c.card))&&!(c.action==='boost'&&c.prize);
+  if(c.focus&&((c.pilot==='D10')||canPay)){
+   html+='<div class="power">'+powers.map((txt,i)=>{
+    const guard=!i&&c.pilot==='D10';
+    if((!guard&&!canPay)||c.focus<i+1)return '';
+    const active=guard?c.guard:c.spend===i+1;
+    return `<button data-cost="${i+1}" class="${active?'active':''}">−${i+1} · ${txt}</button>`;
+   }).join('')+'</div>';
+  }
+ }
+ if(c.card){
+  const sig=signatures[c.card],active=c.activeRule&&r.phase!=='cleanup';
+  html+=`<div class="power">${acting&&!c.spentCard&&c.card!=='Perfect Line'?`<button data-sig class="${c.activate?'active':''}" aria-pressed="${!!c.activate}" ${canArm(c)?'':'disabled'}>${c.activate?'✓ ':''}${c.card}</button>`:`<b>${c.card} · ${active?'active':c.spentCard?'spent':'ready'}</b>`}</div>${!c.spentCard||active?`<p class="micro">${sig.text} ${sig.note}</p>`:''}`;
+ }
+ return html;
+}
+const dialog=$('decision');
+dialog.oncancel=e=>e.preventDefault();
+function ask(title,detail,options){
+ return new Promise(resolve=>{
+  dialog.querySelector('h2').textContent=title;
+  $('decision-body').innerHTML='<p>'+detail+'</p>';
+  options.forEach(([key,text])=>{
+   const btn=document.createElement('button');btn.textContent=text;btn.className='secondary';
+   btn.onclick=()=>{dialog.close();resolve(key);};$('decision-body').append(btn);
+  });
+  dialog.showModal();
+ });
+}
+const labels={brace:'−1 · Prevent 1',unstoppable:'−2 · Keep heading and prevent 2',patch:'−2 · Repair 2',magazine:'−2 · Reload 1',purge:'−1 · Cool 2'};
+// Replay the deterministic step with each decision, without mutating the live board.
+export async function reactions(r,resolve){
+ const answers=[];
+ for(;;){
+  let i=0;
+  try{return resolve(r,(c,options,why)=>{
+   if(i<answers.length)return answers[i++];
+   throw {prompt:true,c,options,why};
+  });}catch(e){
+   if(!e.prompt)throw e;
+   const {c,options,why}=e;
+   answers.push(await ask(c.name,why+' · Hull '+c.hull+'/'+c.maxHull+' · Heat '+c.heat+' · Focus '+c.focus, [...options.map(k=>[k,labels[k]]),['','Keep Focus']]));
+  }
+ }
+}
+export async function reorderPrompt(c,r){
+ const original=c.plan.slice(r.tick),left=[...original],chosen=[];
+ if(!await ask(c.name+' · Perfect Line','Remaining cards · '+left.join('  '),[[false,'Keep stack'],[true,'Rearrange']]))return;
+ while(left.length){
+  const cmd=await ask('Perfect Line','New order · '+chosen.join('  '),[...new Set(left)].map(k=>[k,{F:'Forward',L:'Left',R:'Right'}[k]]).concat([['','Cancel']]));
+  if(!cmd)return;
+  chosen.push(...left.splice(left.indexOf(cmd),1));
+ }
+ if(chosen.join()!==original.join())return chosen;
+}

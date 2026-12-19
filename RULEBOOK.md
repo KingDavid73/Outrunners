@@ -1,8 +1,10 @@
 # Outrunners — core playtest rules v0.4
 
-**Current tabletop reference, October 1, 2026.** The core game uses simultaneous hidden choices and deterministic movement. Learn it with identical cars; then add the four-player builds in [STARTER_RULEBOOK.md](STARTER_RULEBOOK.md). Begin with [QUICK_START.md](QUICK_START.md) for a short teaching game.
+**Archived browser 0.4.** For the current prototype and physical play use the [tabletop rules](TABLETOP_RULES.md) and [player reference](PLAYER_REFERENCE.html).
 
-These are the recommended physical-game rules. The playable browser uses this reactive timing, base speed and starter presets. The simulation candidate and its remaining differences are described in the appendix. Card text overrides only the rule it explicitly changes; a manufacturer, species or story detail grants no automatic ability.
+**Browser reference v0.4.** The core game uses simultaneous hidden choices and deterministic movement. Learn it with identical cars; then add the four-player builds in [STARTER_RULEBOOK.md](STARTER_RULEBOOK.md). Begin with [QUICK_START.md](QUICK_START.md) for a short teaching game.
+
+This chapter describes the browser edition. The playable browser uses this reactive timing, base speed and starter presets. The simulation candidate and its remaining differences are described in the appendix. Card text overrides only the rule it explicitly changes; a manufacturer, species or story detail grants no automatic ability.
 
 ## 1. Goal and components
 

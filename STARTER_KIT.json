@@ -299,5 +299,5 @@
     "refreshEngine": false
   },
   "profile": "balanced",
-  "note": "Driver/frame IDs retain their identity; current text overrides historical v0.1. No browser adoption."
+  "note": "Driver/frame IDs retain their identity; current text overrides historical v0.1. The browser uses the current tabletop rules."
 }
