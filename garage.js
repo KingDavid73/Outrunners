@@ -1,4 +1,5 @@
 import {profiles,defaults,botReaction} from './bots.js';
+import {rig} from './tabletop.js';
 import {library} from './prototype-data.js';
 import {canArm,targets} from './prototype-engine.js';
 const {parts,presets,signatures}=library;
@@ -8,6 +9,31 @@ const slots=['Driver','Frame','Engine','Tires','Body','Utility'];
 const initial=['Speed','Handling','Hunter','Express','Tank','Ace','Sniper','Decoy'];
 const points=b=>b.ids.reduce((n,id)=>n+parts[id].points,0);
 function preset(name,tuning){return {...structuredClone(presets[name]),name,tuning};}
+const artwork = {
+ D01:'mara-voss',D02:'iri-vale',D03:'dax-rook',D04:'sol-renn',D05:'iri-vale',D06:'sol-renn',
+ D08:'iri-vale',D10:'juno',D11:'kit',D12:'vera',D13:'ash',D14:'zed',
+ F01:'afterburn',F02:'needle',F03:'shiftbreaker',F04:'longlight'
+};
+export function cardArt(ids){
+ const illustrated=ids.slice(0,2).filter(id=>artwork[id]);
+ if(!illustrated.length)return '';
+ return '<div class="card-art">'+illustrated.map(id=>{
+  const name=parts[id].name;
+  return `<button type="button" data-art="${id}" aria-label="View ${name} artwork" title="${name}"><img src="art/furnace-run/${artwork[id]}.png" alt="${name}"></button>`;
+ }).join('')+'</div>';
+}
+const viewer=$('art-view');
+document.addEventListener('click',e=>{
+ const id=e.target.closest('button[data-art]')?.dataset.art;
+ if(!id)return;
+ const image=viewer.querySelector('img');
+ viewer.querySelector('h2').textContent=image.alt=parts[id].name;
+ image.src='art/furnace-run/'+artwork[id]+'.png';
+ viewer.showModal();
+});
+document.addEventListener('error',e=>{
+ if(e.target instanceof HTMLImageElement)e.target.closest('[data-art]')?.remove();
+},true);
 function info(b){
  return b.ids.map(id=>`<p><b>${parts[id].name}</b> · ${parts[id].text}</p>`).join('');
 }
@@ -43,6 +69,7 @@ export function garage(start){
  function show(){
   $('loadouts').innerHTML=draft.map((b,i)=>`<section data-index="${i}">
    <div class="dialog-heading"><strong>Car ${i+1}</strong><span class="${points(b)>10?'hurt':''}">${points(b)} / 10 pt</span></div>
+   ${rig({buildIds:b.ids,card:b.signature})}
    ${controller(i,b.controller)}
    <label>Preset<select data-field="name">${b.name==='Custom'?'<option>Custom</option>':''}${Object.keys(presets).map(n=>option(n,n,b.name)).join('')}</select></label>
    ${b.ids.map((id,j)=>`<label>${slots[j]}<select data-field="${j}">${Object.keys(parts).sort().filter(k=>k[0]===id[0]).map(k=>option(k,parts[k].name+' · '+parts[k].points,id)).join('')}</select></label>`).join('')}
@@ -128,13 +155,13 @@ export async function reactions(r,resolve){
   });}catch(e){
    if(!e.prompt)throw e;
    const {c,options,why}=e;
-   answers.push(await ask(c.name,why+' · Hull '+c.hull+'/'+c.maxHull+' · Heat '+c.heat+' · Focus '+c.focus, [...options.map(k=>[k,labels[k]]),['','Keep Focus']]));
+   answers.push(await ask(c.name,why+' · Hull '+c.hull+'/'+c.maxHull+' · Heat '+c.heat+'/'+c.heatCap+' · Focus '+c.focus+'/2'+(c.ammo!=null?' · Ammo '+c.ammo+'/2':'')+' · Heading '+['→','↘','↙','←','↖','↗'][c.facing]+' · '+(parts[c.pilot]?.text||'')+(options.includes('unstoppable')?' '+parts.U06.text:''), [...options.map(k=>[k,labels[k]]),['','Keep Focus']]));
   }
  }
 }
 export async function reorderPrompt(c,r){
  const original=c.plan.slice(r.tick),left=[...original],chosen=[];
- if(!await ask(c.name+' · Perfect Line','Remaining cards · '+left.join('  '),[[false,'Keep stack'],[true,'Rearrange']]))return;
+ if(!await ask(c.name+' · Perfect Line','Remaining cards · '+left.map(m=>({F:'Forward',L:'Left',R:'Right'})[m]).join(' → '),[[false,'Keep stack'],[true,'Rearrange']]))return;
  while(left.length){
   const cmd=await ask('Perfect Line','New order · '+chosen.join('  '),[...new Set(left)].map(k=>[k,{F:'Forward',L:'Left',R:'Right'}[k]]).concat([['','Cancel']]));
   if(!cmd)return;

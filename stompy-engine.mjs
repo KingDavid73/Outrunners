@@ -26,7 +26,7 @@ export function stompyEngine(transform=s=>s){
   rep("if(c.pilot==='D13'&&!c.braced&&!c.wrecked", "if(c.strategy!=='bank'&&c.pilot==='D13'&&!c.braced&&!c.wrecked");
   rep("const brace=c.policy", "const brace=c.strategy==='bank'?false:c.policy");
   rep('car.gear < RULES.maxGear','car.gear < (car.mods.fort?4:RULES.maxGear)');
-  rep('hits the track edge: −1 hull, +1 heat.', 'hits the track edge, +1 heat.');
+  rep('hits the track edge: −1 hull, +1 heat.', 'hits the track edge.');
   rep('car.swerveUsed=false;', 'car.wallSaved=false;car.swerveUsed=false;');
   rep('damage(next, car, 1); heat(next, car, 1);',`
     if(car.mods.tires&&!car.wallSaved){car.wallSaved=true;event(car,'wallSaved');}

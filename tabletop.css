@@ -1,0 +1,97 @@
+#field,#public-table{display:none}
+.tabletop #field{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,45%),1fr));gap:4px;padding:6px 10px 10px}
+.tabletop #field:empty{display:none}
+#field button{font-size:11px;text-align:left;padding:6px 8px;border-top:2px solid var(--car);background:#101c24}
+#field b{color:var(--car);font-size:12px}
+#field span{display:block;margin-top:2px}
+#field .watching,#field button:hover{background:#263742;outline:1px solid var(--car)}
+.tabletop #public-table{display:flex;align-items:start;gap:12px;font-size:12px;padding:9px 12px;line-height:1.55}
+#public-info,#last-step{flex:1;min-width:0}
+#last-step{max-height:140px;overflow:auto}
+#last-step:empty,#public-info:empty{display:none}
+.tabletop .track-top{padding:10px 14px}
+.tabletop .track-options{flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:end}
+.tabletop .track-options span{flex-basis:100%}
+.tabletop .track-bottom{padding:6px 12px}
+.tabletop #track{max-height:calc(100vh - 340px);min-height:255px}
+.printed #track{min-height:0}
+.printed .danger-cell{fill-opacity:.5;stroke:#ffb59c}
+.printed .planned-cell,.printed .intent-cell{fill-opacity:.27;stroke-width:2.5}
+.tabletop .round-panel{padding:12px}
+.tabletop .phase-strip{margin:7px 0}
+.tabletop #phase-title{font-size:18px;margin:5px 0}
+.tabletop #phase-help{margin:0 0 6px}
+.tabletop .car-card{padding:9px}
+.tabletop .controls{margin-top:8px}
+.tabletop .car-state{color:#fdd797;font-size:11px}
+.badge{display:inline-block;width:16px;height:16px;vertical-align:middle;flex:none;background:url(art/pieces/badges.png) 0 0/500% 500%;border-radius:3px;margin-right:3px}
+.instruments{display:grid;gap:2px;background:#09141d;padding:5px;margin-top:6px;border:1px solid #856745;border-radius:5px}
+.meter,.lap,.limited,.limited span{display:flex;align-items:center}
+.meter{gap:2px;font-size:11px;color:#ffedc7}
+.meter>span:first-of-type{min-width:62px}
+.meter b{flex:1;text-align:center;background:#253b4a;color:#b7cad8;border-radius:2px;font-size:11px;line-height:17px}
+.meter .marked{background:var(--car,#ffc778);color:#09141d}
+.meter:nth-child(2) .marked{background:#ff925d}
+.meter:nth-child(3) .marked{background:#90dfc2}
+.lap{margin-left:auto}
+.limited{justify-content:space-between;gap:4px;font-size:11px;margin-top:5px;flex-wrap:wrap}
+.spent{color:#ffbb7a}
+.supply{font-size:11.5px;margin:6px 0;line-height:1.5;color:#c5d9e3}
+.supply:empty{display:none}
+.alert{color:#ffbc7e}
+.inspect{padding:0;overflow:hidden;border:0;border-radius:3px;display:block}
+.inspect img,.slot img,.play img{display:block;width:100%;height:auto}
+.rig-cards,.hand,.tabletop .commands{display:flex;gap:4px;margin:6px 0}
+.rig-cards .inspect{flex:0 1 16%;min-width:0;max-width:56px}
+.rig-cards .inspect:hover,.commands .inspect:hover{outline:2px solid var(--accent)}
+.commands .inspect,.commands .slot{width:min(11%,35px);aspect-ratio:44/60}
+.commands .past{opacity:.45}
+.commands .shown{outline:2px solid var(--accent)}
+.commands .slot{display:grid;place-items:center;border:1px dashed #65808c;color:#adc4cf;border-radius:4px;overflow:hidden}
+.slot img{height:100%;object-fit:cover}
+.hand{justify-content:center}
+.choice{position:relative;min-width:0;max-width:98px;width:100%}
+.choice .play{display:block;padding:0;width:100%;height:100%;border-radius:4px;overflow:hidden;background:#111b23;border:1px solid #52616c}
+.choice .play.active{outline:2px solid var(--accent);color:var(--accent)}
+.choice .play span{display:block;padding:4px 1px;font-weight:600;font-size:11px}
+.choice .zoom{position:absolute;right:0;top:0;background:#0a1419;border:1px solid #af9c77;color:#ffeab6;width:21px;height:21px;font-weight:700;line-height:1}
+.response{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.response .play span{font-size:10px;min-height:23px}
+.tabletop .plan-tools button{font-size:12px}
+.tabletop .plan-tools button:not(:disabled){color:#d7ebf3}
+.tabletop .controls{position:sticky;bottom:0;background:var(--panel);padding:7px 0;z-index:3}
+#card-view{width:min(400px,94vw);padding:14px}
+#card-view img{display:block;margin:12px auto 0;max-width:100%;max-height:65vh}
+#card-view p{margin:8px 0}
+.tabletop #opponents .car-card{margin:6px 0}
+.tabletop .track-panel{max-height:calc(100vh - 30px);overflow:auto;top:10px}
+@media(min-width:1100px){.tabletop main{grid-template-columns:minmax(0,1fr) minmax(420px,32%);padding:14px 20px;gap:14px}}
+@media(max-width:900px){.response{grid-template-columns:repeat(4,minmax(0,1fr))}.tabletop #public-table{flex-direction:column}.tabletop #track{min-height:0}.tabletop .track-panel{max-height:none}.tabletop .track-options{flex-direction:column;align-items:end}.tabletop #field{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#close-label[hidden]{display:none}
+#reveal{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:6px}
+#reveal:empty{display:none}
+.pair{display:flex;align-items:center;gap:4px;font-size:11px;line-height:1.5;background:#101b23;padding:5px;border-radius:5px}
+.pair button{flex:0 0 39px}
+.reference{margin-top:8px;font-size:12px;color:#c2d4dc;line-height:1.45}
+.reference summary{cursor:pointer;color:#f5ce8b}
+.reference table{width:100%;text-align:center;margin-top:6px;font-size:12px}
+.reference th{text-align:left}
+.reference td{background:#10202a}
+.reference td.here{background:var(--car);color:#111c24}
+.reference a{color:var(--accent)}
+.play b{font-size:11px;display:block;margin-top:3px}
+.play:disabled{opacity:1;background:#121b21;color:#b3c1cc}
+.play:disabled img{filter:grayscale(.75);opacity:.42}
+.tabletop .track-panel{display:flex;flex-direction:column}
+.tabletop #public-table{order:1}
+.tabletop .track-bottom{order:2}
+.tabletop #track{max-height:calc(100vh - 395px)}
+.tabletop #track-wrap{flex:none}
+.tabletop .car-select{font-size:13px}
+.tabletop .rig-cards{gap:6px}
+.tabletop .rig-cards .inspect{max-width:64px}
+.tabletop #last-step{font-size:11.5px;line-height:1.45;max-height:110px}
+.tabletop #last-step:not(:empty){border-left:1px solid #46535d;padding-left:10px}
+.tabletop #public-info .rig-cards .inspect{max-width:42px}
+@media(max-width:900px){.tabletop #public-table{gap:5px}.tabletop #last-step{flex:auto;max-height:115px}}
+@media(max-width:760px){.tabletop #track{max-height:65vh}}

@@ -29,3 +29,25 @@ button.active,.flags{color:var(--accent);border-color:#a4c566;background:#303e28
 #seats select{min-width:165px}
 #drivers-modal button{padding:9px 12px;margin:4px 0}
 .ai-label{display:inline-block;color:var(--car);font-size:12px;margin-top:6px}
+
+#location{color:var(--accent);text-decoration:none;text-transform:uppercase}
+#location:hover{text-decoration:underline}
+#track-wrap{position:relative;isolation:isolate;padding:0}
+#track-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-1;filter:brightness(.84)}
+#track-wrap.illustrated{background:#111820}
+.illustrated .offroad,.illustrated .center-title,.illustrated .center-phase,.illustrated text[font-size="44"]{display:none}
+.illustrated .cell{fill:#243440;stroke:#6f8290;stroke-width:1}
+.illustrated .gate-label{fill:white;stroke:#101820;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;font-size:12px}
+.illustrated line[stroke-dasharray]{stroke:#f9eec9}
+.card-art{display:flex;gap:4px;margin-top:8px}
+.card-art:empty{display:none}
+.card-art button{flex:1;min-width:0;border-radius:5px;padding:0;overflow:hidden;background:#14202b;line-height:0}
+.card-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 42%}
+.card-art button:hover{border-color:var(--accent)}
+.car-card .card-art button{height:clamp(65px,10vh,98px)}
+.car-card .card-art button:only-child{flex:0 1 49%}
+#loadouts .card-art button{aspect-ratio:1.5}
+#art-view{max-width:1100px;padding:14px}
+#art-view img{display:block;width:100%;max-height:78vh;object-fit:contain;margin-top:10px}
+#art-view h2{font-size:17px}
+@media(max-width:760px){.track-top{flex-wrap:wrap}.track-options{gap:5px}.car-card .card-art button{height:88px}}

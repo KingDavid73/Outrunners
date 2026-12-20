@@ -88,10 +88,58 @@ test('All four profiles race all six courses with both halves of the preset libr
    while(r.phase==='actions'){
     for(const c of r.cars)if(E.canReorder(c,r))B.reorderBot(c,r);
     B.respondBots(r);
+    const previous=r;
+    assert.doesNotMatch(T.revealed(r),/undefined|NaN/);
     r=E.resolveTick(r,B.botReaction).race;
+    assert.doesNotMatch(T.review(previous,r),/undefined|NaN/);
    }
    if(r.phase==='cleanup')r=B.shiftBots(r);
   }
   assert.equal(r.finishedCars.length,8,id);
  }
+});
+import * as T from './tabletop.js';
+import {faces,boards} from './table-assets.js';
+import {existsSync} from 'node:fs';
+test('Tabletop print assets cover every card and board and align with road hexes',()=>{
+ assert.equal(Object.keys(faces).length,71);
+ for(const name of [...Object.keys(faces),...Object.keys(boards)])assert.ok(existsSync('art/table/'+name+'.png'),name);
+ for(const id of Object.keys(E.CIRCUITS)){
+  const g=T.boardGeometry(id);
+  for(let q=-14;q<=14;q++)for(let r=-10;r<=10;r++)if(E.road(q,r,id)){
+   const p=E.position({q,r}),x=g.x+p.x*g.size,y=g.y+p.y*g.size;
+   assert.ok(x>=.86*g.size&&y>=g.size&&x<=880-.86*g.size&&y<=g.height-g.size,id);
+  }
+ }
+});
+test('Face-down AI choices stay hidden, printed responses reveal together and exhausted Boost blocks Burst',()=>{
+ let r=E.createRace(2,1,'sprint','starter');
+ const c=r.cars[0];c.profile='Planner';c.plan=['F','R','F'];r.cars[1].plan=['F','F','F'];
+ assert.doesNotMatch(T.stack(c,r),/hand/);
+ assert.doesNotMatch(T.dash(c,r),/Burst/);
+ r=E.submitPlans(r);r.cars[0].action='boost';
+ assert.match(T.stack(r.cars[0],r),/hand0/);
+ assert.doesNotMatch(T.stack(r.cars[0],r),/hand2/);
+ assert.match(T.revealed(r),/Boost/);
+ const n=E.resolveTick(r).race;
+ assert.match(T.dash(n.cars[0],n),/Boost spent/);
+ assert.match(T.dash({...n.cars[0],profile:''},n),/Burst blocked/);
+ assert.match(T.review(r,n),/Forward.*Boost/);
+});
+test('Tabletop route markers distinguish start, gate four, unordered visits and finish',()=>{
+ let r=E.createRace(1,1,'figure8'),c=r.cars[0];
+ assert.equal(T.progress({...c,routeState:3},r),'Gate 4');
+ assert.equal(T.progress({...c,routeState:4},r),'Finish');
+ r=E.createRace(1,1,'city');
+ assert.match(T.progress({...r.cars[0],routeState:5},r),/✓1 2 ✓3/);
+ assert.match(T.progress({...r.cars[0],routeState:7},r),/→ F/);
+ r=E.createRace(4,1,'ring');assert.deepEqual(r.cars.map(c=>T.progress(c,r)),['Gate 1','Gate 1','Gate 1','Start']);
+});
+test('Shift preview and live prices reflect build and gear without mutating the race',()=>{
+ const r=E.createRace(4,1,'road','starter');r.phase='cleanup';
+ const before=E.clone(r),c=r.cars[0];
+ assert.equal(T.cost(c,'boost'),0);
+ assert.equal(T.cost({...c,gear:2},'boost'),2);
+ assert.match(T.shiftInfo(c,r,1),/gear 2 · heat 0 · hull 7 · 4 moves/);
+ assert.deepEqual(r,before);
 });

@@ -312,7 +312,7 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
     if(car.mods.tires&&!car.wallSaved){car.wallSaved=true;event(car,'wallSaved');}
     else damage(next,car,1);
     heat(next,car,1);
-        log(next, `${car.name} hits the track edge, +1 heat. Remaining moves canceled.`);
+        log(next, `${car.name} hits the track edge. Remaining moves canceled.`);
         destinations[i] = { q: before[i].q, r: before[i].r, facing: before[i].facing };
       }
     });

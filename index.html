@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Outrunners · Racing loop prototype</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tabletop.css">
 </head>
 <body>
   <header>
@@ -13,7 +14,7 @@
       <label>Circuit <select id="circuit" aria-label="Circuit"><option value="ring">The hex ring</option><option value="sprint" selected>Sprint ring · short</option><option value="road">Foundry Road</option><option value="figure8">Crossroads Eight</option><option value="city">City Scramble</option><option value="rally">Switchback Rally</option></select></label>
       <label>Cars <select id="player-count" aria-label="Number of cars"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
       <label>Laps <select id="lap-count" aria-label="Number of laps"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-      <label>Builds <select id="build-mode"><option value="basic">Basic cars</option><option value="starter">Starter</option><option value="garage">Custom</option></select></label><button id="drivers" class="secondary">Drivers</button><button id="garage" class="secondary">Garage</button>
+      <label>Builds <select id="build-mode"><option value="basic">Basic cars</option><option value="starter" selected>Starter</option><option value="garage">Custom</option></select></label><button id="drivers" class="secondary">Drivers</button><button id="garage" class="secondary">Garage</button>
       <label>Reserve <select id="tuning"><option value="burst">Burst</option><option value="coolant">Coolant</option></select></label>
       <label><input type="checkbox" id="pits"> Road pits</label>
       <button id="restart" class="quiet">New race</button>
@@ -22,18 +23,19 @@
   </header>
   <main>
     <section class="track-panel" aria-label="Race track">
-      <div class="track-top"><div><span class="eyebrow">TEST CIRCUIT</span><h2 id="track-name">Sprint ring</h2></div><div class="track-options"><label><input id="preview-toggle" type="checkbox" checked> Preview selected plan</label><span>Clockwise ↻</span></div></div>
-      <div id="track-wrap"><svg id="track" viewBox="0 0 880 760" role="img" aria-label="Top-down hex circuit with colored cars"></svg></div>
+      <div class="track-top"><div><a class="eyebrow" id="location" href="ATLAS.html" target="_blank">Track atlas</a><h2 id="track-name">Sprint ring</h2></div><div class="track-options"><label id="close-label"><input id="close-view" type="checkbox"> Follow car</label><label><input id="table-toggle" type="checkbox" checked> Tabletop view</label><label><input id="art-toggle" type="checkbox" checked> Track art</label><label><input id="preview-toggle" type="checkbox" checked> Preview selected plan</label><span>Clockwise ↻</span></div></div>
+      <div id="field"></div><div id="track-wrap"><img id="track-art" alt="" hidden><svg id="track" viewBox="0 0 880 760" role="img" aria-label="Top-down hex circuit with colored cars"></svg></div>
       <div class="track-bottom"><span><i class="key road-key"></i> Road</span><span><i class="key intent-key"></i> Next move</span><span><i class="key danger-key"></i> Conflict</span><span class="track-tip">Select a car on the track or its card.</span></div>
+      <div id="public-table"><div id="public-info"></div><div id="last-step" aria-live="polite"></div></div>
     </section>
     <aside>
-      <section class="round-panel"><div class="round-line"><span id="round-label">ROUND 01</span><button id="undo" class="text-button" disabled>↶ Undo step</button></div><div class="phase-strip"><span data-phase="planning">1 Plan</span><span data-phase="actions">2 Reveal + respond</span><span data-phase="cleanup">3 Shift</span></div><h2 id="phase-title"></h2><p id="phase-help"></p><div id="conflicts" role="status"></div><div id="cars"></div><div class="controls"><button id="primary" class="primary"></button><button id="end-race" class="secondary" hidden>End after podium · tie remaining cars</button><button id="run" class="secondary" hidden>Run to next conflict</button></div><p id="control-hint" class="micro"></p><div id="opponents"></div></section>
+      <section class="round-panel"><div class="round-line"><span id="round-label">ROUND 01</span><button id="undo" class="text-button" disabled>↶ Undo step</button></div><div class="phase-strip"><span data-phase="planning">1 Plan</span><span data-phase="actions">2 Reveal + respond</span><span data-phase="cleanup">3 Shift</span></div><h2 id="phase-title"></h2><p id="phase-help"></p><div id="conflicts" role="status"></div><div id="reveal"></div><div id="cars"></div><div class="controls"><button id="primary" class="primary"></button><button id="end-race" class="secondary" hidden>End after podium · tie remaining cars</button><button id="run" class="secondary" hidden>Run to next conflict</button></div><p id="control-hint" class="micro"></p><div id="opponents"></div></section>
       <section class="log-panel"><h3>Selected car state</h3><div id="state-inspector"></div></section>
       <section class="log-panel"><div class="log-heading"><h3>Race notes</h3><span id="log-count"></span></div><div id="log" aria-live="polite"></div></section>
     </aside>
   </main>
-  <footer><a href="TABLETOP.html" target="_blank">Tabletop rules</a><a href="PLAYER_REFERENCE.html" target="_blank">Player reference</a></footer>
-  <dialog id="rules-dialog"><div class="dialog-heading"><h2>How to play</h2><button id="close-rules" class="icon-button" aria-label="Close instructions">×</button></div><p>Choose Garage to set up each car. Car 1 starts under your control. Choose Drivers to set human or AI control for each car. AI stacks stay hidden until each reveal. AI responses are chosen independently. Start with three moves in gear 1. Left and Right turn 60° and move one hex. Fill the remaining slots with Forward.</p>
+  <footer><a href="PIECES.html" target="_blank">Piece templates</a><a href="ATLAS.html" target="_blank">Track atlas</a><a href="TABLETOP.html" target="_blank">Tabletop rules</a><a href="PLAYER_REFERENCE.html" target="_blank">Player reference</a></footer>
+  <dialog id="rules-dialog"><div class="dialog-heading"><h2>How to play</h2><button id="close-rules" class="icon-button" aria-label="Close instructions">×</button></div><p>In Tabletop view, select a car above the board to inspect its public dashboard and rig. Click a card to play it or + to read it. Costs below the cards include modifiers. The last reveal appears below the track. After revealing responses, inspect all choices before pressing Drive. Follow car magnifies the selected area. Choose Garage to set up each car. Car 1 starts under your control. Choose Drivers to set human or AI control for each car. AI stacks stay hidden until each reveal. AI responses are chosen independently. Start with three moves in gear 1. Left and Right turn 60° and move one hex. Fill the remaining slots with Forward.</p>
 <p>Reveal one move, choose one response per car and resolve together. Brake skips this card. Swerve replaces it. Swerve, Boost and Draft each exhaust once per cycle. First gear clears heat. Shift after all stacks end.</p>
 <p>Open a car’s equipment list to check its abilities. Choose a weapon target and any Focus or Signature modifiers before resolving. Pass can carry a Signature. Perfect Line happens before revealing the next move. Undo restores the last choice window.</p>
 <p>Run to next conflict passes for human drivers and clears selected responses. It stops for predicted conflicts or Perfect Line.</p>
@@ -47,6 +49,8 @@
  <button id="start-drivers" class="primary">Start race</button>
 </dialog>
 <dialog id="garage-modal"><div class="dialog-heading"><h2>Garage</h2><button class="icon-button" id="cancel-build" aria-label="Cancel changes">×</button></div><p>Choose a preset or change individual cards. Each car has 10 points and one optional Signature.</p><div id="loadouts"></div><div class="garage-foot"><button class="primary" id="start-built">Start race</button><span id="warning"></span></div></dialog>
+<dialog id="card-view"><form method="dialog" class="dialog-heading"><h2>Card</h2><button class="icon-button" aria-label="Close card">×</button></form><img alt=""><p></p></dialog>
+<dialog id="art-view"><form method="dialog" class="dialog-heading"><h2></h2><button class="icon-button" aria-label="Close artwork">×</button></form><img alt=""></dialog>
 <dialog id="decision"><h2></h2><div id="decision-body"></div></dialog>
   <script type="module" src="app.js"></script>
 </body>

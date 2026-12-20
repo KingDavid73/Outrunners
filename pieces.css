@@ -1,0 +1,70 @@
+*{box-sizing:border-box;print-color-adjust:exact}
+body{margin:0;background:#111c24;color:#f8ecd4;font:15px/1.4 Arial,sans-serif}
+nav{max-width:192mm;margin:24px auto;padding:0 12px}
+nav em,a{color:#ffb25e}
+button,select{padding:10px;font:inherit;border-radius:4px;background:#ffbf6d;border:0;cursor:pointer}
+select{background:#eee7d7}
+.sheet{display:grid;grid-template-columns:repeat(3,62mm);grid-auto-rows:88mm;gap:2mm;width:192mm;margin:18px auto;background:white;justify-content:center;align-content:start;break-inside:avoid}
+.mini{grid-template-columns:repeat(4,44mm);grid-auto-rows:60mm}
+article,.back{width:100%;height:100%;display:block}
+article{padding:5mm;display:flex;flex-direction:column;background:#111 url(art/pieces/frame.png) center/100% 100%;gap:1.1mm}
+header,footer{display:flex;justify-content:space-between;font:bold 8pt Arial;letter-spacing:.2mm;text-transform:uppercase;color:var(--color)}
+footer{font-size:7pt}
+h3{font:bold 11pt/1.05 Arial;margin:0;min-height:4mm}
+.picture{width:100%;height:33mm;object-fit:cover;flex:none;border:1px solid var(--color)}
+
+.empty{background:#faf5e7}
+.rules{background:#f5ebd6;color:#14202a;border-top:1.1mm solid var(--color);padding:1.6mm;flex:1;font:9pt/1.14 Arial}
+.rules div{min-height:100%}
+.mini article{padding:3.7mm;gap:.8mm}
+.mini header{font-size:7pt;letter-spacing:.1mm}
+
+.mini h3{text-align:center;text-transform:uppercase;font:900 11pt/5mm Arial}
+.mini .rules{font:bold 8.4pt/1.12 Arial;text-align:center;padding:1.2mm}
+[contenteditable]:focus{outline:2px solid #db7028}
+.tools{display:block;color:#17242e;font:10pt/1.4 Arial;padding:2mm}
+.tools h3{margin:4mm 0 2mm}
+.dash{background:#162526 url(art/pieces/dash.png) center/100% 100%;color:#ffe9bc;padding:55mm 8mm 7mm;display:grid;gap:1mm;height:154mm}
+.row{display:flex;gap:.6mm;align-items:center}
+.row b{width:23mm;text-transform:uppercase;font-size:8pt}
+.row span{flex:1;text-align:center;font:bold 10pt/9mm Arial;background:#101b22;border:1px solid #b18452}
+.row:nth-child(2) span,.row:nth-child(3) span{line-height:6mm;background:#24343a}
+.row:nth-child(4){color:#ff9d6d}.row:nth-child(5){color:#91e4db}
+.split,.cars,.markers,.spill{display:flex;justify-content:space-between}
+.split .row{flex:1}.split b{width:15mm;padding-left:1mm}
+.markers{justify-content:start;flex-wrap:wrap;gap:1mm}
+.markers span{width:14.4mm;height:13mm;text-align:center;background:#092732;color:#ffe6ae;font:bold 8pt/12mm Arial;border:.6mm double #da9c46}
+.secret span{width:12mm;height:12mm;font:bold 13pt/11mm Arial}
+.car{position:relative;width:20mm;height:31mm;display:grid;justify-items:center;align-content:start;background:#16161e;border:.5mm solid var(--color)}
+.car i{border-bottom:3mm solid var(--color);border-left:5mm solid transparent;border-right:5mm solid transparent;margin-top:.4mm}
+.car div{width:19mm;height:25.33mm;background:url(art/pieces/cars.png) no-repeat;background-size:400% 200%}
+.car b{position:absolute;bottom:0;right:0;background:var(--color);width:6mm;text-align:center;font:900 13pt/6mm Arial;color:#101623}
+.tiny{margin-top:4mm}.tiny .car{width:11mm;height:17mm}.tiny .car div{width:10mm;height:13.33mm}.tiny .car i{border-width:0 3mm 1.8mm}.tiny b{font-size:9pt;line-height:4mm;width:4mm}
+.spill{margin:9mm 0}.spill>div{display:grid;justify-items:center;gap:4mm}
+.hex{width:89mm;height:103mm;position:relative;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);color:#ffcd8b;text-align:center;font:bold 23pt/103mm Arial}
+
+.tile{position:relative;overflow:hidden;flex:none}
+.tile img{position:absolute;max-width:none}
+.scene{position:relative;flex:none;height:20mm;border:1px solid var(--color)}
+.scene .tile{height:100%}
+.scene strong{position:absolute;bottom:0;left:0;min-width:10mm;padding:0 .6mm;text-align:center;color:var(--color);background:#0b1522;font:bold 19pt/10mm 'Segoe UI Symbol',Arial}
+.scene strong:empty{width:100%;height:100%}
+.icon{width:6mm;height:6mm}
+.row b{display:flex;gap:.7mm;align-items:center;font-size:7.4pt}
+.split b{width:17mm}.split b .icon{width:4mm;height:4mm}
+.chip{display:grid;justify-items:center;align-content:center;background:#01020e;width:14.4mm;height:14mm;border:.3mm solid #da9c46}
+.chip .icon{width:9mm;height:9mm}
+.chip span{border:0;background:none;font:bold 8pt/4mm Arial;height:4mm;width:auto}
+.secret .chip{width:12mm;height:15mm}
+.secret .icon{width:7mm;height:7mm}
+.secret .chip span{font-size:13pt;line-height:6mm;height:6mm}
+.road{position:absolute;inset:0;background:#10222c}
+.road img{opacity:.65}
+.hex b{position:relative;text-shadow:0 1px 5px black}
+.turn{display:grid;align-items:center;grid-template-columns:28mm 1fr 31mm;gap:2mm;color:#ffdb90}
+.turn>div:nth-child(2){background:#112128;padding:2mm}
+.turn .row span{font-size:8pt}
+.turn .row b{width:19mm}
+.lights{height:23mm}
+@page{size:A4 portrait;margin:9mm}
+@media print{nav{display:none}body{background:white}.sheet{margin:0;break-after:page}main{display:contents}main[hidden]{display:none}}

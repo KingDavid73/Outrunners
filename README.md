@@ -12,13 +12,19 @@ Requires Node.js with no package dependencies. Run `npm start`, then open http:/
 
 ## Play
 
+**Tabletop** opens by default. Select a car to check its dashboard and equipment. Enlarge a card to read the printed rules and check its live cost before playing it. **Follow car** zooms in on the current position. Gear, damage, heat, spent cards and checkpoint markers update automatically. Multiple human seats share one operator's screen. Only AI choices are private.
+
+The printed boards and cards are bundled. To refresh their images after updating the print files, run `node build-pieces.mjs` and `python build-table-assets.py` in the print build environment.
+
+The game opens with the illustrated Starter field. Switch **Track art** off or on during a race without affecting the board. This preference is saved in your browser. Select a driver or frame picture to view it at full size. Basic cars have no equipment artwork. The [track atlas](ATLAS.html) includes the six locations and their histories.
+
 **Drivers** sets each seat to Human, Reckless, Planner, Opportunist or Conservative independently of the build. **All human** restores manual testing. AI stacks commit before you plan. Responses use only public positions and the current reveal. AI drivers handle their own shifts, recovery headings, Focus and Signatures.
 
 **Garage** opens 16 presets and a six-slot editor. The initial field is Speed, Handling, Hunter and Express. Pick each car’s Reserve and optional Signature, then select **Start race**. Open the driver and frame line on a car to inspect equipment. Select actions first for matching modifiers. Overdrive can be armed before choosing a spent action. Focus reactions prompt during resolution. Perfect Line prompts before a reveal when a different order is possible. You can keep your existing stack.
 
 1. Choose Circuit, Cars, Laps and Builds. Reserve selects Burst or Coolant for all starter cars in this prototype. Optional pits work on Foundry Road. Fields above four repeat builds for stress testing.
 2. Start at gear 1 with three movement cards. Stack length is base speed + gear − 1: normally 3/4/5/6/7. Programmed turn limits are 1/2/2/2/0, before build modifiers. **Fill with forward** completes a stack.
-3. Submit all stacks. Only the next card is revealed; cars have not moved yet. Choose your responses, then **Resolve moves & reveal next**. All responses resolve together.
+3. Submit all stacks. Only the next card is revealed. Choose your responses and press **Reveal responses** to see everyone's choices together. Press **Drive** to resolve them and inspect the changes. The compact view combines these steps. **Run to next conflict** skips individual reviews and passes for human drivers.
 4. Brake consumes only that card without moving or rotating. Swerve replaces it with a Left/Right turn-and-move. Boost, Swerve and Draft each exhaust on use. Boost and Burst cost 3 heat before reductions. Starter actions and reserves use their printed costs and limits.
 5. Repeat reveal, response and movement until the stacks are done. Shift only at cleanup. Up normally adds 1 heat; Down cools 2. Double Down pays exertion before cooling. Gear 1 clears heat; sharing a hex blocks Up.
 
@@ -39,3 +45,5 @@ Play is local with one person entering all choices. Refreshing resets the game. 
 Run `npm test` for legacy and current prototype regressions. Run `npm run build` after changing simulation-engine, card or track sources. The browser uses **prototype-engine.js** and generated **browser-core.js / prototype-data.js**, built from the tabletop simulation chain with interactive decisions in interactive-build.mjs. **engine.js** remains the historical simulation input.
 
 Run `node reactive-checks.mjs` for directed reactive checks and `node reactive-suite.mjs` for the latest representative subset. Its [report](simulation-results/reactive-timing/REPORT.md) covers 166 races and 51 checks. Older post-stack reports are historical comparisons: [base speed](simulation-results/base-speed/REPORT.md), [starter set](simulation-results/starter-set/REPORT.md), [Road/endurance](simulation-results/road-course/FINDINGS.md), [six-track balance](BALANCE_AND_TRACKS.md). Use the corresponding suite script to reproduce each; those results do not establish current timing balance.
+
+[Illustrated piece templates](PIECES.html) include editable cards, matching backs, dashboards and tokens. Run `node build-pieces.mjs` after rebuilding the prototype data to refresh card text.
