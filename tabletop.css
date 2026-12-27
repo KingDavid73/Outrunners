@@ -97,3 +97,23 @@
 @media(max-width:760px){.tabletop #track{max-height:65vh}}
 
 #loadouts{margin-top:10px}#loadouts .hurt,.build-stats{font-size:11px;line-height:1.6;padding:5px 0}.build-stats{color:#ddeaf3;border-bottom:1px solid var(--line)}footer{flex-wrap:wrap}
+#practice { padding:10px 12px; font-size:14px; line-height:1.7; background:#1b3445; color:#f5f6fd }
+#practice button,#practice a { color:#bfeaff; font-weight:bold; padding:4px 7px }
+#ramp-guide { border-left:3px solid #f7bd5a; background:#2b2a28; margin:8px 0; padding:7px 11px; color:#f6ebcf; line-height:1.5; font-size:13px }
+#ramp-guide a { color:#ffd382; font-weight:bold; margin-right:6px }
+#track .ramp { fill:#873e21; stroke:#ffcd66; stroke-width:1.6 }
+
+#salt-guide,#salt-trial {padding:8px 12px; font-size:14px; line-height:1.6; background:#312823; color:#ffedd5; margin:6px 0; border-left:3px solid #ff9656}
+#salt-trial {background:#142e31; color:#eafcf7; border-color:#71ddcc}
+#salt-guide a,#salt-trial a {color:#ffcd8b; font-weight:bold; margin-right:5px}
+#salt-trial button {padding:4px 8px; margin:2px; font-size:14px}
+#salt-trial button[aria-pressed=true] {color:#10292a; background:#8ee7d5}
+#track .rough {fill:#ae4824; stroke:#ffb464; stroke-width:1.6}
+
+#planet-guide,.terrain{padding:8px 12px;border-left:3px solid #ffac64;background:#192e38;color:#f8efde;font-size:14px;line-height:1.5;margin:6px 0}
+#planet-guide a{color:#ffc07c;font-weight:bold;margin-right:8px}
+#track .terrain-cell{stroke:#ffedd6;stroke-width:.75px}
+#world-trial{background:#123532;border-left:3px solid #81dfb6;padding:10px;line-height:1.7;font-size:14px}
+#world-trial a{color:#ffce7e}
+#world-trial button{font-size:14px;padding:5px 9px}
+#world-trial button[aria-pressed=true]{background:#8bf2c9;color:#082324}

@@ -6,7 +6,7 @@ export function targets(E,c,cars,course){
  const out=[];
  for(const cmd of ['L','F','R']){
   let p=E.destination(c,cmd);
-  for(let n=1;n<=(c.mods?.scope?3:2);n++,p=E.destination(p,'F')){
+  for(let n=1;n<=2+Number(c.mods?.scope??0);n++,p=E.destination(p,'F')){
    if(!E.road(p.q,p.r,course))break;
    const group=cars.filter(o=>o.id!==c.id&&!o.finishStamp&&E.same(o,p));
    if(group.length){out.push(...group.filter(o=>!o.wrecked));break;}

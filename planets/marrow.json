@@ -1,0 +1,72 @@
+{
+  "id": "marrow",
+  "planet": "Marrow",
+  "course": "The Hunger Loop",
+  "extra": "maws",
+  "tokens": true,
+  "surface": ["#493753", "#3e304e"],
+  "color": "#ec9fff",
+  "ink": "#693485",
+  "gates": "violet",
+  "guide": "Each pink Maw takes 1 hull and clears your heat. Regrow repairs 1 at a required checkpoint if you have 1–3 hull left.",
+  "foot": "Maw    /    Enter pink and lose 1 hull. Clear all heat.    /    Regrow at a required checkpoint with 1–3 hull left to repair 1.",
+  "themes": [
+    [
+      "maws",
+      "Maw",
+      "#a02e59",
+      "#ff98c5",
+      "✦"
+    ]
+  ],
+  "intro": "The survey crew thought they had found an underground sea. Then the tide blinked. Marrow breathes every eleven minutes, long enough for one race between its ribs. Iva still remembers climbing into Eyetooth. She can’t remember climbing out.",
+  "tips": [
+    "Regrow. Cool 1 at a required gate. Down and Double Down cool 3. One extra Forward in fifth. Breach hits directly ahead.",
+    "Three turns in gears 3 and 4. Keep heading on a Rub in gears 1–3. Eight base hull. Add a Forward in fourth.",
+    "Regrow. Swerve costs 1 less. Cool 1 at a required gate and after Free Up. Keep heading on a Rub in gears 1–3.",
+    "Extend each weapon ray by one hex. Reload 1 at a required gate. Chitin adds 1 hull. Boost and Burst cost 1 less."
+  ],
+  "plays": [
+    "Eyetooth bites through the inner wall to find a shorter line. Take a Maw with four hull just before a gate. Iva will grow the missing tooth back.",
+    "Kesh molts in the garage after every race. Take the short route early, then use the wide bends to bring Husk alongside a lighter rival.",
+    "Sister Coil sings through the membrane. Keep a close eye on the hull dial. Save Last Stand for a stretch where there’s no room to turn away.",
+    "Miro’s target is the racer just beyond the bend. Spend a charge before a gate, reload as you pass it, and save Heavy Round for a clear shot."
+  ],
+  "rules": [
+    [
+      "Maw",
+      "Enter a pink Maw and lose 1 hull. Clear all heat, even if you were already cold. Resolve each entry after contact, including bonus moves."
+    ],
+    [
+      "Damage",
+      "A Maw can wreck you. Armor against shots or contact won’t help. A stopped survivor still pays. A racer wrecked by contact skips the Maw."
+    ],
+    [
+      "Regrow",
+      "At a required numbered checkpoint, if you have 1–3 hull left, Repair 1. Works on any course. Multiple copies repair only 1."
+    ],
+    [
+      "Timing",
+      "Check Regrow after contact and entry effects. No repair at Start, the finish or an out-of-order gate. A wreck still scores its crossing."
+    ],
+    [
+      "Example",
+      "With 4 hull and 5 heat, enter a Maw. Go to 3 hull and zero heat. Reach your next checkpoint unharmed with Regrow and return to 4 hull."
+    ]
+  ],
+  "reminder": "Heat measures strain. Hull measures the health of your creature. Use the regular dashboard and the usual wreck recovery.",
+  "codes": [
+    "D56",
+    "D57",
+    "D58",
+    "D59",
+    "F46",
+    "F47",
+    "F48",
+    "F49",
+    "E15",
+    "T15",
+    "A21",
+    "U18"
+  ]
+}

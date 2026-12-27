@@ -156,21 +156,23 @@ def dashboard(i,custom=None):
     for j,(lab,ic) in enumerate([('Guard',16),('Shield',21),('Credit',22)]):chip(155+j*15,254,14,15,col,ic,lab)
     paragraph(10,276,189,'Place markers to the left of each value. Add Force on overflow. Turn spent actions sideways. Keep unused markers aside. Focus and Signature choices are for advanced builds.',8.6)
     end('PLAYER '+str(i+1)+'    /    '+rigs[i])
-def car(i,x,y,w,h,garage=False):
+def car(i,x,y,w,h,garage=False,themed=False,form='fleet',reverse=()):
     col=colors[i];box(x,y,w,h,col);box(x+.45,y+.45,w-.9,h-.9,ink)
     c.saveState();c.translate((x+w/2)*mm,(297-y-h/2-1)*mm)
-    if i:c.rotate(180)
+    if (i in reverse if themed else i!=0):c.rotate(180)
     a=w-1;b=h-3
     path=c.beginPath();path.rect(-a*mm/2,-b*mm/2,a*mm,b*mm);c.clipPath(path,stroke=0)
     k=i if garage else [0,2,1,3][i]
-    c.translate((-a/2-k*a)*mm,-1.5*b*mm);c.scale(a*4*mm,b*2*mm);c.doForm('fleet');c.restoreState()
+    if themed:c.translate((-a/2-i*a)*mm,-b*.5*mm);c.scale(a*4*mm,b*mm)
+    else:c.translate((-a/2-k*a)*mm,-1.5*b*mm);c.scale(a*4*mm,b*2*mm)
+    c.doForm(form);c.restoreState()
     poly([(x+.7,y+3.7),(x+w/2,y+.3),(x+w-.7,y+3.7)],col)
     box(x+w-4.8,y+h-4.6,4.8,4.6,col);center(x+w-2.4,y+h-1,i+1,9,ink)
-def shared(eight=False):
-    title('RACE CONTROL',('CROSSROADS EIGHT' if eight else 'SPRINT RING')+'   /   4 CARS')
-    c.beginForm('fleet',0,0,1,1);c.drawImage('art/pieces/cars.png',0,0,1,1);c.endForm()
+def shared(eight=False,course=None,art=None,fleet=None,reverse=()):
+    title('RACE CONTROL',(course or ('CROSSROADS EIGHT' if eight else 'SPRINT RING'))+'   /   4 CARS')
+    c.beginForm('fleet',0,0,1,1);c.drawImage(fleet or 'art/pieces/cars.png',0,0,1,1);c.endForm()
     for i in range(4):
-        x=10+i*48;car(i,x,30,12,19,eight);car(i,x+14,30,12,19,eight);car(i,x+28,30,9,14,eight)
+        x=10+i*48;car(i,x,30,12,19,eight,fleet,reverse=reverse);car(i,x+14,30,12,19,eight,fleet,reverse=reverse);car(i,x+28,30,9,14,eight,fleet,reverse=reverse)
         t(x,54,str(i+1)+('' if eight else '   '+rigs[i]),10,ink,'title')
     paragraph(10,61,190,'Cut out one car per player. The triangle is the nose. The second copy is a spare. Use the small cars in traffic. Keep each heading pointed through a flat side of the hex.',9)
     strip(10,72,154,13,'PHASE','Plan Show Choose Drive Shift',19,gold,24)
@@ -180,7 +182,7 @@ def shared(eight=False):
     for j,x in enumerate([56,154]):
         shape=hexagon(x,167,90)
         c.saveState();poly(shape,ink,clip=True)
-        pic(('art/pieces/pilots.png',7+j,3),x-80,114,160,106)
+        pic(('art/pieces/'+art+'.png' if art else 'art/pieces/salt.png' if course=='THE SALTWORKS' else 'art/pieces/bells.png' if course=='THE BELL RUN' else 'art/pieces/pilots.png',7+j,3),x-80,114,160,106)
         c.setFillColor(HexColor(ink));c.setFillAlpha(.48);c.rect((x-46)*mm,183*mm,92*mm,-106*mm,fill=1,stroke=0);c.restoreState()
         center(x,172,'AB'[j],28,cream,'title')
         for k in range(6):
@@ -207,11 +209,11 @@ def rules():
         if 'flip the heat marker to its warning side' in raw:raw=raw.replace('flip the heat marker to its warning side','place the Force marker on the dashboard')
         table=raw.startswith('|')
         text=clean(raw.strip('|').replace(' | ','    /    ').removeprefix('> '))
-        lines=simpleSplit(text,'body',9.5,183*mm);h=4.25*len(lines)+2.2
+        lines=simpleSplit(text,'body',9.5,183*mm);h=4.25*len(lines)+1.5
         if y+h>284:end('RULES');y=new()
         if table:box(10,y-3.6,190,h-.35,'#e8eef0')
         for l in lines:t(13,y,l,9.5);y+=4.25
-        y+=2.2
+        y+=1.5
     end('RULES')
 if __name__=='__main__':
     start_pdf('OUTRUNNERS-TABLE')

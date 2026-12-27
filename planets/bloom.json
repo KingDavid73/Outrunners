@@ -1,0 +1,70 @@
+{
+  "id": "bloom",
+  "planet": "Bloom",
+  "course": "The Canopy Run",
+  "extra": "orchid",
+  "color": "#c99afa",
+  "ink": "#7844a8",
+  "gates": "purple",
+  "guide": "End a step on a pink flower you entered this step to collect Nectar. Cool 2. With Graft, also repair 1 hull. Passing through or waiting pays nothing.",
+  "foot": "Nectar    /    Enter a flower and end the step there. Cool 2 before shots. Graft also repairs 1 hull.",
+  "themes": [
+    [
+      "flowers",
+      "Nectar",
+      "#ab2863",
+      "#ffb4dd",
+      "✿"
+    ]
+  ],
+  "intro": "At sunrise the ferry lilies open. For the next hour, Bloom’s taxi drivers can cross the canopy without ever dropping below the clouds. The winner gets the first pick of the season’s routes. The losers carry the pollen back up from the valley.",
+  "tips": [
+    "Graft. Repair 1 with Nectar. Free Up cools 4. Swerve costs 1 in gear 2+.",
+    "Graft. Repair 1 with Nectar. The first wall hit each cycle still stops you and adds heat.",
+    "Up costs 0 heat. Free Up cools 1. Each required checkpoint cools 2.",
+    "Graft. Repair 1 with Nectar. Each required checkpoint cools 2. Prevent 1 on a head-on or pileup."
+  ],
+  "plays": [
+    "Pip knows which flowers can take the weight of a taxi. Draft to a flower and use Perfect Line before the next reveal to adjust the rest of your route.",
+    "Mina grew the Seedpod on her apartment balcony. If a flower is three spaces away, try a Forward with Afterburner. Check your heat first.",
+    "Katydid has never missed a dawn pickup. Take three or four quick corners with a programmed turn and a Swerve. Save Hairpin for the next tight switchback.",
+    "Dr. Spore uses the Bullfrog to haul seedlings. Make contact on a flower to repair some damage. Even a stopped car can collect if it survives."
+  ],
+  "rules": [
+    [
+      "Nectar",
+      "End movement for a step on a pink flower you entered during that step. Cool 2 before Vent, Coolant or shots. This works once per step, even at 0 heat."
+    ],
+    [
+      "Graft",
+      "When you collect Nectar, also repair 1 hull up to maximum. Extra copies give no further repair. A wreck cannot collect."
+    ],
+    [
+      "Bonus moves",
+      "Check only after the last bonus hex. Driving across a flower and ending beyond it gives nothing. Braking on an old flower gives nothing."
+    ],
+    [
+      "Contact",
+      "A car stopped by contact still collects if it entered the flower this step and survived. Each qualifying car collects independently. Leave the flower on the board."
+    ],
+    [
+      "Example",
+      "Start one space short of a flower. Forward and Pass earns Nectar. Forward and Boost takes you beyond it. You can Boost onto a flower from two spaces away instead."
+    ]
+  ],
+  "reminder": "Check the last hex after all movement this step. Cool before shots. Even at 0 heat, Graft can repair 1.",
+  "codes": [
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "E09",
+    "T09",
+    "A15",
+    "U12"
+  ]
+}

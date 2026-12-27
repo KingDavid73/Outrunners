@@ -1,5 +1,19 @@
 import {library,actionCost,movementLength,turnCap} from './prototype-data.js';
 import {createRace} from './prototype-engine.js';
+export const cinderField=["Broadside","Scrapper","Deadeye","Wrecker"];
+export const bloomField=["Treehopper","Honeybee","Glasswing","Toadstool"];
+export const vesperField=["Sunburst","Frostbite","Whiteout","Stargazer"];
+export const wyrmField=['Oathkeeper','Coinshot','Pyre','Drawbridge'];
+export const nexusField=['Flare','Cicada','Ripple','Orrery'];
+export const rivieraField=['Scuderia','Corsair','Hornet','Monarch'];
+export const aurumField=['Triumph','Trident','Wildfire','Zephyr'];
+export const marrowField=['Fang','Molt','Lumen','Reaper'];
+export const lagunaField=['Splash','Citrus','Riptail','Prism'];
+export const veilField=['Vigil','Knell','Glimmer','Requiem'];
+export const mireField=['Grits','Moonshine','Mudbug','Firefly'];
+export const axiomField=['Index','Piston','Halo','Bitshift'];
+export const brineField=['Sandrail','Dredger','Riptide','Ghostlight'];
+export const aerieField=['Kestrel','Thunderhead','Harrier','Nightjar'];
 export const fields=[['Crosswind','Breaker','Switchblade','Bandolier'],['Cutlass','Undertow','Bastion','Interceptor']];
 export function inspectBuild(b){
  const {ids,signature}=b,parts=library.parts;
@@ -9,11 +23,39 @@ export function inspectBuild(b){
  if(signature==='Heavy Round'&&!ids.includes('U04'))warnings.push('Heavy Round needs Seeker.');
  if(ids.includes('U06')&&!parts[ids[0]].powers)warnings.push('Unstoppable needs a Focus driver.');
  if(ids.includes('T03')&&!['U04','U05'].includes(ids[5]))warnings.push('Targeting Computer needs Seeker or Breach Cannon.');
- if(!weapon)for(const id of ids)if(['D07','D09','D14','A04','A05','A11'].includes(id))warnings.push(parts[id].name+' needs a weapon.');
+ if(!weapon)for(const id of ids)if(['D07','D09','D14','D26','D59','D67','D75','A04','A05','A11'].includes(id))warnings.push(parts[id].name+' needs a weapon.');
+ if(ids.includes('D56')&&ids.includes('U18'))warnings.push('Regrow repairs 1 at most per checkpoint.');
+ if(ids.includes('D60')&&ids.includes('U19'))warnings.push('Carve already allows Surf on Left and Right.');
+ if(ids.includes('D64')&&ids.includes('U20'))warnings.push('Lantern cools only 1 per Mist entry.');
+ if(ids.includes('D68')&&ids.includes('T18'))warnings.push('Paddle already ignores Bog.');
+ if(ids.includes('D72')&&ids.includes('U22'))warnings.push('Regulator cools only 1 per Hold.');
+ if(ids.includes('T19')&&ids.some(k=>['D25','D30','D65','F29','E01','E11','E15'].includes(k)))warnings.push('Down and Double Down already cool 3.');
+ if(ids.includes('D75')&&ids.includes('U03'))warnings.push('Prime reloads Pulse. The extra range applies only to weapon arcs.');
+ if(ids.includes('D71')&&!['U04','U05'].includes(ids[5]))warnings.push('Lulubelle needs a weapon with an arc to use the extra range.');
+ if(ids.includes('D66')&&ids.some(id=>['T04','T08','A17'].includes(id)))warnings.push('Both guards apply to the same first wall hit.');
+ if(ids.includes('D59')&&ids.includes('U03'))warnings.push('Miro reloads Pulse. His extra range applies only to weapon arcs.');
+ if(ids.includes('D36')&&ids.includes('F27'))warnings.push('Studs already turn normally on ice.');
+ if(ids.includes('D42')&&ids.includes('U14'))warnings.push('Spellbound can ready Boost only once per Rune.');
+ if(ids.filter(id=>['D44','F36','U15'].includes(id)).length>1)warnings.push('Sync cools 1 per transit even with multiple copies.');
+ if(ids.includes('D48')&&ids.includes('F39'))warnings.push('Heel-toe applies only in gear 4 even with both cards.');
+ if(ids.includes('D52')&&ids.includes('U17'))warnings.push('Fan Favorite adds only 1 extra cooling to Roar.');
+ if(ids.includes('D45')&&ids.some(id=>['T04','T08','A17'].includes(id)))warnings.push('Both guards apply to the same first wall hit.');
+ if(ids.includes('A17')&&ids.some(id=>['D33','T04','T08'].includes(id)))warnings.push('Lion Shield and the other guard prevent the same wall hit.');
+ if(ids.includes('E11')&&(ids.includes('D25')||ids.includes('D30')||ids.includes('F29')))warnings.push('Down and Double Down already cool 3.');
+ if(ids.filter(id=>['D32','F22','U12'].includes(id)).length>1)warnings.push('Graft repairs 1 even with multiple copies.');
+ if(ids.includes('D33')&&(ids.includes('T08')||ids.includes('T04')))warnings.push('Both guards apply to the same first wall hit.');
+ if(ids.filter(id=>['D30','F18','A14'].includes(id)).length>1)warnings.push('Plated ignores Exposed once. Multiple copies have no additional effect.');
+ if(ids.filter(id=>['D24','F15','T07'].includes(id)).length>1)warnings.push('Multiple sources of Grip still cost 1 heat per Rough hex in gears 3–5.');
+ if(ids.includes('F14')&&ids.includes('T02'))warnings.push('Jackrabbit already allows three turns in gears 3 and 4.');
+ if(ids.includes('D25')&&ids.includes('E01'))warnings.push('Orris already cools 3 on Down and Double Down.');
+ if(ids.includes('A13')&&ids.some(id=>['D03','D22','D26','F11'].includes(id)))warnings.push('Keeping your heading on a Rub is already covered. Rib Cage still adds 1 hull.');
+ if(ids.includes('F12')&&ids.includes('D20'))warnings.push('Two sources of Bank give only one turn.');
+ if(ids.includes('D21')&&ids.includes('E06'))warnings.push('Bront already launches for free.');
+ if(ids.includes('D23')&&['F02','F09','F17'].includes(ids[1]))warnings.push('Gear 2 already allows three turns.');
  if(points>10)return {points,warnings:[...warnings,'Free up '+(points-10)+' pt.']};
  const c=createRace(1,1,'sprint','garage','burst',false,[b]).cars[0];
  const gears=Array.from({length:c.mods.fort?4:5},(_,i)=>({...c,gear:i+1}));
- return {points,warnings,hull:c.maxHull,heat:c.heatCap,ammo:c.ammo??0,focus:!!parts[ids[0]].powers,
+ return {points,warnings,regulator:!!c.mods.regulator,paddle:!!c.mods.paddle,lantern:!!c.mods.lantern,carve:!!c.mods.carve,regrow:!!c.mods.regrow,fanFavorite:!!c.mods.fanFavorite,heelToe:!!c.mods.heelToe,sync:!!c.mods.sync,spellbound:!!c.mods.spellbound,studs:!!c.mods.studs,graft:!!c.mods.graft,plated:!!c.mods.plated,grip:!!c.mods.grip,bank:!!c.mods.bank,freeLaunch:!!c.mods.freeLaunch,hull:c.maxHull,heat:c.heatCap,ammo:c.ammo??0,focus:!!parts[ids[0]].powers,
    boost:actionCost(c,'boost'),swerve:actionCost(c,'left'),up:c.mods.efficient?0:1,down:c.mods.cooling?3:2,
    moves:gears.map(movementLength),turns:gears.map(turnCap)};
 }

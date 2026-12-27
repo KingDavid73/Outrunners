@@ -35,7 +35,7 @@ const ref=`<div class="panel"><h1>Resolution order</h1>
 <p>1　Diagonal after move, keep facing. Empty road at choice. No gear 5.</p>
 <p>2　+1 straight. Still directly behind and aligned? Mark Free Up.</p>
 <p>3　Up to +2 straight. Forward Draft stops short of its leader.</p>
-<p><b>Traffic</b>　Walls first (−1 hull, +1 heat, stop). Block head-on swaps, then check each landing once. All first gear is harmless.</p>
+<p><b>Traffic</b>　Walls first (−1 hull, +1 heat, stop). Block head-on swaps, then landings, entry effects and gates. All first gear is harmless.</p>
 <p>Rub　−1 hull, swap headings. Head-on or 3+　−2 hull, stop. Apply worst car hit once. Damaging contact cancels bonuses.</p>
 <p><b>Shift</b>　Recover wrecks, then forced Down without cooling. Others reveal fingers together. Sharing blocks Up.</p>
 <p>0 Hold　 •　1 Up (+1 heat)　 •　2 Down (cool 2)　 •　3 Double Down (gear 3+, room for 2 heat, pay 2 then cool once).</p>
@@ -46,7 +46,7 @@ const responses=[['○','Pass','Drive as planned'],['Ⅱ','Brake','Skip this mov
 const tuning=[card('TUNING','↑↑','Burst','Exhaust Boost • +2 straight • 3 heat'),card('TUNING','−3','Coolant','Cool 3')];
 assert.equal(moves.length,14);assert.equal(responses.length,10);
 const sheet=(title,content)=>'<article><h1>'+title+'</h1><div class="cut">'+content.join('')+'</div></article>';
-const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Furnace Run • Tabletop 0.6</title><style>${style}</style><main><nav><a href="PLAYER_REFERENCE.html">Player reference</a><a href="#aid">Driver dashboard</a><a href="#cards">Cut sheets</a><a href="STARTER_KIT_CARDS.html">Build cards</a><a href="simulation-results/balance-tracks/TRACKS.html">Track gallery</a></nav>${chapter}
+const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Furnace Run • Tabletop 0.6</title><style>${style}</style><main><nav><a href="WORLDS.html">Expansion guides</a><a href="PLAYER_REFERENCE.html">Player reference</a><a href="#aid">Driver dashboard</a><a href="#cards">Cut sheets</a><a href="STARTER_KIT_CARDS.html">Build cards</a><a href="simulation-results/balance-tracks/TRACKS.html">Track gallery</a></nav>${chapter}
 <h2>Print and play</h2><p>Print the rules once and the dashboard and two card sheets once per driver on opaque stock or use identical opaque sleeves. Supply the board, car arrows, pencils and markers separately. Use the track gallery as a layout guide. Check token fit before enlarging a map. The separate build cards are optional for presets.</p>
 <p>Basic cars leave out the eighth Forward, third Left, third Right, Utility, Reserve, Pit and both tuning cards. Use the same blank backs for every secret choice. For builds, apply your dashboard discounts to the printed base costs. Keep the two tuning cards separate from the response hand.</p></main>
 <article id="aid">${panel}${ref}</article><div id="cards">${sheet('Movement cards',moves)}${sheet('Responses and tuning',responses.concat(tuning))}</div></html>`;

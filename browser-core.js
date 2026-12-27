@@ -9,7 +9,7 @@ export const key = ({ q, r }) => `${q},${r}`;
 export const same = (a, b) => a.q === b.q && a.r === b.r;
 export const wrap = n => (n + 6) % 6;
 export const hexDistance = (q, r) => Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));
-export const CIRCUITS = { figure8:{name:'Crossroads Eight'},city:{name:'City Scramble'},rally:{name:'Switchback Rally'},road: {name:'Foundry Road'}, ring: { name: 'The hex ring', inner: 5, outer: 9 }, sprint: { name: 'Sprint ring', inner: 2, outer: 5 } };
+export const CIRCUITS = { "axiom":{name:"The Clockwork Exchange"},"mire":{name:"The Crawdad 500"},"veil":{name:"The Long Vigil"},"laguna":{name:"The Glasswater Cup"},"marrow":{name:"The Hunger Loop"},"aurum":{name:"The Circus of Suns"},"riviera":{name:"The Bellavista Trophy"},"nexus":{name:"The Foldway"},"wyrm":{name:"The Dragon’s Toll"},"vesper":{name:"The Mirror Mile"},"bloom":{name:"The Canopy Run"},"cinder":{name:"The Breakyard"},"brine":{name:"The Saltworks"},"aerie":{name:"The Bell Run"},"figure8":{name:"Crossroads Eight"},"city":{name:"City Scramble"},"rally":{name:"Switchback Rally"},road: {name:'Foundry Road'}, ring: { name: 'The hex ring', inner: 5, outer: 9 }, sprint: { name: 'Sprint ring', inner: 2, outer: 5 } };
 export const road = (q, r, circuit = 'ring') => { if(COURSE_DEFS[circuit])return COURSE_DEFS[circuit].road.some(c=>c.q===q&&c.r===r);if(circuit==='road')return ROAD_CELLS.has(`${q},${r}`);const track = CIRCUITS[circuit]; return hexDistance(q, r) >= track.inner && hexDistance(q, r) <= track.outer; };
 export const position = ({ q, r }) => ({ x: Math.sqrt(3) * (q + r / 2), y: 1.5 * r });
 
@@ -50,11 +50,119 @@ export function actionAllowed(car, tick, action) {
   return !replacement || replacement !== car.plan[tick];
 }
 
-export function intent(car, tick, useAction = false) {
+
+function entersRough(car, dest, rough) {
+  return !!rough && (car.q !== dest.q || car.r !== dest.r)
+    && rough.some(hex => hex.q === dest.q && hex.r === dest.r);
+}
+function roughHeat(car) {
+  if (car.roughOff || car.wrecked || car.gear < 3) return 0;
+  return car.mods?.grip ? 1 : 2;
+}
+export function terrainCost(car,dest){
+  return entersRough(car,dest,COURSE_DEFS[car.course]?.rough)?roughHeat(car):0;
+}
+export function onExposed(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.exposed?.some(h=>same(h,hex));
+}
+export function onDepot(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.depots?.some(h=>same(h,hex));
+}
+export function onFlower(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.flowers?.some(h=>same(h,hex));
+}
+export function onIce(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.ice?.some(h=>same(h,hex));
+}
+export function onRune(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.runes?.some(h=>same(h,hex));
+}
+export function onHairpin(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.hairpins?.some(h=>same(h,hex));
+}
+export function onCheers(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.cheers?.some(h=>same(h,hex));
+}
+export function onMaw(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.maws?.some(h=>same(h,hex));
+}
+export function onWave(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.waves?.some(h=>same(h,hex));
+}
+export function onMist(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.mist?.some(h=>same(h,hex));
+}
+export function onBog(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.bog?.some(h=>same(h,hex));
+}
+export function onPad(car,hex=car){
+  return !!COURSE_DEFS[car.course]?.pads?.some(h=>same(h,hex));
+}
+function mayHold(car){
+  return !car.wrecked&&!car.forcedDownshift&&!car.serviceThisCycle&&!car.finishStamp;
+}
+export function holdCooling(car,race){
+  if(!mayHold(car))return 0;
+  return Number(!!car.mods?.regulator)+(!race?.axiomOff&&onPad(car)?2:0);
+}
+export function surfAt(car,command,action='pass',waves){
+ if(car.wavesOff||car.stalled||car.wrecked||car.serviceThisCycle||action!=='pass')return false;
+ if(command!=='F'&&!(car.mods?.carve&&(command==='L'||command==='R')))return false;
+ return !!waves?.some(h=>h.q===car.q&&h.r===car.r);
+}
+export function canSurf(car,tick,action='pass'){
+  return surfAt(car,car.plan?.[tick],action,COURSE_DEFS[car.course]?.waves);
+}
+function iceExitAt(c,cmd,ice){
+ if(c.iceOff||c.mods?.studs||(cmd!=='L'&&cmd!=='R'))return null;
+ if(!ice?.some(h=>h.q===c.q&&h.r===c.r))return null;
+ const [dq,dr]=DIRECTIONS[c.facing];
+ return {q:c.q+dq,r:c.r+dr,facing:wrap(c.facing+(cmd==='L'?-1:1))};
+}
+export function iceExit(car,command){
+  return iceExitAt(car,command,COURSE_DEFS[car.course]?.ice);
+}
+function foldExitAt(c,t,portals){
+ if(c.portalsOff||!portals||c.q===t.q&&c.r===t.r)return null;
+ const portal=portals.find(p=>p.q===t.q&&p.r===t.r);
+ return portal?{q:portal.exit.q,r:portal.exit.r,facing:t.facing??c.facing}:null;
+}
+export function foldExit(car,target){
+  return foldExitAt(car,target,COURSE_DEFS[car.course]?.portals);
+}
+export function driveDestination(car,command){
+  const t=iceExit(car,command)??destination(car,command);
+  return foldExit(car,t)??t;
+}
+export function bonusDestination(car,command='F'){
+  const t={...destination(car,command),facing:car.facing};
+  return foldExit(car,t)??t;
+}
+function rampExitAt(c,ramps,command='F',action='pass'){
+ if(c.rampsOff||command!=='F')return null;
+ const turn=action==='left'?-1:action==='right'?1:0;
+ if(action!=='pass'&&(!turn||!c.mods?.bank))return null;
+ if(!ramps?.some(r=>r.q===c.q&&r.r===c.r&&r.facing===c.facing))return null;
+ const [dq,dr]=DIRECTIONS[c.facing];
+ return {q:c.q+3*dq,r:c.r+3*dr,facing:wrap(c.facing+turn)};
+}
+export function rampExit(car,command='F',action='pass'){
+  return rampExitAt(car,COURSE_DEFS[car.course]?.ramps,command,action);
+}
+export function launchDestination(car,tick,useAction=false){
+  if(car.serviceThisCycle||!canMove(car,tick))return null;
+  const action=useAction?(car.action??'pass'):'pass';
+  if(!actionAllowed(car,tick,action))return null;
+  return rampExit(car,car.plan[tick],action);
+}
+export function intent(car,tick,useAction=false){
+  return launchDestination(car,tick,useAction)??groundIntent(car,tick,useAction);
+}
+function groundIntent(car, tick, useAction = false,raw=false) {
   if(car.serviceThisCycle)return {q:car.q,r:car.r,facing:car.facing};const action = useAction && actionAllowed(car, tick, car.action) ? car.action : 'pass';
   if (car.stalled || car.wrecked || action === 'brake') return { q: car.q, r: car.r, facing: car.facing };
   const command = { left: 'L', straight: 'F', right: 'R' }[action] || car.plan[tick];
-  return canMove(car, tick) ? destination(car, command) : { q: car.q, r: car.r, facing: car.facing };
+  return canMove(car, tick) ? raw?(iceExit(car,command)??destination(car,command)):driveDestination(car,command) : { q: car.q, r: car.r, facing: car.facing };
 }
 
 function pairId(a, b) { return [a.id, b.id].sort((x, y) => x - y).join(':'); }
@@ -67,7 +175,7 @@ export function predictedConflicts(race) {
     for (let j = i + 1; j < race.cars.length; j++) {
       const other = race.cars[j];
       const overlap = same(destinations[i], destinations[j]);
-      const swap = !same(car, other) && same(destinations[i], other) && same(destinations[j], car);
+      const swap = hexDistance(car.q-other.q,car.r-other.r)===1 && same(destinations[i], other) && same(destinations[j], car);
       if ((overlap && !race.contacts.includes(pairId(car, other))) || swap) {
         result.push({ ids: [car.id, other.id], text: `${car.name} + ${other.name}: ${swap ? 'crossing paths' : 'same hex'}` });
       }
@@ -194,13 +302,27 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
     spendRule(next,c);
   }
   const selectionRace = clone(next); const pending=[];
-  const boosts = new Set(), drafts = new Set(), draftLeaders = new Map(), draftMoves = new Map(); let extraIndex=0;
+  const lostHull=new Set(), launches=new Map(), surfs=new Map(), bogged=new Set(), boosts = new Set(), drafts = new Set(), draftLeaders = new Map(), draftMoves = new Map(); let extraIndex=0;
   next.cars.forEach(car => {
     if(movementOnly)car.action='pass';
 
 
     
     const valid=actionAllowed(car,next.tick,car.action);
+    const landing=!actionsOnly&&launchDestination(car,next.tick,true);
+    if(!actionsOnly&&onWave(car)){
+      const command=canMove(car,next.tick)&&!car.serviceThisCycle?car.plan[next.tick]:null;
+      const active=canSurf(car,next.tick,car.action);
+      const surf={type:'surf',car:car.id,round:next.round,step:next.tick+1,q:car.q,r:car.r,facing:car.facing,
+        command,action:car.action,carve:!!car.mods.carve,off:!!car.wavesOff,active,completed:false};
+      next.audit.push(surf);
+      if(active){
+        // A single ordinary bonus hex after contact. Do not spend Boost,
+        // reset a used Boost, chain waves or apply a Boost-only discount.
+        surfs.set(car.id,surf);
+        boosts.add(car.id);
+      }
+    }
     car.power=null;
     function use(){
       car.spentCard=true;car.power=car.signature;
@@ -279,17 +401,25 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
     if (action !== 'pass') log(next, `${car.name}: ${action === 'straight' ? 'swerve straight' : action}.`);
     if(action === 'draft'){drafts.add(car.id);const selected=draftSelection(car,selectionRace); draftLeaders.set(car.id,selected); draftMoves.set(car.id,selected.gap===3?2:1); next.audit.push({type:'draftCommitted',round:next.round,car:car.id,...selected});if(car.resetDraft){event(car,'extraDraft');car.resetDraft=false;}car.draftUsed=true;if(car.pilot==='D11')gain(car);}
     if (action === 'boost') { if(car.pilot==='D12'&&!car.burstActive)gain(car);boosts.add(car.id); if(car.resetBoost){event(car,'extraBoost');car.resetBoost=false;}car.boostUsed = true; }
-    if(!car.freeBoost)heat(next,car,Math.max(0,RULES.costs[action]-(action==='boost'?(car.mods?.boostDiscount??0):['left','right'].includes(action)?(car.mods?.swerveDiscount??0):0)));
+    const bank=landing&&action!=='pass'?action:null;
+    const cost=landing&&!bank?Number(!car.mods?.freeLaunch):
+      car.freeBoost?0:Math.max(0,RULES.costs[action]-(action==='boost'?(car.mods?.boostDiscount??0):['left','right'].includes(action)?(car.mods?.swerveDiscount??0):0));
+    heat(next,car,cost);
+    if(landing&&!car.wrecked){
+      launches.set(car.id,landing);
+      next.audit.push({type:'rampLaunch',car:car.id,round:next.round,step:next.tick+1,bank,heat:car.gear===1?0:cost});
+      log(next,car.name+(bank?' banks '+bank:' launches')+' to ('+landing.q+', '+landing.r+').');
+    }
     if(actionsOnly&&!car.wrecked){if(action==='left'||action==='right')car.facing=wrap(car.facing+(action==='left'?-1:1));if(action==='brake')car.brakeNext=true;}
 
   });
 
   const moveSubstep = boostStep => {
-    const before = clone(next.cars);
+    const before = clone(next.cars),iceTurns=new Map(),transits=new Map();
     const destinations = before.map(car => {
       if (boostStep) {
         const still={q:car.q,r:car.r,facing:car.facing};
-        if(!boosts.has(car.id)||car.stalled||car.wrecked)return still;
+        if(!boosts.has(car.id)||car.stalled||car.wrecked||bogged.has(car.id))return still;
     if(collided.has(car.id)){
       if(car.activeRule!=='Express')return still;
       if(extraIndex<=(draftMoves.get(car.id)??(car.burstActive?2:1)))event(car,'bonusKept');
@@ -299,12 +429,27 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
         if(extraIndex>draftMoves.get(car.id))return still;
         if(selected.gap===1){const t=destination(car,selected.side);return {...t,facing:car.facing};}
         const t=destination(car,'F'),target=before.find(c=>c.id===selected.id);
-        return before.some(o=>selected.ids.includes(o.id)&&same(o,t))?still:t;
+        return before.some(o=>selected.ids.includes(o.id)&&same(o,foldExit(car,t)??t))?still:t;
       }
-      return intent(car, next.tick, true);
+      return launches.get(car.id)??groundIntent(car, next.tick, true,true);
     });
     next.cars.forEach((car, i) => {
+      const entry=destinations[i],exit=foldExit(car,entry);
+      if(exit){
+        transits.set(i,{type:'portal',car:car.id,round:next.round,step:next.tick+1,extraIndex,
+          portal:COURSE_DEFS[next.circuit].portals.findIndex(p=>same(entry,p))+1,
+          inQ:entry.q,inR:entry.r,q:exit.q,r:exit.r,facing:exit.facing});
+        destinations[i]=exit;
+      }
       const target = destinations[i];
+      if(!boostStep&&['left','right'].includes(car.action))car.swerveUsed=car.power!=='Handling';
+      if(!boostStep&&target.facing!==car.facing&&onIce(car)){
+        const command=target.facing===wrap(car.facing+1)?'R':'L';
+        const slid=!car.mods.studs&&!car.iceOff;
+        iceTurns.set(i,{type:'slide',car:car.id,round:next.round,step:next.tick+1,
+          command,fromQ:car.q,fromR:car.r,fromFacing:car.facing,q:target.q,r:target.r,facing:target.facing,
+          off:!!car.iceOff,studs:!!car.mods.studs,slid,wall:!road(target.q,target.r,next.circuit)});
+      }
       if (same(target, before[i])) return;
       if (!road(target.q, target.r, next.circuit)) {
         car.stalled = true;
@@ -339,7 +484,7 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
     function contact(i){involved.add(i);collided.add(before[i].id);}
     function record(type){if(type==="headOn"||type==="pileup")log(next,type==="pileup"?"Pileup.":"Head-on collision.");next.audit.push({type,round:next.round,step:next.tick+1,boostStep});}
     before.forEach((c,i)=>{
-      if(same(c,destinations[i]))return;
+      if(same(c,destinations[i])||transits.has(i)||(!boostStep&&launches.has(c.id)))return;
       const edge=[key(c),key(destinations[i])].sort().join('/');
       if(!edges.has(edge))edges.set(edge,[]);
       edges.get(edge).push(i);
@@ -350,7 +495,7 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
       record('headOn');group.forEach(k=>frontal.add(k));
       for(const i of group){
         contact(i);stop(i);
-        destinations[i]={q:before[i].q,r:before[i].r,facing:destinations[i].facing};
+        destinations[i]={q:before[i].q,r:before[i].r,facing:iceTurns.get(i)?.slid?before[i].facing:destinations[i].facing};
       }
     }
     destinations.forEach((p,i)=>{
@@ -361,8 +506,17 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
       const [i,j]=group;
       if(group.every(k=>same(before[k],before[i])))continue;
       if(group.every(k=>before[k].gear===1)){record('lowSpeedContact');continue;}
-      group.forEach(contact);
       const f=destinations[i].facing,g=destinations[j].facing;
+      if(group.length===2&&wrap(f-g)!==3&&onMist(before[i],destinations[i])){
+        const off=!!next.veilOff,{q,r}=destinations[i];
+        next.audit.push({type:'mist',ids:[before[i].id,before[j].id],round:next.round,step:next.tick+1,
+          extraIndex,q,r,off,active:!off});
+        if(!off){
+          log(next,before[i].name+' and '+before[j].name+' pass through Mist without rubbing.');
+          continue;
+        }
+      }
+      group.forEach(contact);
       if(group.length>=3||wrap(f-g)===3){
         if(group.length===2)group.forEach(k=>frontal.add(k));record(group.length>=3?'pileup':'headOn');group.forEach(stop);
       }else{
@@ -412,7 +566,7 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
       c.braced=true;
       c.focus--;amount--;next.audit.push({type:'brace',car:c.id});
     }
-    if(c.mods.reinforced&&severe.has(i)){amount--;next.audit.push({type:'reinforced',car:c.id});}if(c.mods?.bumper&&!c.bumperUsed){amount--;c.bumperUsed=true;next.audit.push({type:'bumper',car:c.id,round:next.round});}damage(next,c,amount);
+    if(c.mods.reinforced&&severe.has(i)){amount-=Number(c.mods.reinforced);next.audit.push({type:'reinforced',car:c.id});}if(c.mods?.bumper&&!c.bumperUsed){amount--;c.bumperUsed=true;next.audit.push({type:'bumper',car:c.id,round:next.round});}damage(next,c,amount);
     if(other&&prior>0){
       for(let n=c.hull;n<prior;n++)event(other,'rubDamage');
       if(c.wrecked)event(other,'rubKO');
@@ -420,9 +574,104 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
     if(c.heavy)event(c,'collision');
     });
     next.cars.forEach((car, i) => {
+      if(car.hull<before[i].hull)lostHull.add(car.id);
       if (!same(before[i], car)) {
+        const transit=transits.get(i);
+        if(transit){
+          const sync=!!car.mods.sync,heatBefore=car.heat;
+          const cooled=Number(sync&&!car.wrecked&&heatBefore>0);
+          car.heat-=cooled;
+          next.audit.push({...transit,endFacing:car.facing,sync,heatBefore,cooled,wreckedOnArrival:!!car.wrecked});
+          log(next,car.name+' · Portal '+transit.portal+' to ('+car.q+', '+car.r+')'+(cooled?' · Sync cools 1.':'.'));
+        }
+        if(entersRough(before[i],car,COURSE_DEFS[next.circuit]?.rough)){
+          const cost=roughHeat(car);
+          const entry={type:'rough',car:car.id,round:next.round,step:next.tick+1,extraIndex,
+            q:car.q,r:car.r,gear:car.gear,grip:!!car.mods.grip,heat:cost,heatBefore:car.heat,wreckedOnArrival:!!car.wrecked};
+          const afterEntry=next.audit.push(entry);
+          if(cost)log(next,car.name+' enters Rough ('+car.q+', '+car.r+'). +'+cost+' heat.');
+          heat(next,car,cost);
+          entry.overflow=next.audit[afterEntry]?.type==='overheat';
+        }
+        if(onBog(car)){
+          const off=!!next.mireOff,paddle=!!car.mods.paddle,wreckedOnArrival=!!car.wrecked;
+          const active=!off&&!paddle&&!wreckedOnArrival;
+          const planned=draftMoves.get(car.id)??(boosts.has(car.id)?(car.burstActive?2:1):0);
+          const stopped=car.stalled||car.wrecked||(collided.has(car.id)&&car.activeRule!=='Express');
+          const remaining=stopped?0:Math.max(0,planned-extraIndex),blocked=active&&remaining>0;
+          if(blocked){
+            bogged.add(car.id);
+            log(next,car.name+' · Bog cancels the remaining bonus movement.');
+          }
+          next.audit.push({type:'bog',car:car.id,round:next.round,step:next.tick+1,extraIndex,
+            q:car.q,r:car.r,off,paddle,active,remaining,blocked,wreckedOnArrival});
+        }
+        if(onMist(car)){
+          const off=!!next.veilOff,lantern=!!car.mods.lantern,wreckedOnArrival=!!car.wrecked;
+          const active=lantern&&!off&&!wreckedOnArrival,heatBefore=car.heat,cooled=Number(active&&heatBefore>0);
+          car.heat-=cooled;
+          next.audit.push({type:'lantern',car:car.id,round:next.round,step:next.tick+1,extraIndex,
+            q:car.q,r:car.r,off,active,lantern,heatBefore,cooled,wreckedOnArrival});
+          if(cooled)log(next,car.name+' · Lantern · Cool 1.');
+        }
+        if(onMaw(car)){
+          const off=!!next.marrowOff,wreckedOnArrival=!!car.wrecked,active=!off&&!wreckedOnArrival;
+          const hullBefore=car.hull,heatBefore=car.heat,cooled=active?heatBefore:0;
+          if(active){
+            car.heat=0;
+            damage(next,car,1);
+            log(next,car.name+' · Maw · '+(car.hull<hullBefore?'Lost 1 hull':'Last Stand')+' · Heat cleared.');
+          }
+          next.audit.push({type:'maw',car:car.id,round:next.round,step:next.tick+1,extraIndex,
+            q:car.q,r:car.r,hullBefore,hullAfter:car.hull,heatBefore,cooled,off,active,wreckedOnArrival,wrecked:!!car.wrecked});
+        }
+        if(onDepot(car)){
+          const capacity=car.weapon||car.mods.chargedWeapon?2:0;
+          const ammoBefore=car.ammo??0;
+          const reloaded=Number(!next.cinderOff&&!car.wrecked&&ammoBefore<capacity);
+          if(reloaded){
+            car.ammo=ammoBefore+1;
+            log(next,car.name+' · Depot · Reload 1 ('+car.ammo+'/'+capacity+').');
+          }
+          next.audit.push({type:'depot',car:car.id,round:next.round,step:next.tick+1,extraIndex,
+            q:car.q,r:car.r,capacity,ammoBefore,reloaded,off:!!next.cinderOff,wreckedOnArrival:!!car.wrecked});
+        }
+        if(onHairpin(car)){
+          const heelToe=!!car.mods.heelToe,off=!!next.rivieraOff,alreadyForced=!!car.forcedDownshift;
+          const forced=!off&&!alreadyForced&&!car.wrecked&&(car.gear===5||car.gear===4&&!heelToe);
+          if(forced){
+            car.forcedDownshift=true;
+            log(next,car.name+' · Hairpin · Forced Down at cleanup.');
+          }
+          next.audit.push({type:'hairpin',car:car.id,round:next.round,step:next.tick+1,extraIndex,
+            q:car.q,r:car.r,gear:car.gear,heelToe,off,wreckedOnArrival:!!car.wrecked,alreadyForced,forced});
+        }
+        if(onRune(car)){
+          const spellbound=!!car.mods.spellbound,off=!!next.wyrmOff,active=!off&&!car.wrecked;
+          const swerveSpent=!!car.swerveUsed,boostSpent=!!car.boostUsed;
+          const swerveReady=active&&swerveSpent,boostReady=active&&spellbound&&boostSpent;
+          if(swerveReady)car.swerveUsed=false;
+          if(boostReady)car.boostUsed=false;
+          next.audit.push({type:'rune',car:car.id,round:next.round,step:next.tick+1,extraIndex,
+            q:car.q,r:car.r,spellbound,off,wreckedOnArrival:!!car.wrecked,swerveSpent,boostSpent,swerveReady,boostReady});
+          if(swerveReady||boostReady)log(next,car.name+' · Rune readies '+[swerveReady&&'Swerve',boostReady&&'Boost'].filter(Boolean).join(' and ')+'.');
+        }
         const crossings=next.crossings.length;
         progress(next, car, before[i]);
+        if(car.mods.regrow){
+          const gate=next.crossings.slice(crossings).find(e=>e.kind==='checkpoint');
+          if(gate){
+            const hullBefore=car.hull;
+            const repaired=Number(!car.wrecked&&hullBefore>=1&&hullBefore<=3&&hullBefore<car.maxHull);
+            if(repaired){
+              if(hullBefore<before[i].hull||hullBefore<selectionRace.cars[i].hull)lostHull.add(car.id);
+              car.hull++;
+              log(next,car.name+' · Regrow · Repair 1.');
+            }
+            next.audit.push({type:'regrow',car:car.id,round:next.round,step:next.tick+1,extraIndex,
+              q:car.q,r:car.r,gate:gate.gate,hullBefore,repaired});
+          }
+        }
         if(next.crossings.slice(crossings).some(e=>e.kind==='checkpoint')){
           if(car.mods.reactive&&car.shieldSpent){car.shieldSpent=false;next.audit.push({type:'refresh',car:car.id});}
           if(car.mods.ace&&car.focus<2){car.focus++;next.audit.push({type:'focus',car:car.id});}
@@ -432,6 +681,18 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
         }
       }
     });
+    if(extraIndex===1)for(const [id,surf] of surfs){
+      const i=next.cars.findIndex(c=>c.id===id),car=next.cars[i];
+      surf.completed=!same(car,before[i]);
+      log(next,car.name+(surf.completed?' · Surf · 1 extra hex.':' · Surf blocked.'));
+    }
+    for(const [i,turn] of iceTurns){
+      const car=next.cars[i];
+      turn.blocked=same(car,before[i]);
+      turn.endFacing=car.facing;
+      next.audit.push(turn);
+      if(turn.slid)log(next,car.name+(turn.blocked?' · Slide blocked.':' · Slide straight, then turn '+(turn.command==='L'?'left.':'right.')));
+    }
     next.contacts = newContacts;
     for(const car of next.cars.filter(c=>c.lap>=next.laps&&!c.finishStamp)){car.finishStamp={round:next.round,step:next.tick+1,extraIndex:boostStep?extraIndex:0,boostStep};car.stalled=true;car.q=100+car.id;car.r=0;}
     frames.push(clone(next));
@@ -446,6 +707,36 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
     next.audit.push({type:shift?'draftShiftEarned':'draftMovementOnly',round:next.round,step:next.tick+1,car:id});if(shift)car.draftShift=true;
   }
 
+  next.cars.forEach((car,i)=>{
+    const from=selectionRace.cars[i];
+    if(car.hull<from.hull)lostHull.add(car.id);
+    // A Burst with two Rubs can turn a triangle and re-enter the original
+    // hex. A stationary car stays there in every movement frame.
+    if(car.finishStamp||(same(car,from)&&!frames.some(f=>!same(f.cars[i],from))))return;
+    // Draft has already set its Free Up. Resolve Roar on the same set
+    // of survivors for every driver, before Vent or any shots can resolve.
+    if(onCheers(car)){
+      const neighbors=next.cars.filter(o=>!o.finishStamp&&!o.wrecked&&hexDistance(car.q-o.q,car.r-o.r)===1).map(o=>o.id);
+      const off=!!next.aurumOff,fanFavorite=!!car.mods.fanFavorite,hadFreeUp=!!car.draftShift;
+      const active=!off&&!car.wrecked&&neighbors.length>0,earnedFreeUp=active&&!hadFreeUp;
+      const heatBefore=car.heat,cooled=active?Math.min(heatBefore,fanFavorite?2:1):0;
+      if(earnedFreeUp)car.draftShift=true;
+      car.heat-=cooled;
+      next.audit.push({type:'roar',car:car.id,round:next.round,step:next.tick+1,q:car.q,r:car.r,
+        neighbors,off,fanFavorite,active,hadFreeUp,earnedFreeUp,heatBefore,cooled,wreckedOnArrival:!!car.wrecked});
+      if(active)log(next,car.name+' · Roar · '+(hadFreeUp?'Free Up already held':'Free Up')+(cooled?' · Cool '+cooled:''));
+    }
+    if(!onFlower(car))return;
+    const graft=!!car.mods.graft,off=!!next.bloomOff,active=!off&&!car.wrecked;
+    const heatBefore=car.heat,hullBefore=car.hull;
+    const cooled=active?Math.min(2,heatBefore):0;
+    const repaired=Number(active&&graft&&car.hull<car.maxHull);
+    car.heat-=cooled;
+    car.hull+=repaired;
+    next.audit.push({type:'nectar',car:car.id,round:next.round,step:next.tick+1,q:car.q,r:car.r,
+      heatBefore,hullBefore,cooled,repaired,graft,off,wreckedOnArrival:!!car.wrecked});
+    if(active)log(next,car.name+' · Nectar'+(cooled?' · Cool '+cooled:'')+(repaired?' · Graft repairs 1 hull.':''));
+  });
   const hits=[];
   for(const p of pending){const c=next.cars.find(x=>x.id===p.shooter);if(!c||c.wrecked||c.stalled||c.finishStamp)continue;
     if(p.kind==='fire'){
@@ -458,7 +749,7 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
       hits.push({target:t,amount:(c.weapon==='U04'?2:3)+(c.power==='Hunter'?2:0),shooter:c});
     }
       next.audit.push({type:hit?'landed':t?.evading?'dodged':'missed',car:c.id});
-    }else if(p.kind==='pulse'){const target=next.cars.find(x=>x.id===p.target&&!x.finishStamp);const hit=target&&!target.evading&&same(target,p.hex);next.audit.push({type:hit?'pulseHit':'pulseMiss',car:c.id,target:p.target,round:next.round});if(hit)hits.push({target,amount:p.amount,shooter:c});}
+    }else if(p.kind==='pulse'){const target=next.cars.find(x=>x.id===p.target&&!x.finishStamp);const hit=target&&!target.wrecked&&!target.evading&&same(target,p.hex);next.audit.push({type:hit?'pulseHit':'pulseMiss',car:c.id,target:p.target,round:next.round});if(hit)hits.push({target,amount:p.amount,shooter:c});}
     else{const n=p.kind==='coolant'?3:2,removed=Math.min(n,c.heat);c.heat-=removed;next.audit.push({type:p.kind,car:c.id,removed,round:next.round});}
   }
 
@@ -466,7 +757,12 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
     shooter.heat--;next.audit.push({type:'siphon',car:shooter.id});
   }
   for(const t of next.cars){
-    let amount=hits.filter(h=>h.target===t).reduce((v,h)=>v+h.amount,0);
+    const volley=hits.filter(h=>h.target===t);
+    const base=volley.reduce((v,h)=>v+h.amount,0);
+    const exposed=base>0&&onExposed(t);
+    const bonus=Number(exposed&&!next.cinderOff&&!t.mods.plated);
+    const hullBefore=t.hull;
+    let amount=base+bonus;
     if(!amount)continue;
     
     const start=selectionRace.cars.find(o=>o.id===t.id);
@@ -478,9 +774,18 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
       t.shieldSpent=true;amount=Math.max(0,amount-(t.mods.reactive?2:3));
       next.audit.push({type:'shield',car:t.id});
     }
-    if(amount>0)t.penetrated=true;const hunterHit=hits.some(h=>h.target===t&&h.shooter.profile==='Hunter');
+    const hunterHit=hits.some(h=>h.target===t&&h.shooter.profile==='Hunter');
     if(t.profile!=='Hunter'&&hunterHit)next.audit.push({type:'racerDamage',amount:Math.min(t.hull,amount),car:t.id});
     damage(next,t,amount);
+    const hullLost=hullBefore-t.hull;
+    t.penetrated=hullLost>0;
+    if(t.penetrated)lostHull.add(t.id);
+    if(exposed){
+      next.audit.push({type:'exposed',car:t.id,round:next.round,step:next.tick+1,q:t.q,r:t.r,
+        hits:volley.length,plated:!!t.mods.plated,off:!!next.cinderOff,base,bonus,
+        prevented:base+bonus-amount,damage:amount,hullLost,wrecked:!!t.wrecked});
+      if(!next.cinderOff)log(next,t.name+' · Exposed'+(bonus?' +1':' blocked by Plated')+' · lost '+hullLost+' hull.');
+    }
     if(t.wrecked)next.audit.push({type:hunterHit?'hunterKO':'pulseKO',car:t.id});
   }
 
@@ -510,13 +815,13 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
       shooter.focus=0;shooter.ammo++;next.audit.push({type:'magazine',car:shooter.id});
     }
   }
-  for(const c of next.cars)if(c.pilot==='D13'&&!c.wrecked&&c.hull<selectionRace.cars.find(o=>o.id===c.id).hull)gain(c);
+  for(const c of next.cars)if(c.pilot==='D13'&&!c.wrecked&&lostHull.has(c.id))gain(c);
 
   for(const c of next.cars)if(c.strategy!=='bank'&&c.pilot==='D13'&&!c.braced&&!c.wrecked&&c.focus===2&&c.hull<c.maxHull&&react(c,['patch'],'End of step')==='patch'){
     c.focus=0;c.hull=Math.min(c.maxHull,c.hull+2);event(c,'patch');
   }
   next.tick += 1;
-  next.cars.forEach(c => { if(['left','right'].includes(c.action))c.swerveUsed=c.power!=='Handling';c.action='pass'; });
+  next.cars.forEach(c => { c.action='pass'; });
   if (next.phase !== 'finished') next.phase = hasMoves(next) ? 'actions' : 'cleanup';
   return { race: next, frames };
 }
@@ -533,6 +838,15 @@ export function nextRound(race, shifts = {}, recoveryFacings = {}) {
   for(const c of next.cars){c.activeRule=null;c.resetBoost=c.resetDraft=false;}
   shifts={...shifts};
   next.cars.forEach(car => {
+    const pad=onPad(car),regulator=!!car.mods?.regulator;
+    if(pad||regulator){
+      const requested=Number(shifts[car.id]??0),eligible=requested===0&&mayHold(car);
+      const heatBefore=car.heat,cooled=eligible?Math.min(heatBefore,holdCooling(car,race)):0;
+      car.heat-=cooled;
+      next.audit.push({type:'holdCool',round:race.round,car:car.id,q:car.q,r:car.r,pad,regulator,
+        off:!!race.axiomOff,requested,eligible,heatBefore,cooled});
+      if(cooled)log(next,car.name+' · Hold · Cool '+cooled+'.');
+    }
     if(Number(shifts[car.id])===-2&&(car.gear<3||car.heat+2>car.heatCap))shifts[car.id]=0;
     if(!car.wrecked&&!car.forcedDownshift&&Number(shifts[car.id])===-2&&car.gear>=3)heat(next,car,2);
     if (car.wrecked) {
@@ -598,7 +912,7 @@ export function draftSelection(car,race){
     if(occupants.length){const lead=occupants.find(c=>c.facing===car.facing&&!c.wrecked&&!c.stalled&&!c.serviceThisCycle);if(!lead)return null;
       const side=car.draftSide==='R'?'R':'L';
       if(gap===1&&car.gear===RULES.maxGear)return null;
-      if(gap===1){const base=race.actionWindowOnly?car:intent(car,race.tick),t=destination(base,side);if(!road(t.q,t.r,race.circuit)||race.cars.some(c=>c.id!==car.id&&same(c,t)))return null;}
+      if(gap===1){const base=race.actionWindowOnly?car:groundIntent(car,race.tick),t=bonusDestination({...car,...base},side);if(!road(t.q,t.r,race.circuit)||race.cars.some(c=>c.id!==car.id&&same(c,t)))return null;}
       return {id:lead.id,ids:occupants.filter(o=>o.facing===car.facing&&!o.stalled&&!o.wrecked&&!o.serviceThisCycle).map(o=>o.id),gap,side};
     }
   }
@@ -606,9 +920,11 @@ export function draftSelection(car,race){
 }
 export function draftDestination(car,race){
   const selected=draftSelection(car,race);if(!selected)return null;
-  let c=race.actionWindowOnly?{...car}:{...car,...intent(car,race.tick)};
-  if(selected.gap===1){const t=destination(c,selected.side);return {...t,facing:c.facing};}
-  for(let i=0;i<(selected.gap===3?2:1);i++){c={...c,...destination(c,'F')};if(!road(c.q,c.r,race.circuit))return null;}
+  let c=race.actionWindowOnly?{...car}:{...car,...groundIntent(car,race.tick)};
+  const bog=!race.mireOff&&!car.mods?.paddle;
+  if(bog&&!same(car,c)&&onBog(c))return c;
+  if(selected.gap===1){return bonusDestination(c,selected.side);}
+  for(let i=0;i<(selected.gap===3?2:1);i++){c={...c,...bonusDestination(c)};if(!road(c.q,c.r,race.circuit))return null;if(bog&&onBog(c))break;}
   return c;
 }
 
@@ -623,7 +939,7 @@ const roadGate=function roadGate(a,b,g){
 };
 const inPit=c=>c.r===-10&&c.q>=-4&&c.q<=4;
 
-const COURSE_DEFS={"figure8":{"name":"Crossroads Eight","format":"circuit","road":[{"q":0,"r":0},{"q":1,"r":0},{"q":0,"r":1},{"q":-1,"r":1},{"q":-1,"r":0},{"q":0,"r":-1},{"q":1,"r":-1},{"q":2,"r":0},{"q":1,"r":1},{"q":2,"r":-1},{"q":3,"r":0},{"q":2,"r":1},{"q":3,"r":-1},{"q":4,"r":0},{"q":3,"r":1},{"q":4,"r":-1},{"q":5,"r":0},{"q":4,"r":1},{"q":5,"r":-1},{"q":6,"r":0},{"q":5,"r":1},{"q":6,"r":-1},{"q":7,"r":0},{"q":6,"r":1},{"q":7,"r":-1},{"q":6,"r":-2},{"q":7,"r":-2},{"q":5,"r":-2},{"q":6,"r":-3},{"q":7,"r":-3},{"q":5,"r":-3},{"q":6,"r":-4},{"q":7,"r":-4},{"q":5,"r":-4},{"q":6,"r":-5},{"q":7,"r":-5},{"q":5,"r":-5},{"q":6,"r":-6},{"q":7,"r":-6},{"q":5,"r":-6},{"q":6,"r":-7},{"q":7,"r":-7},{"q":4,"r":-5},{"q":4,"r":-6},{"q":5,"r":-7},{"q":3,"r":-5},{"q":3,"r":-6},{"q":4,"r":-7},{"q":2,"r":-5},{"q":2,"r":-6},{"q":3,"r":-7},{"q":1,"r":-5},{"q":1,"r":-6},{"q":2,"r":-7},{"q":0,"r":-5},{"q":0,"r":-6},{"q":1,"r":-7},{"q":-1,"r":-5},{"q":-1,"r":-6},{"q":0,"r":-7},{"q":0,"r":-4},{"q":-1,"r":-4},{"q":1,"r":-4},{"q":0,"r":-3},{"q":-1,"r":-3},{"q":1,"r":-3},{"q":0,"r":-2},{"q":-1,"r":-2},{"q":1,"r":-2},{"q":-1,"r":-1},{"q":-1,"r":2},{"q":-2,"r":2},{"q":-2,"r":1},{"q":-2,"r":3},{"q":-3,"r":3},{"q":-3,"r":2},{"q":-3,"r":4},{"q":-4,"r":4},{"q":-4,"r":3},{"q":-4,"r":5},{"q":-5,"r":5},{"q":-5,"r":4},{"q":-5,"r":6},{"q":-6,"r":6},{"q":-6,"r":5},{"q":-6,"r":7},{"q":-7,"r":7},{"q":-7,"r":6},{"q":-7,"r":5},{"q":-6,"r":4},{"q":-7,"r":4},{"q":-6,"r":3},{"q":-5,"r":3},{"q":-7,"r":3},{"q":-6,"r":2},{"q":-5,"r":2},{"q":-7,"r":2},{"q":-6,"r":1},{"q":-5,"r":1},{"q":-7,"r":1},{"q":-6,"r":0},{"q":-5,"r":0},{"q":-7,"r":0},{"q":-6,"r":-1},{"q":-5,"r":-1},{"q":-4,"r":0},{"q":-4,"r":-1},{"q":-3,"r":0},{"q":-4,"r":1},{"q":-3,"r":-1},{"q":-2,"r":0},{"q":-3,"r":1},{"q":-2,"r":-1}],"checkpoints":[{"q":6,"r":-3},{"q":0,"r":-5},{"q":-6,"r":4},{"q":-5,"r":0}],"finish":{"q":0,"r":0},"start":{"q":0,"r":0,"facing":0},"description":"Same-level central crossing. Visit four checkpoints in order to complete both lobes.","routeLength":27},"city":{"name":"City Scramble","format":"unordered","road":[{"q":-7,"r":-7},{"q":-7,"r":-6},{"q":-7,"r":-5},{"q":-7,"r":-4},{"q":-7,"r":-3},{"q":-7,"r":-2},{"q":-7,"r":-1},{"q":-7,"r":0},{"q":-7,"r":1},{"q":-7,"r":2},{"q":-7,"r":3},{"q":-7,"r":4},{"q":-7,"r":5},{"q":-7,"r":6},{"q":-7,"r":7},{"q":-6,"r":-7},{"q":-6,"r":-6},{"q":-6,"r":-5},{"q":-6,"r":-4},{"q":-6,"r":-3},{"q":-6,"r":-2},{"q":-6,"r":-1},{"q":-6,"r":0},{"q":-6,"r":1},{"q":-6,"r":2},{"q":-6,"r":3},{"q":-6,"r":4},{"q":-6,"r":5},{"q":-6,"r":6},{"q":-6,"r":7},{"q":-5,"r":-7},{"q":-5,"r":-6},{"q":-5,"r":-5},{"q":-5,"r":-4},{"q":-5,"r":-3},{"q":-5,"r":-2},{"q":-5,"r":-1},{"q":-5,"r":0},{"q":-5,"r":1},{"q":-5,"r":2},{"q":-5,"r":3},{"q":-5,"r":4},{"q":-5,"r":5},{"q":-5,"r":6},{"q":-5,"r":7},{"q":-4,"r":-7},{"q":-4,"r":-6},{"q":-4,"r":-5},{"q":-4,"r":-1},{"q":-4,"r":0},{"q":-4,"r":1},{"q":-4,"r":5},{"q":-4,"r":6},{"q":-4,"r":7},{"q":-3,"r":-7},{"q":-3,"r":-6},{"q":-3,"r":-5},{"q":-3,"r":-1},{"q":-3,"r":0},{"q":-3,"r":1},{"q":-3,"r":5},{"q":-3,"r":6},{"q":-3,"r":7},{"q":-2,"r":-7},{"q":-2,"r":-6},{"q":-2,"r":-5},{"q":-2,"r":-1},{"q":-2,"r":0},{"q":-2,"r":1},{"q":-2,"r":5},{"q":-2,"r":6},{"q":-2,"r":7},{"q":-1,"r":-7},{"q":-1,"r":-6},{"q":-1,"r":-5},{"q":-1,"r":-4},{"q":-1,"r":-3},{"q":-1,"r":-2},{"q":-1,"r":-1},{"q":-1,"r":0},{"q":-1,"r":1},{"q":-1,"r":2},{"q":-1,"r":3},{"q":-1,"r":4},{"q":-1,"r":5},{"q":-1,"r":6},{"q":-1,"r":7},{"q":0,"r":-7},{"q":0,"r":-6},{"q":0,"r":-5},{"q":0,"r":-4},{"q":0,"r":-3},{"q":0,"r":-2},{"q":0,"r":-1},{"q":0,"r":0},{"q":0,"r":1},{"q":0,"r":2},{"q":0,"r":3},{"q":0,"r":4},{"q":0,"r":5},{"q":0,"r":6},{"q":0,"r":7},{"q":1,"r":-7},{"q":1,"r":-6},{"q":1,"r":-5},{"q":1,"r":-4},{"q":1,"r":-3},{"q":1,"r":-2},{"q":1,"r":-1},{"q":1,"r":0},{"q":1,"r":1},{"q":1,"r":2},{"q":1,"r":3},{"q":1,"r":4},{"q":1,"r":5},{"q":1,"r":6},{"q":1,"r":7},{"q":2,"r":-7},{"q":2,"r":-6},{"q":2,"r":-5},{"q":2,"r":-1},{"q":2,"r":0},{"q":2,"r":1},{"q":2,"r":5},{"q":2,"r":6},{"q":2,"r":7},{"q":3,"r":-7},{"q":3,"r":-6},{"q":3,"r":-5},{"q":3,"r":-1},{"q":3,"r":0},{"q":3,"r":1},{"q":3,"r":5},{"q":3,"r":6},{"q":3,"r":7},{"q":4,"r":-7},{"q":4,"r":-6},{"q":4,"r":-5},{"q":4,"r":-1},{"q":4,"r":0},{"q":4,"r":1},{"q":4,"r":5},{"q":4,"r":6},{"q":4,"r":7},{"q":5,"r":-7},{"q":5,"r":-6},{"q":5,"r":-5},{"q":5,"r":-4},{"q":5,"r":-3},{"q":5,"r":-2},{"q":5,"r":-1},{"q":5,"r":0},{"q":5,"r":1},{"q":5,"r":2},{"q":5,"r":3},{"q":5,"r":4},{"q":5,"r":5},{"q":5,"r":6},{"q":5,"r":7},{"q":6,"r":-7},{"q":6,"r":-6},{"q":6,"r":-5},{"q":6,"r":-4},{"q":6,"r":-3},{"q":6,"r":-2},{"q":6,"r":-1},{"q":6,"r":0},{"q":6,"r":1},{"q":6,"r":2},{"q":6,"r":3},{"q":6,"r":4},{"q":6,"r":5},{"q":6,"r":6},{"q":6,"r":7},{"q":7,"r":-7},{"q":7,"r":-6},{"q":7,"r":-5},{"q":7,"r":-4},{"q":7,"r":-3},{"q":7,"r":-2},{"q":7,"r":-1},{"q":7,"r":0},{"q":7,"r":1},{"q":7,"r":2},{"q":7,"r":3},{"q":7,"r":4},{"q":7,"r":5},{"q":7,"r":6},{"q":7,"r":7}],"checkpoints":[{"q":6,"r":-6},{"q":6,"r":6},{"q":-6,"r":6}],"finish":{"q":-6,"r":-6},"start":{"q":-6,"r":-6,"facing":0},"description":"Collect all three checkpoints in any order, then return to the finish. One route per race.","routeLength":46},"rally":{"name":"Switchback Rally","format":"point-to-point","road":[{"q":-12,"r":0},{"q":-11,"r":0},{"q":-12,"r":1},{"q":-13,"r":1},{"q":-13,"r":0},{"q":-12,"r":-1},{"q":-11,"r":-1},{"q":-10,"r":0},{"q":-11,"r":1},{"q":-10,"r":-1},{"q":-9,"r":0},{"q":-10,"r":1},{"q":-9,"r":-1},{"q":-8,"r":0},{"q":-9,"r":1},{"q":-8,"r":-1},{"q":-7,"r":0},{"q":-8,"r":1},{"q":-7,"r":-1},{"q":-6,"r":0},{"q":-7,"r":1},{"q":-6,"r":-1},{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":-8,"r":-2},{"q":-7,"r":-3},{"q":-6,"r":-3},{"q":-8,"r":-3},{"q":-7,"r":-4},{"q":-6,"r":-4},{"q":-8,"r":-4},{"q":-7,"r":-5},{"q":-6,"r":-5},{"q":-5,"r":-4},{"q":-5,"r":-5},{"q":-4,"r":-4},{"q":-5,"r":-3},{"q":-4,"r":-5},{"q":-3,"r":-4},{"q":-4,"r":-3},{"q":-3,"r":-5},{"q":-2,"r":-4},{"q":-3,"r":-3},{"q":-2,"r":-5},{"q":-1,"r":-4},{"q":-2,"r":-3},{"q":-1,"r":-5},{"q":-1,"r":-3},{"q":-2,"r":-2},{"q":-3,"r":-2},{"q":-1,"r":-2},{"q":-2,"r":-1},{"q":-3,"r":-1},{"q":-1,"r":-1},{"q":-2,"r":0},{"q":-3,"r":0},{"q":-1,"r":0},{"q":-2,"r":1},{"q":-3,"r":1},{"q":0,"r":0},{"q":-1,"r":1},{"q":0,"r":-1},{"q":1,"r":0},{"q":0,"r":1},{"q":1,"r":-1},{"q":2,"r":0},{"q":1,"r":1},{"q":2,"r":-1},{"q":3,"r":0},{"q":2,"r":1},{"q":3,"r":-1},{"q":4,"r":0},{"q":3,"r":1},{"q":4,"r":-1},{"q":3,"r":-2},{"q":4,"r":-2},{"q":2,"r":-2},{"q":3,"r":-3},{"q":4,"r":-3},{"q":2,"r":-3},{"q":3,"r":-4},{"q":4,"r":-4},{"q":2,"r":-4},{"q":3,"r":-5},{"q":4,"r":-5},{"q":2,"r":-5},{"q":3,"r":-6},{"q":4,"r":-6},{"q":5,"r":-5},{"q":5,"r":-6},{"q":6,"r":-5},{"q":5,"r":-4},{"q":6,"r":-6},{"q":7,"r":-5},{"q":6,"r":-4},{"q":7,"r":-6},{"q":8,"r":-5},{"q":7,"r":-4},{"q":8,"r":-6},{"q":9,"r":-5},{"q":8,"r":-4},{"q":9,"r":-6},{"q":9,"r":-4},{"q":8,"r":-3},{"q":7,"r":-3},{"q":9,"r":-3},{"q":8,"r":-2},{"q":7,"r":-2},{"q":9,"r":-2},{"q":8,"r":-1},{"q":7,"r":-1},{"q":9,"r":-1},{"q":8,"r":0},{"q":7,"r":0},{"q":10,"r":-1},{"q":9,"r":0},{"q":10,"r":-2},{"q":11,"r":-1},{"q":10,"r":0},{"q":11,"r":-2},{"q":12,"r":-1},{"q":11,"r":0},{"q":12,"r":-2},{"q":13,"r":-1},{"q":12,"r":0},{"q":13,"r":-2}],"checkpoints":[{"q":-7,"r":-3},{"q":-2,"r":-1},{"q":3,"r":-4},{"q":8,"r":-2}],"finish":{"q":12,"r":-1},"start":{"q":-12,"r":0,"facing":0},"description":"Four ordered checkpoints and one finish. No lap refresh during a stage.","routeLength":28}};
+const COURSE_DEFS={"axiom":{"name":"The Clockwork Exchange","format":"circuit","road":[{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-6,"r":-3},{"q":-7,"r":-3},{"q":-7,"r":-4},{"q":-6,"r":-5},{"q":-5,"r":-5},{"q":-4,"r":-4},{"q":-5,"r":-3},{"q":-4,"r":-5},{"q":-3,"r":-4},{"q":-4,"r":-3},{"q":-3,"r":-5},{"q":-2,"r":-4},{"q":-3,"r":-3},{"q":-2,"r":-5},{"q":-1,"r":-4},{"q":-1,"r":-5},{"q":0,"r":-4},{"q":0,"r":-5},{"q":1,"r":-4},{"q":0,"r":-3},{"q":1,"r":-5},{"q":2,"r":-4},{"q":1,"r":-3},{"q":2,"r":-5},{"q":3,"r":-4},{"q":2,"r":-3},{"q":3,"r":-5},{"q":4,"r":-5},{"q":3,"r":-6},{"q":4,"r":-6},{"q":5,"r":-6},{"q":4,"r":-7},{"q":5,"r":-7},{"q":6,"r":-6},{"q":5,"r":-5},{"q":6,"r":-7},{"q":7,"r":-6},{"q":6,"r":-5},{"q":7,"r":-7},{"q":8,"r":-6},{"q":7,"r":-5},{"q":8,"r":-7},{"q":9,"r":-6},{"q":8,"r":-5},{"q":9,"r":-7},{"q":10,"r":-6},{"q":9,"r":-5},{"q":10,"r":-7},{"q":11,"r":-6},{"q":10,"r":-5},{"q":11,"r":-7},{"q":11,"r":-5},{"q":10,"r":-4},{"q":9,"r":-4},{"q":11,"r":-4},{"q":10,"r":-3},{"q":9,"r":-3},{"q":11,"r":-3},{"q":10,"r":-2},{"q":9,"r":-2},{"q":11,"r":-2},{"q":10,"r":-1},{"q":9,"r":-1},{"q":8,"r":-1},{"q":8,"r":-2},{"q":7,"r":-1},{"q":7,"r":-2},{"q":8,"r":-3},{"q":6,"r":-1},{"q":6,"r":-2},{"q":5,"r":-1},{"q":5,"r":-2},{"q":4,"r":-1},{"q":4,"r":-2},{"q":3,"r":-1},{"q":3,"r":-2},{"q":2,"r":-1},{"q":2,"r":-2},{"q":3,"r":0},{"q":2,"r":0},{"q":4,"r":0},{"q":3,"r":1},{"q":2,"r":1},{"q":4,"r":1},{"q":3,"r":2},{"q":2,"r":2},{"q":5,"r":1},{"q":4,"r":2},{"q":6,"r":1},{"q":5,"r":2},{"q":7,"r":1},{"q":6,"r":2},{"q":7,"r":2},{"q":6,"r":3},{"q":5,"r":3},{"q":7,"r":3},{"q":6,"r":4},{"q":5,"r":4},{"q":7,"r":4},{"q":6,"r":5},{"q":5,"r":5},{"q":4,"r":5},{"q":4,"r":4},{"q":3,"r":5},{"q":3,"r":4},{"q":4,"r":3},{"q":2,"r":5},{"q":2,"r":4},{"q":3,"r":3},{"q":1,"r":5},{"q":1,"r":4},{"q":0,"r":5},{"q":0,"r":4},{"q":-1,"r":5},{"q":-1,"r":4},{"q":0,"r":3},{"q":-2,"r":5},{"q":-2,"r":4},{"q":-1,"r":3},{"q":-3,"r":5},{"q":-3,"r":4},{"q":-2,"r":3},{"q":-3,"r":6},{"q":-4,"r":6},{"q":-4,"r":5},{"q":-4,"r":7},{"q":-5,"r":7},{"q":-5,"r":6},{"q":-6,"r":7},{"q":-6,"r":6},{"q":-5,"r":5},{"q":-7,"r":7},{"q":-7,"r":6},{"q":-6,"r":5},{"q":-8,"r":7},{"q":-8,"r":6},{"q":-7,"r":5},{"q":-9,"r":7},{"q":-9,"r":6},{"q":-8,"r":5},{"q":-10,"r":7},{"q":-10,"r":6},{"q":-9,"r":5},{"q":-11,"r":7},{"q":-11,"r":6},{"q":-10,"r":5},{"q":-11,"r":5},{"q":-10,"r":4},{"q":-9,"r":4},{"q":-11,"r":4},{"q":-10,"r":3},{"q":-9,"r":3},{"q":-11,"r":3},{"q":-10,"r":2},{"q":-9,"r":2},{"q":-11,"r":2},{"q":-10,"r":1},{"q":-9,"r":1},{"q":-8,"r":2},{"q":-8,"r":1},{"q":-7,"r":2},{"q":-8,"r":3},{"q":-7,"r":1},{"q":-6,"r":2},{"q":-6,"r":1},{"q":-5,"r":2},{"q":-5,"r":1},{"q":-4,"r":2},{"q":-4,"r":1},{"q":-3,"r":2},{"q":-3,"r":1},{"q":-2,"r":2},{"q":-2,"r":1},{"q":-3,"r":0},{"q":-2,"r":0},{"q":-4,"r":0},{"q":-3,"r":-1},{"q":-2,"r":-1},{"q":-4,"r":-1},{"q":-3,"r":-2},{"q":-2,"r":-2},{"q":-5,"r":-1},{"q":-4,"r":-2},{"q":-6,"r":-1},{"q":-5,"r":-2},{"q":-7,"r":-1},{"q":-6,"r":-2},{"q":-7,"r":-2}],"checkpoints":[{"q":9,"r":-5},{"q":3,"r":0},{"q":-9,"r":5},{"q":-3,"r":0}],"finish":{"q":-5,"r":-4},"start":{"q":-5,"r":-4,"facing":0},"grid":[[-4,-4],[-4,-5],[-5,-3],[-5,-5],[-6,-4],[-6,-3],[-6,-5],[-7,-3]],"pads":[{"q":0,"r":-4},{"q":2,"r":-4},{"q":3,"r":-5},{"q":5,"r":-5},{"q":7,"r":-5},{"q":8,"r":-3},{"q":7,"r":-2},{"q":5,"r":-2},{"q":4,"r":-2},{"q":2,"r":-1},{"q":5,"r":1},{"q":3,"r":2},{"q":3,"r":3},{"q":0,"r":4},{"q":-2,"r":4},{"q":-3,"r":5},{"q":-5,"r":5},{"q":-7,"r":5},{"q":-8,"r":3},{"q":-7,"r":2},{"q":-5,"r":2},{"q":-4,"r":2},{"q":-2,"r":1},{"q":-5,"r":-1},{"q":-3,"r":-2},{"q":-3,"r":-3}],"description":"Follow gates 1–4 to F. Hold your gear on a Pad to Cool 2. Regulator lets you Cool 1 more on any Hold.","routeLength":45},"mire":{"name":"The Crawdad 500","format":"circuit","road":[{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-6,"r":-3},{"q":-7,"r":-3},{"q":-7,"r":-4},{"q":-6,"r":-5},{"q":-5,"r":-5},{"q":-4,"r":-4},{"q":-5,"r":-3},{"q":-4,"r":-5},{"q":-3,"r":-4},{"q":-4,"r":-3},{"q":-3,"r":-5},{"q":-2,"r":-4},{"q":-3,"r":-3},{"q":-2,"r":-5},{"q":-1,"r":-4},{"q":-2,"r":-3},{"q":-1,"r":-5},{"q":0,"r":-4},{"q":-1,"r":-3},{"q":0,"r":-5},{"q":1,"r":-4},{"q":0,"r":-3},{"q":1,"r":-5},{"q":2,"r":-4},{"q":1,"r":-3},{"q":2,"r":-5},{"q":3,"r":-4},{"q":2,"r":-3},{"q":3,"r":-5},{"q":4,"r":-4},{"q":3,"r":-3},{"q":4,"r":-5},{"q":5,"r":-4},{"q":4,"r":-3},{"q":5,"r":-5},{"q":6,"r":-4},{"q":5,"r":-3},{"q":6,"r":-5},{"q":7,"r":-4},{"q":6,"r":-3},{"q":7,"r":-5},{"q":8,"r":-4},{"q":7,"r":-3},{"q":8,"r":-5},{"q":9,"r":-4},{"q":8,"r":-3},{"q":9,"r":-5},{"q":10,"r":-4},{"q":9,"r":-3},{"q":10,"r":-5},{"q":10,"r":-3},{"q":9,"r":-2},{"q":8,"r":-2},{"q":10,"r":-2},{"q":9,"r":-1},{"q":8,"r":-1},{"q":10,"r":-1},{"q":9,"r":0},{"q":8,"r":0},{"q":10,"r":0},{"q":9,"r":1},{"q":8,"r":1},{"q":8,"r":2},{"q":7,"r":2},{"q":7,"r":1},{"q":7,"r":3},{"q":6,"r":3},{"q":6,"r":2},{"q":6,"r":4},{"q":5,"r":4},{"q":5,"r":3},{"q":5,"r":5},{"q":4,"r":5},{"q":4,"r":4},{"q":4,"r":6},{"q":3,"r":6},{"q":3,"r":5},{"q":3,"r":7},{"q":2,"r":7},{"q":2,"r":6},{"q":1,"r":7},{"q":1,"r":6},{"q":2,"r":5},{"q":0,"r":7},{"q":0,"r":6},{"q":1,"r":5},{"q":0,"r":5},{"q":1,"r":4},{"q":2,"r":4},{"q":0,"r":4},{"q":1,"r":3},{"q":2,"r":3},{"q":0,"r":3},{"q":1,"r":2},{"q":2,"r":2},{"q":0,"r":2},{"q":1,"r":1},{"q":2,"r":1},{"q":0,"r":1},{"q":1,"r":0},{"q":2,"r":0},{"q":0,"r":0},{"q":1,"r":-1},{"q":2,"r":-1},{"q":-1,"r":1},{"q":-1,"r":0},{"q":0,"r":-1},{"q":-2,"r":1},{"q":-2,"r":0},{"q":-1,"r":-1},{"q":-3,"r":1},{"q":-3,"r":0},{"q":-2,"r":-1},{"q":-4,"r":1},{"q":-4,"r":0},{"q":-3,"r":-1},{"q":-3,"r":2},{"q":-4,"r":2},{"q":-2,"r":2},{"q":-3,"r":3},{"q":-4,"r":3},{"q":-2,"r":3},{"q":-3,"r":4},{"q":-4,"r":4},{"q":-2,"r":4},{"q":-3,"r":5},{"q":-4,"r":5},{"q":-2,"r":5},{"q":-3,"r":6},{"q":-4,"r":6},{"q":-2,"r":6},{"q":-3,"r":7},{"q":-4,"r":7},{"q":-5,"r":7},{"q":-5,"r":6},{"q":-6,"r":7},{"q":-6,"r":6},{"q":-5,"r":5},{"q":-7,"r":7},{"q":-7,"r":6},{"q":-6,"r":5},{"q":-8,"r":7},{"q":-8,"r":6},{"q":-7,"r":5},{"q":-9,"r":7},{"q":-9,"r":6},{"q":-8,"r":5},{"q":-10,"r":7},{"q":-10,"r":6},{"q":-9,"r":5},{"q":-11,"r":7},{"q":-11,"r":6},{"q":-10,"r":5},{"q":-11,"r":5},{"q":-10,"r":4},{"q":-9,"r":4},{"q":-11,"r":4},{"q":-10,"r":3},{"q":-9,"r":3},{"q":-11,"r":3},{"q":-10,"r":2},{"q":-9,"r":2},{"q":-11,"r":2},{"q":-10,"r":1},{"q":-9,"r":1},{"q":-8,"r":1},{"q":-9,"r":0},{"q":-8,"r":0},{"q":-7,"r":0},{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":-6,"r":-1},{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":-8,"r":-2},{"q":-8,"r":-3},{"q":7,"r":0},{"q":6,"r":1},{"q":5,"r":2},{"q":4,"r":3},{"q":3,"r":4},{"q":-5,"r":2},{"q":-6,"r":3},{"q":-7,"r":4}],"checkpoints":[{"q":9,"r":-4},{"q":2,"r":6},{"q":-2,"r":0},{"q":-10,"r":4}],"finish":{"q":-5,"r":-4},"start":{"q":-5,"r":-4,"facing":0},"grid":[[-4,-4],[-4,-5],[-5,-3],[-5,-5],[-6,-4],[-6,-3],[-6,-5],[-7,-3]],"bog":[{"q":0,"r":-4},{"q":2,"r":-4},{"q":3,"r":-4},{"q":4,"r":-3},{"q":5,"r":-3},{"q":8,"r":-2},{"q":7,"r":0},{"q":6,"r":1},{"q":5,"r":2},{"q":4,"r":3},{"q":3,"r":4},{"q":0,"r":3},{"q":0,"r":2},{"q":-1,"r":1},{"q":-4,"r":1},{"q":-5,"r":2},{"q":-6,"r":3},{"q":-7,"r":4},{"q":-9,"r":2},{"q":-8,"r":1},{"q":-6,"r":-1}],"description":"Follow gates 1–4 to F. Enter Bog to lose any remaining bonus moves this step. Paddle ignores Bog.","routeLength":45},"veil":{"name":"The Long Vigil","format":"circuit","road":[{"q":-6,"r":-3},{"q":-5,"r":-3},{"q":-6,"r":-2},{"q":-7,"r":-2},{"q":-7,"r":-3},{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-4,"r":-3},{"q":-5,"r":-2},{"q":-4,"r":-4},{"q":-3,"r":-3},{"q":-4,"r":-2},{"q":-3,"r":-4},{"q":-2,"r":-3},{"q":-3,"r":-2},{"q":-2,"r":-4},{"q":-1,"r":-3},{"q":-2,"r":-2},{"q":-1,"r":-4},{"q":0,"r":-3},{"q":-1,"r":-2},{"q":0,"r":-4},{"q":1,"r":-3},{"q":0,"r":-2},{"q":1,"r":-4},{"q":2,"r":-3},{"q":1,"r":-2},{"q":2,"r":-4},{"q":3,"r":-3},{"q":2,"r":-2},{"q":3,"r":-4},{"q":4,"r":-3},{"q":3,"r":-2},{"q":4,"r":-4},{"q":5,"r":-3},{"q":4,"r":-2},{"q":5,"r":-4},{"q":6,"r":-3},{"q":5,"r":-2},{"q":6,"r":-4},{"q":7,"r":-3},{"q":6,"r":-2},{"q":7,"r":-4},{"q":8,"r":-3},{"q":7,"r":-2},{"q":8,"r":-4},{"q":9,"r":-3},{"q":8,"r":-2},{"q":9,"r":-4},{"q":9,"r":-2},{"q":8,"r":-1},{"q":7,"r":-1},{"q":9,"r":-1},{"q":8,"r":0},{"q":7,"r":0},{"q":9,"r":0},{"q":8,"r":1},{"q":7,"r":1},{"q":9,"r":1},{"q":8,"r":2},{"q":7,"r":2},{"q":9,"r":2},{"q":8,"r":3},{"q":7,"r":3},{"q":7,"r":4},{"q":6,"r":4},{"q":6,"r":3},{"q":6,"r":5},{"q":5,"r":5},{"q":5,"r":4},{"q":5,"r":6},{"q":4,"r":6},{"q":4,"r":5},{"q":4,"r":7},{"q":3,"r":7},{"q":3,"r":6},{"q":2,"r":7},{"q":2,"r":6},{"q":3,"r":5},{"q":1,"r":7},{"q":1,"r":6},{"q":2,"r":5},{"q":0,"r":7},{"q":0,"r":6},{"q":1,"r":5},{"q":-1,"r":7},{"q":-1,"r":6},{"q":0,"r":5},{"q":-1,"r":5},{"q":0,"r":4},{"q":1,"r":4},{"q":-1,"r":4},{"q":0,"r":3},{"q":1,"r":3},{"q":-1,"r":3},{"q":0,"r":2},{"q":1,"r":2},{"q":-1,"r":2},{"q":0,"r":1},{"q":1,"r":1},{"q":-1,"r":1},{"q":0,"r":0},{"q":1,"r":0},{"q":-1,"r":0},{"q":0,"r":-1},{"q":1,"r":-1},{"q":-1,"r":-1},{"q":1,"r":-5},{"q":2,"r":-5},{"q":3,"r":-5},{"q":2,"r":-6},{"q":3,"r":-6},{"q":4,"r":-6},{"q":3,"r":-7},{"q":4,"r":-7},{"q":5,"r":-6},{"q":4,"r":-5},{"q":5,"r":-7},{"q":6,"r":-6},{"q":5,"r":-5},{"q":6,"r":-7},{"q":7,"r":-6},{"q":6,"r":-5},{"q":7,"r":-7},{"q":8,"r":-6},{"q":7,"r":-5},{"q":8,"r":-7},{"q":9,"r":-6},{"q":8,"r":-5},{"q":9,"r":-7},{"q":9,"r":-5},{"q":6,"r":-1},{"q":5,"r":-1},{"q":5,"r":0},{"q":4,"r":0},{"q":4,"r":-1},{"q":4,"r":1},{"q":3,"r":1},{"q":3,"r":0},{"q":3,"r":2},{"q":2,"r":2},{"q":2,"r":1},{"q":2,"r":3},{"q":-2,"r":6},{"q":-2,"r":5},{"q":-2,"r":7},{"q":-3,"r":7},{"q":-3,"r":6},{"q":-4,"r":7},{"q":-4,"r":6},{"q":-3,"r":5},{"q":-5,"r":7},{"q":-5,"r":6},{"q":-4,"r":5},{"q":-6,"r":7},{"q":-6,"r":6},{"q":-5,"r":5},{"q":-7,"r":7},{"q":-7,"r":6},{"q":-6,"r":5},{"q":-8,"r":7},{"q":-8,"r":6},{"q":-7,"r":5},{"q":-9,"r":7},{"q":-9,"r":6},{"q":-8,"r":5},{"q":-10,"r":7},{"q":-10,"r":6},{"q":-9,"r":5},{"q":-11,"r":7},{"q":-11,"r":6},{"q":-10,"r":5},{"q":-11,"r":5},{"q":-10,"r":4},{"q":-9,"r":4},{"q":-11,"r":4},{"q":-10,"r":3},{"q":-9,"r":3},{"q":-11,"r":3},{"q":-10,"r":2},{"q":-9,"r":2},{"q":-11,"r":2},{"q":-10,"r":1},{"q":-9,"r":1},{"q":-8,"r":1},{"q":-9,"r":0},{"q":-8,"r":0},{"q":-7,"r":0},{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":-6,"r":-1}],"checkpoints":[{"q":8,"r":0},{"q":2,"r":5},{"q":4,"r":-5},{"q":-7,"r":5}],"finish":{"q":-5,"r":-3},"start":{"q":-5,"r":-3,"facing":0},"grid":[[-4,-3],[-4,-4],[-5,-2],[-5,-4],[-6,-3],[-6,-2],[-6,-4],[-7,-2]],"mist":[{"q":-2,"r":-3},{"q":0,"r":-3},{"q":1,"r":-2},{"q":4,"r":-3},{"q":5,"r":-3},{"q":6,"r":-2},{"q":7,"r":-1},{"q":6,"r":3},{"q":4,"r":5},{"q":1,"r":4},{"q":0,"r":4},{"q":0,"r":3},{"q":0,"r":1},{"q":-1,"r":-2},{"q":2,"r":-5},{"q":6,"r":-4},{"q":5,"r":-1},{"q":3,"r":1},{"q":1,"r":3},{"q":-1,"r":5},{"q":-4,"r":5},{"q":-9,"r":3},{"q":-8,"r":1}],"description":"Follow gates 1–4 to F. A two-car Rub in Mist is harmless. Head-ons, pileups, edge swaps and shots still resolve normally.","routeLength":56},"laguna":{"name":"The Glasswater Cup","format":"circuit","road":[{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-6,"r":-3},{"q":-7,"r":-3},{"q":-7,"r":-4},{"q":-6,"r":-5},{"q":-5,"r":-5},{"q":-4,"r":-4},{"q":-5,"r":-3},{"q":-4,"r":-5},{"q":-3,"r":-4},{"q":-4,"r":-3},{"q":-3,"r":-5},{"q":-2,"r":-4},{"q":-3,"r":-3},{"q":-2,"r":-5},{"q":-1,"r":-4},{"q":-2,"r":-3},{"q":-1,"r":-5},{"q":0,"r":-4},{"q":-1,"r":-3},{"q":0,"r":-5},{"q":1,"r":-4},{"q":0,"r":-3},{"q":1,"r":-5},{"q":1,"r":-3},{"q":0,"r":-2},{"q":-1,"r":-2},{"q":1,"r":-2},{"q":0,"r":-1},{"q":-1,"r":-1},{"q":1,"r":-1},{"q":0,"r":0},{"q":-1,"r":0},{"q":2,"r":-1},{"q":1,"r":0},{"q":2,"r":-2},{"q":3,"r":-1},{"q":2,"r":0},{"q":3,"r":-2},{"q":4,"r":-1},{"q":3,"r":0},{"q":4,"r":-2},{"q":5,"r":-1},{"q":4,"r":0},{"q":5,"r":-2},{"q":6,"r":-2},{"q":5,"r":-3},{"q":6,"r":-3},{"q":7,"r":-3},{"q":6,"r":-4},{"q":7,"r":-4},{"q":8,"r":-4},{"q":7,"r":-5},{"q":8,"r":-5},{"q":9,"r":-5},{"q":8,"r":-6},{"q":9,"r":-6},{"q":10,"r":-6},{"q":9,"r":-7},{"q":10,"r":-7},{"q":11,"r":-6},{"q":10,"r":-5},{"q":11,"r":-7},{"q":12,"r":-6},{"q":11,"r":-5},{"q":12,"r":-7},{"q":12,"r":-5},{"q":11,"r":-4},{"q":10,"r":-4},{"q":12,"r":-4},{"q":11,"r":-3},{"q":10,"r":-3},{"q":11,"r":-2},{"q":10,"r":-2},{"q":10,"r":-1},{"q":9,"r":-1},{"q":9,"r":-2},{"q":9,"r":0},{"q":8,"r":0},{"q":8,"r":-1},{"q":8,"r":1},{"q":7,"r":1},{"q":7,"r":0},{"q":7,"r":2},{"q":6,"r":2},{"q":6,"r":1},{"q":6,"r":3},{"q":5,"r":3},{"q":5,"r":2},{"q":4,"r":3},{"q":4,"r":2},{"q":5,"r":1},{"q":3,"r":3},{"q":3,"r":2},{"q":4,"r":1},{"q":2,"r":3},{"q":2,"r":2},{"q":3,"r":1},{"q":3,"r":4},{"q":2,"r":4},{"q":4,"r":4},{"q":3,"r":5},{"q":2,"r":5},{"q":4,"r":5},{"q":3,"r":6},{"q":2,"r":6},{"q":4,"r":6},{"q":3,"r":7},{"q":2,"r":7},{"q":1,"r":7},{"q":1,"r":6},{"q":0,"r":7},{"q":0,"r":6},{"q":1,"r":5},{"q":-1,"r":7},{"q":-1,"r":6},{"q":0,"r":5},{"q":-2,"r":7},{"q":-2,"r":6},{"q":-1,"r":5},{"q":-3,"r":7},{"q":-3,"r":6},{"q":-2,"r":5},{"q":-4,"r":7},{"q":-4,"r":6},{"q":-3,"r":5},{"q":-5,"r":7},{"q":-5,"r":6},{"q":-4,"r":5},{"q":-5,"r":5},{"q":-4,"r":4},{"q":-3,"r":4},{"q":-5,"r":4},{"q":-4,"r":3},{"q":-3,"r":3},{"q":-5,"r":3},{"q":-4,"r":2},{"q":-3,"r":2},{"q":-5,"r":2},{"q":-4,"r":1},{"q":-3,"r":1},{"q":-6,"r":3},{"q":-6,"r":2},{"q":-5,"r":1},{"q":-7,"r":3},{"q":-7,"r":2},{"q":-6,"r":1},{"q":-8,"r":3},{"q":-8,"r":2},{"q":-7,"r":1},{"q":-8,"r":4},{"q":-9,"r":4},{"q":-9,"r":3},{"q":-9,"r":5},{"q":-10,"r":5},{"q":-10,"r":4},{"q":-10,"r":6},{"q":-11,"r":6},{"q":-11,"r":5},{"q":-11,"r":7},{"q":-12,"r":7},{"q":-12,"r":6},{"q":-13,"r":7},{"q":-13,"r":6},{"q":-12,"r":5},{"q":-12,"r":4},{"q":-11,"r":4},{"q":-11,"r":3},{"q":-10,"r":3},{"q":-11,"r":2},{"q":-10,"r":2},{"q":-9,"r":2},{"q":-10,"r":1},{"q":-9,"r":1},{"q":-8,"r":1},{"q":-9,"r":0},{"q":-8,"r":0},{"q":-7,"r":0},{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":-6,"r":-1},{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":-8,"r":-2},{"q":-8,"r":-3},{"q":2,"r":-4},{"q":3,"r":-4},{"q":4,"r":-4},{"q":5,"r":-4},{"q":2,"r":-5},{"q":3,"r":-5},{"q":4,"r":-5},{"q":5,"r":-5},{"q":6,"r":-5},{"q":7,"r":-1},{"q":6,"r":-1},{"q":1,"r":3},{"q":0,"r":3},{"q":-1,"r":3},{"q":-2,"r":3}],"checkpoints":[{"q":10,"r":-5},{"q":5,"r":2},{"q":-4,"r":3},{"q":-11,"r":5}],"finish":{"q":-5,"r":-4},"start":{"q":-5,"r":-4,"facing":0},"grid":[[-4,-4],[-4,-5],[-5,-3],[-5,-5],[-6,-4],[-6,-3],[-6,-5],[-7,-3]],"waves":[{"q":0,"r":-4},{"q":-1,"r":-5},{"q":2,"r":-4},{"q":1,"r":-2},{"q":3,"r":-1},{"q":5,"r":-5},{"q":8,"r":-4},{"q":10,"r":-3},{"q":8,"r":-1},{"q":7,"r":1},{"q":3,"r":4},{"q":1,"r":3},{"q":1,"r":5},{"q":0,"r":6},{"q":-4,"r":5},{"q":-5,"r":2},{"q":-7,"r":3},{"q":-8,"r":4},{"q":-9,"r":1},{"q":-7,"r":0},{"q":-6,"r":-2}],"description":"Follow gates 1–4 to F. Start on a wave and Pass on Forward to Surf an extra hex. Carve lets Left and Right Surf too.","routeLength":43},"marrow":{"name":"The Hunger Loop","format":"circuit","road":[{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":-7,"r":-1},{"q":-8,"r":-1},{"q":-8,"r":-2},{"q":-7,"r":-3},{"q":-6,"r":-3},{"q":-5,"r":-3},{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-4,"r":-4},{"q":-5,"r":-5},{"q":-4,"r":-5},{"q":-3,"r":-5},{"q":-4,"r":-6},{"q":-3,"r":-6},{"q":-2,"r":-5},{"q":-3,"r":-4},{"q":-2,"r":-6},{"q":-1,"r":-5},{"q":-2,"r":-4},{"q":-1,"r":-6},{"q":0,"r":-5},{"q":-1,"r":-4},{"q":0,"r":-6},{"q":1,"r":-5},{"q":0,"r":-4},{"q":1,"r":-6},{"q":2,"r":-5},{"q":1,"r":-4},{"q":2,"r":-6},{"q":2,"r":-4},{"q":1,"r":-3},{"q":0,"r":-3},{"q":2,"r":-3},{"q":1,"r":-2},{"q":0,"r":-2},{"q":2,"r":-2},{"q":1,"r":-1},{"q":0,"r":-1},{"q":3,"r":-2},{"q":2,"r":-1},{"q":3,"r":-3},{"q":4,"r":-2},{"q":3,"r":-1},{"q":4,"r":-3},{"q":5,"r":-2},{"q":4,"r":-1},{"q":5,"r":-3},{"q":6,"r":-3},{"q":5,"r":-4},{"q":6,"r":-4},{"q":7,"r":-4},{"q":6,"r":-5},{"q":7,"r":-5},{"q":8,"r":-5},{"q":7,"r":-6},{"q":8,"r":-6},{"q":9,"r":-6},{"q":8,"r":-7},{"q":9,"r":-7},{"q":10,"r":-6},{"q":9,"r":-5},{"q":10,"r":-7},{"q":11,"r":-6},{"q":10,"r":-5},{"q":11,"r":-7},{"q":11,"r":-5},{"q":10,"r":-4},{"q":9,"r":-4},{"q":11,"r":-4},{"q":10,"r":-3},{"q":9,"r":-3},{"q":11,"r":-3},{"q":10,"r":-2},{"q":9,"r":-2},{"q":11,"r":-2},{"q":10,"r":-1},{"q":9,"r":-1},{"q":9,"r":0},{"q":8,"r":0},{"q":8,"r":-1},{"q":8,"r":1},{"q":7,"r":1},{"q":7,"r":0},{"q":7,"r":2},{"q":6,"r":2},{"q":6,"r":1},{"q":6,"r":3},{"q":5,"r":3},{"q":5,"r":2},{"q":4,"r":3},{"q":4,"r":2},{"q":5,"r":1},{"q":3,"r":3},{"q":3,"r":2},{"q":4,"r":1},{"q":4,"r":4},{"q":3,"r":4},{"q":5,"r":4},{"q":4,"r":5},{"q":3,"r":5},{"q":5,"r":5},{"q":4,"r":6},{"q":3,"r":6},{"q":5,"r":6},{"q":4,"r":7},{"q":3,"r":7},{"q":2,"r":7},{"q":2,"r":6},{"q":1,"r":7},{"q":1,"r":6},{"q":2,"r":5},{"q":0,"r":7},{"q":0,"r":6},{"q":1,"r":5},{"q":-1,"r":7},{"q":-1,"r":6},{"q":0,"r":5},{"q":-2,"r":7},{"q":-2,"r":6},{"q":-1,"r":5},{"q":-3,"r":7},{"q":-3,"r":6},{"q":-2,"r":5},{"q":-3,"r":5},{"q":-2,"r":4},{"q":-1,"r":4},{"q":-3,"r":4},{"q":-2,"r":3},{"q":-1,"r":3},{"q":-3,"r":3},{"q":-2,"r":2},{"q":-1,"r":2},{"q":-4,"r":4},{"q":-4,"r":3},{"q":-3,"r":2},{"q":-5,"r":4},{"q":-5,"r":3},{"q":-4,"r":2},{"q":-6,"r":4},{"q":-6,"r":3},{"q":-5,"r":2},{"q":-7,"r":4},{"q":-7,"r":3},{"q":-6,"r":2},{"q":-7,"r":5},{"q":-8,"r":5},{"q":-8,"r":4},{"q":-8,"r":6},{"q":-9,"r":6},{"q":-9,"r":5},{"q":-9,"r":7},{"q":-10,"r":7},{"q":-10,"r":6},{"q":-11,"r":7},{"q":-11,"r":6},{"q":-10,"r":5},{"q":-12,"r":7},{"q":-12,"r":6},{"q":-11,"r":5},{"q":-12,"r":5},{"q":-11,"r":4},{"q":-10,"r":4},{"q":-12,"r":4},{"q":-11,"r":3},{"q":-10,"r":3},{"q":-11,"r":2},{"q":-10,"r":2},{"q":-9,"r":2},{"q":-10,"r":1},{"q":-9,"r":1},{"q":-8,"r":1},{"q":-9,"r":0},{"q":-8,"r":0},{"q":-7,"r":0},{"q":-6,"r":-1},{"q":-4,"r":-3},{"q":-3,"r":-3},{"q":-2,"r":-3},{"q":-1,"r":-3},{"q":-2,"r":-2},{"q":-1,"r":-2},{"q":6,"r":-2},{"q":7,"r":-2},{"q":8,"r":-2},{"q":2,"r":3},{"q":1,"r":3},{"q":0,"r":3},{"q":-8,"r":3},{"q":-9,"r":3},{"q":-9,"r":4}],"checkpoints":[{"q":4,"r":-2},{"q":7,"r":2},{"q":-3,"r":4},{"q":-9,"r":4}],"finish":{"q":-5,"r":-3},"start":{"q":-5,"r":-3,"facing":0},"grid":[[-4,-3],[-4,-4],[-4,-5],[-5,-4],[-6,-3],[-6,-2],[-5,-5],[-6,-4]],"maws":[{"q":0,"r":-3},{"q":6,"r":-2},{"q":1,"r":3},{"q":-7,"r":3}],"description":"Follow gates 1–4 to F. Enter a Maw to lose 1 hull and clear all heat. The outer roads are safe.","routeLength":38},"aurum":{"name":"The Circus of Suns","format":"circuit","road":[{"q":-3,"r":-6},{"q":-2,"r":-6},{"q":-1,"r":-6},{"q":0,"r":-6},{"q":1,"r":-6},{"q":2,"r":-6},{"q":3,"r":-6},{"q":4,"r":-6},{"q":5,"r":-6},{"q":6,"r":-6},{"q":7,"r":-6},{"q":8,"r":-6},{"q":9,"r":-6},{"q":-5,"r":-5},{"q":-4,"r":-5},{"q":-3,"r":-5},{"q":-2,"r":-5},{"q":-1,"r":-5},{"q":0,"r":-5},{"q":1,"r":-5},{"q":2,"r":-5},{"q":3,"r":-5},{"q":4,"r":-5},{"q":5,"r":-5},{"q":6,"r":-5},{"q":7,"r":-5},{"q":8,"r":-5},{"q":9,"r":-5},{"q":10,"r":-5},{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-4,"r":-4},{"q":-3,"r":-4},{"q":-2,"r":-4},{"q":-1,"r":-4},{"q":0,"r":-4},{"q":1,"r":-4},{"q":2,"r":-4},{"q":3,"r":-4},{"q":4,"r":-4},{"q":5,"r":-4},{"q":6,"r":-4},{"q":7,"r":-4},{"q":8,"r":-4},{"q":9,"r":-4},{"q":10,"r":-4},{"q":-7,"r":-3},{"q":-6,"r":-3},{"q":-5,"r":-3},{"q":-4,"r":-3},{"q":-3,"r":-3},{"q":-2,"r":-3},{"q":-1,"r":-3},{"q":0,"r":-3},{"q":1,"r":-3},{"q":2,"r":-3},{"q":3,"r":-3},{"q":4,"r":-3},{"q":5,"r":-3},{"q":6,"r":-3},{"q":7,"r":-3},{"q":8,"r":-3},{"q":9,"r":-3},{"q":10,"r":-3},{"q":-8,"r":-2},{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":8,"r":-2},{"q":9,"r":-2},{"q":10,"r":-2},{"q":-9,"r":-1},{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":8,"r":-1},{"q":9,"r":-1},{"q":10,"r":-1},{"q":-10,"r":0},{"q":-9,"r":0},{"q":-8,"r":0},{"q":-7,"r":0},{"q":7,"r":0},{"q":8,"r":0},{"q":9,"r":0},{"q":10,"r":0},{"q":-10,"r":1},{"q":-9,"r":1},{"q":-8,"r":1},{"q":7,"r":1},{"q":8,"r":1},{"q":9,"r":1},{"q":-10,"r":2},{"q":-9,"r":2},{"q":-8,"r":2},{"q":6,"r":2},{"q":7,"r":2},{"q":8,"r":2},{"q":-10,"r":3},{"q":-9,"r":3},{"q":-8,"r":3},{"q":-7,"r":3},{"q":-6,"r":3},{"q":-5,"r":3},{"q":-4,"r":3},{"q":-3,"r":3},{"q":-2,"r":3},{"q":-1,"r":3},{"q":0,"r":3},{"q":1,"r":3},{"q":2,"r":3},{"q":3,"r":3},{"q":4,"r":3},{"q":5,"r":3},{"q":6,"r":3},{"q":7,"r":3},{"q":-10,"r":4},{"q":-9,"r":4},{"q":-8,"r":4},{"q":-7,"r":4},{"q":-6,"r":4},{"q":-5,"r":4},{"q":-4,"r":4},{"q":-3,"r":4},{"q":-2,"r":4},{"q":-1,"r":4},{"q":0,"r":4},{"q":1,"r":4},{"q":2,"r":4},{"q":3,"r":4},{"q":4,"r":4},{"q":5,"r":4},{"q":6,"r":4},{"q":-10,"r":5},{"q":-9,"r":5},{"q":-8,"r":5},{"q":-7,"r":5},{"q":-6,"r":5},{"q":-5,"r":5},{"q":-4,"r":5},{"q":-3,"r":5},{"q":-2,"r":5},{"q":-1,"r":5},{"q":0,"r":5},{"q":1,"r":5},{"q":2,"r":5},{"q":3,"r":5},{"q":4,"r":5},{"q":5,"r":5},{"q":-9,"r":6},{"q":-8,"r":6},{"q":-7,"r":6},{"q":-6,"r":6},{"q":-5,"r":6},{"q":-4,"r":6},{"q":-3,"r":6},{"q":-2,"r":6},{"q":-1,"r":6},{"q":0,"r":6},{"q":1,"r":6},{"q":2,"r":6},{"q":3,"r":6}],"checkpoints":[{"q":6,"r":-4},{"q":8,"r":0},{"q":0,"r":4},{"q":-8,"r":0}],"finish":{"q":-3,"r":-4},"start":{"q":-3,"r":-4,"facing":0},"grid":[[-2,-4],[-2,-5],[-3,-3],[-3,-5],[-4,-4],[-4,-3],[-4,-5],[-3,-6]],"cheers":[{"q":-1,"r":-4},{"q":1,"r":-5},{"q":2,"r":-5},{"q":3,"r":-4},{"q":4,"r":-3},{"q":8,"r":-4},{"q":8,"r":-2},{"q":6,"r":2},{"q":4,"r":3},{"q":2,"r":4},{"q":-2,"r":4},{"q":-3,"r":3},{"q":-4,"r":5},{"q":-5,"r":4},{"q":-6,"r":3},{"q":-8,"r":3},{"q":-9,"r":2},{"q":-6,"r":-2},{"q":-7,"r":-2}],"description":"Follow gates 1–4 to F. Land on a laurel beside another surviving racer to earn Free Up and Cool 1.","routeLength":38},"riviera":{"name":"The Bellavista Trophy","format":"circuit","road":[{"q":-6,"r":-5},{"q":-5,"r":-5},{"q":-6,"r":-4},{"q":-7,"r":-4},{"q":-7,"r":-5},{"q":-6,"r":-6},{"q":-5,"r":-6},{"q":-4,"r":-5},{"q":-5,"r":-4},{"q":-4,"r":-6},{"q":-3,"r":-5},{"q":-4,"r":-4},{"q":-3,"r":-6},{"q":-2,"r":-5},{"q":-3,"r":-4},{"q":-2,"r":-6},{"q":-1,"r":-5},{"q":-2,"r":-4},{"q":-1,"r":-6},{"q":0,"r":-5},{"q":-1,"r":-4},{"q":0,"r":-6},{"q":1,"r":-5},{"q":0,"r":-4},{"q":1,"r":-6},{"q":2,"r":-5},{"q":1,"r":-4},{"q":2,"r":-6},{"q":3,"r":-5},{"q":2,"r":-4},{"q":3,"r":-6},{"q":4,"r":-5},{"q":3,"r":-4},{"q":4,"r":-6},{"q":5,"r":-5},{"q":4,"r":-4},{"q":5,"r":-6},{"q":6,"r":-5},{"q":5,"r":-4},{"q":6,"r":-6},{"q":7,"r":-5},{"q":6,"r":-4},{"q":7,"r":-6},{"q":8,"r":-5},{"q":7,"r":-4},{"q":8,"r":-6},{"q":9,"r":-5},{"q":8,"r":-4},{"q":9,"r":-6},{"q":10,"r":-5},{"q":9,"r":-4},{"q":10,"r":-6},{"q":11,"r":-5},{"q":10,"r":-4},{"q":11,"r":-6},{"q":11,"r":-4},{"q":10,"r":-3},{"q":9,"r":-3},{"q":11,"r":-3},{"q":10,"r":-2},{"q":9,"r":-2},{"q":11,"r":-2},{"q":10,"r":-1},{"q":9,"r":-1},{"q":8,"r":-1},{"q":7,"r":-1},{"q":8,"r":-2},{"q":6,"r":-1},{"q":7,"r":-2},{"q":5,"r":-1},{"q":6,"r":-2},{"q":4,"r":-1},{"q":5,"r":-2},{"q":3,"r":0},{"q":3,"r":-1},{"q":4,"r":-2},{"q":2,"r":0},{"q":2,"r":-1},{"q":3,"r":-2},{"q":1,"r":0},{"q":1,"r":-1},{"q":2,"r":-2},{"q":1,"r":1},{"q":0,"r":1},{"q":0,"r":0},{"q":2,"r":1},{"q":1,"r":2},{"q":0,"r":2},{"q":2,"r":2},{"q":1,"r":3},{"q":0,"r":3},{"q":3,"r":2},{"q":2,"r":3},{"q":3,"r":1},{"q":4,"r":2},{"q":3,"r":3},{"q":4,"r":1},{"q":5,"r":2},{"q":4,"r":3},{"q":5,"r":1},{"q":6,"r":2},{"q":5,"r":3},{"q":6,"r":1},{"q":7,"r":2},{"q":6,"r":3},{"q":7,"r":1},{"q":8,"r":2},{"q":7,"r":3},{"q":8,"r":1},{"q":8,"r":3},{"q":7,"r":4},{"q":6,"r":4},{"q":6,"r":5},{"q":5,"r":5},{"q":5,"r":4},{"q":5,"r":6},{"q":4,"r":6},{"q":4,"r":5},{"q":4,"r":7},{"q":3,"r":7},{"q":3,"r":6},{"q":2,"r":7},{"q":2,"r":6},{"q":3,"r":5},{"q":1,"r":7},{"q":1,"r":6},{"q":2,"r":5},{"q":0,"r":7},{"q":0,"r":6},{"q":1,"r":5},{"q":-1,"r":7},{"q":-1,"r":6},{"q":0,"r":5},{"q":-2,"r":7},{"q":-2,"r":6},{"q":-1,"r":5},{"q":-3,"r":7},{"q":-3,"r":6},{"q":-2,"r":5},{"q":-4,"r":7},{"q":-4,"r":6},{"q":-3,"r":5},{"q":-5,"r":7},{"q":-5,"r":6},{"q":-4,"r":5},{"q":-6,"r":7},{"q":-6,"r":6},{"q":-5,"r":5},{"q":-7,"r":7},{"q":-7,"r":6},{"q":-6,"r":5},{"q":-8,"r":7},{"q":-8,"r":6},{"q":-7,"r":5},{"q":-9,"r":7},{"q":-9,"r":6},{"q":-8,"r":5},{"q":-10,"r":7},{"q":-10,"r":6},{"q":-9,"r":5},{"q":-11,"r":7},{"q":-11,"r":6},{"q":-10,"r":5},{"q":-11,"r":5},{"q":-10,"r":4},{"q":-9,"r":4},{"q":-11,"r":4},{"q":-10,"r":3},{"q":-9,"r":3},{"q":-11,"r":3},{"q":-10,"r":2},{"q":-9,"r":2},{"q":-11,"r":2},{"q":-10,"r":1},{"q":-9,"r":1},{"q":-8,"r":1},{"q":-9,"r":0},{"q":-8,"r":0},{"q":-7,"r":0},{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":-6,"r":-1},{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":-5,"r":-2},{"q":-6,"r":-3},{"q":-5,"r":-3},{"q":-7,"r":-3},{"q":-7,"r":4},{"q":-7,"r":3},{"q":-7,"r":2},{"q":-7,"r":1}],"checkpoints":[{"q":9,"r":-4},{"q":1,"r":0},{"q":6,"r":3},{"q":-8,"r":5}],"finish":{"q":-5,"r":-5},"start":{"q":-5,"r":-5,"facing":0},"grid":[[-4,-5],[-4,-6],[-5,-4],[-5,-6],[-6,-5],[-6,-4],[-6,-6],[-7,-4]],"hairpins":[{"q":0,"r":-5},{"q":7,"r":-4},{"q":8,"r":-2},{"q":7,"r":-2},{"q":3,"r":-1},{"q":3,"r":0},{"q":2,"r":1},{"q":3,"r":1},{"q":5,"r":2},{"q":3,"r":5},{"q":-6,"r":5},{"q":-7,"r":3},{"q":-7,"r":2},{"q":-9,"r":4},{"q":-6,"r":-1},{"q":-5,"r":-3}],"description":"Follow gates 1–4 to F. Enter a scarlet Hairpin in gear 4 or 5 and finish the stack, then take Forced Down at cleanup. Heel-toe exempts gear 4.","routeLength":51},"nexus":{"name":"The Foldway","format":"circuit","road":[{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-6,"r":-3},{"q":-7,"r":-3},{"q":-7,"r":-4},{"q":-6,"r":-5},{"q":-5,"r":-5},{"q":-4,"r":-4},{"q":-5,"r":-3},{"q":-4,"r":-5},{"q":-3,"r":-4},{"q":-4,"r":-3},{"q":-3,"r":-5},{"q":-2,"r":-4},{"q":-3,"r":-3},{"q":-2,"r":-5},{"q":-1,"r":-4},{"q":-2,"r":-3},{"q":-1,"r":-5},{"q":0,"r":-4},{"q":-1,"r":-3},{"q":0,"r":-5},{"q":1,"r":-4},{"q":0,"r":-3},{"q":1,"r":-5},{"q":2,"r":-4},{"q":1,"r":-3},{"q":2,"r":-5},{"q":3,"r":-4},{"q":2,"r":-3},{"q":3,"r":-5},{"q":4,"r":-4},{"q":3,"r":-3},{"q":4,"r":-5},{"q":5,"r":-4},{"q":4,"r":-3},{"q":5,"r":-5},{"q":6,"r":-4},{"q":5,"r":-3},{"q":6,"r":-5},{"q":7,"r":-4},{"q":6,"r":-3},{"q":7,"r":-5},{"q":8,"r":-4},{"q":7,"r":-3},{"q":8,"r":-5},{"q":9,"r":-4},{"q":8,"r":-3},{"q":9,"r":-5},{"q":10,"r":-4},{"q":9,"r":-3},{"q":10,"r":-5},{"q":10,"r":-3},{"q":9,"r":-2},{"q":8,"r":-2},{"q":10,"r":-2},{"q":9,"r":-1},{"q":8,"r":-1},{"q":10,"r":-1},{"q":9,"r":0},{"q":8,"r":0},{"q":10,"r":0},{"q":9,"r":1},{"q":8,"r":1},{"q":8,"r":2},{"q":7,"r":2},{"q":7,"r":1},{"q":7,"r":3},{"q":6,"r":3},{"q":6,"r":2},{"q":6,"r":4},{"q":5,"r":4},{"q":5,"r":3},{"q":4,"r":4},{"q":4,"r":3},{"q":5,"r":2},{"q":3,"r":4},{"q":3,"r":3},{"q":4,"r":2},{"q":4,"r":5},{"q":3,"r":5},{"q":5,"r":5},{"q":4,"r":6},{"q":3,"r":6},{"q":5,"r":6},{"q":4,"r":7},{"q":3,"r":7},{"q":2,"r":7},{"q":2,"r":6},{"q":1,"r":7},{"q":1,"r":6},{"q":2,"r":5},{"q":0,"r":7},{"q":0,"r":6},{"q":1,"r":5},{"q":-1,"r":7},{"q":-1,"r":6},{"q":0,"r":5},{"q":-2,"r":7},{"q":-2,"r":6},{"q":-1,"r":5},{"q":-2,"r":5},{"q":-1,"r":4},{"q":0,"r":4},{"q":-2,"r":4},{"q":-1,"r":3},{"q":0,"r":3},{"q":-2,"r":3},{"q":-1,"r":2},{"q":0,"r":2},{"q":-2,"r":2},{"q":-1,"r":1},{"q":0,"r":1},{"q":-3,"r":3},{"q":-3,"r":2},{"q":-2,"r":1},{"q":-4,"r":3},{"q":-4,"r":2},{"q":-3,"r":1},{"q":-5,"r":3},{"q":-5,"r":2},{"q":-4,"r":1},{"q":-6,"r":3},{"q":-6,"r":2},{"q":-5,"r":1},{"q":-6,"r":4},{"q":-7,"r":4},{"q":-7,"r":3},{"q":-7,"r":5},{"q":-8,"r":5},{"q":-8,"r":4},{"q":-8,"r":6},{"q":-9,"r":6},{"q":-9,"r":5},{"q":-9,"r":7},{"q":-10,"r":7},{"q":-10,"r":6},{"q":-11,"r":7},{"q":-11,"r":6},{"q":-10,"r":5},{"q":-12,"r":7},{"q":-12,"r":6},{"q":-11,"r":5},{"q":-12,"r":5},{"q":-11,"r":4},{"q":-10,"r":4},{"q":-12,"r":4},{"q":-11,"r":3},{"q":-10,"r":3},{"q":-9,"r":3},{"q":-10,"r":2},{"q":-9,"r":2},{"q":-8,"r":2},{"q":-9,"r":1},{"q":-8,"r":1},{"q":-7,"r":1},{"q":-8,"r":0},{"q":-7,"r":0},{"q":-9,"r":0},{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":-9,"r":-1},{"q":-8,"r":-2},{"q":-7,"r":-2},{"q":-9,"r":-2},{"q":-8,"r":-3}],"checkpoints":[{"q":8,"r":-4},{"q":3,"r":6},{"q":-7,"r":4},{"q":-8,"r":0}],"finish":{"q":-6,"r":-4},"start":{"q":-5,"r":-4,"facing":0},"grid":[[-5,-4],[-4,-5],[-5,-3],[-4,-3],[-5,-5],[-6,-3],[-6,-5],[-7,-3]],"portals":[{"q":-1,"r":-4,"exit":{"q":5,"r":-4}},{"q":9,"r":-1,"exit":{"q":5,"r":3}},{"q":0,"r":6,"exit":{"q":-4,"r":2}}],"outlets":[{"q":5,"r":-4},{"q":5,"r":3},{"q":-4,"r":2}],"description":"Enter a purple IN to land on its matching turquoise OUT with the same heading. Follow gates 1–4 to F.","routeLength":30,"groundLength":45},"wyrm":{"name":"The Dragon’s Toll","format":"circuit","road":[{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-6,"r":-3},{"q":-7,"r":-3},{"q":-7,"r":-4},{"q":-6,"r":-5},{"q":-5,"r":-5},{"q":-4,"r":-4},{"q":-5,"r":-3},{"q":-4,"r":-5},{"q":-3,"r":-4},{"q":-4,"r":-3},{"q":-3,"r":-5},{"q":-2,"r":-4},{"q":-3,"r":-3},{"q":-2,"r":-5},{"q":-1,"r":-4},{"q":-2,"r":-3},{"q":-1,"r":-5},{"q":0,"r":-4},{"q":-1,"r":-3},{"q":0,"r":-5},{"q":0,"r":-3},{"q":-1,"r":-2},{"q":-2,"r":-2},{"q":0,"r":-2},{"q":-1,"r":-1},{"q":-2,"r":-1},{"q":0,"r":-1},{"q":-1,"r":0},{"q":-2,"r":0},{"q":1,"r":-1},{"q":0,"r":0},{"q":1,"r":-2},{"q":2,"r":-1},{"q":1,"r":0},{"q":2,"r":-2},{"q":3,"r":-1},{"q":2,"r":0},{"q":3,"r":-2},{"q":2,"r":-3},{"q":3,"r":-3},{"q":1,"r":-3},{"q":2,"r":-4},{"q":3,"r":-4},{"q":1,"r":-4},{"q":2,"r":-5},{"q":3,"r":-5},{"q":4,"r":-5},{"q":3,"r":-6},{"q":4,"r":-6},{"q":5,"r":-6},{"q":4,"r":-7},{"q":5,"r":-7},{"q":6,"r":-6},{"q":5,"r":-5},{"q":6,"r":-7},{"q":7,"r":-6},{"q":6,"r":-5},{"q":7,"r":-7},{"q":8,"r":-6},{"q":7,"r":-5},{"q":8,"r":-7},{"q":9,"r":-6},{"q":8,"r":-5},{"q":9,"r":-7},{"q":10,"r":-6},{"q":9,"r":-5},{"q":10,"r":-7},{"q":11,"r":-6},{"q":10,"r":-5},{"q":11,"r":-7},{"q":11,"r":-5},{"q":10,"r":-4},{"q":9,"r":-4},{"q":11,"r":-4},{"q":10,"r":-3},{"q":9,"r":-3},{"q":11,"r":-3},{"q":10,"r":-2},{"q":9,"r":-2},{"q":9,"r":-1},{"q":8,"r":-1},{"q":8,"r":-2},{"q":8,"r":0},{"q":7,"r":0},{"q":7,"r":-1},{"q":7,"r":1},{"q":6,"r":1},{"q":6,"r":0},{"q":8,"r":1},{"q":7,"r":2},{"q":6,"r":2},{"q":8,"r":2},{"q":7,"r":3},{"q":6,"r":3},{"q":8,"r":3},{"q":7,"r":4},{"q":6,"r":4},{"q":6,"r":5},{"q":5,"r":5},{"q":5,"r":4},{"q":5,"r":6},{"q":4,"r":6},{"q":4,"r":5},{"q":4,"r":7},{"q":3,"r":7},{"q":3,"r":6},{"q":2,"r":7},{"q":2,"r":6},{"q":3,"r":5},{"q":1,"r":7},{"q":1,"r":6},{"q":2,"r":5},{"q":0,"r":7},{"q":0,"r":6},{"q":1,"r":5},{"q":0,"r":5},{"q":1,"r":4},{"q":2,"r":4},{"q":0,"r":4},{"q":1,"r":3},{"q":2,"r":3},{"q":0,"r":3},{"q":1,"r":2},{"q":2,"r":2},{"q":-1,"r":4},{"q":-1,"r":3},{"q":0,"r":2},{"q":-2,"r":4},{"q":-2,"r":3},{"q":-1,"r":2},{"q":-3,"r":4},{"q":-3,"r":3},{"q":-2,"r":2},{"q":-4,"r":4},{"q":-4,"r":3},{"q":-3,"r":2},{"q":-4,"r":5},{"q":-5,"r":5},{"q":-5,"r":4},{"q":-5,"r":6},{"q":-6,"r":6},{"q":-6,"r":5},{"q":-6,"r":7},{"q":-7,"r":7},{"q":-7,"r":6},{"q":-8,"r":7},{"q":-8,"r":6},{"q":-7,"r":5},{"q":-9,"r":7},{"q":-9,"r":6},{"q":-8,"r":5},{"q":-10,"r":7},{"q":-10,"r":6},{"q":-9,"r":5},{"q":-11,"r":7},{"q":-11,"r":6},{"q":-10,"r":5},{"q":-11,"r":5},{"q":-10,"r":4},{"q":-9,"r":4},{"q":-11,"r":4},{"q":-10,"r":3},{"q":-9,"r":3},{"q":-11,"r":3},{"q":-10,"r":2},{"q":-9,"r":2},{"q":-8,"r":2},{"q":-9,"r":1},{"q":-8,"r":1},{"q":-7,"r":1},{"q":-8,"r":0},{"q":-7,"r":0},{"q":-6,"r":0},{"q":-7,"r":-1},{"q":-6,"r":-1},{"q":-8,"r":-1},{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":-8,"r":-2},{"q":-8,"r":-3}],"checkpoints":[{"q":1,"r":-1},{"q":8,"r":-5},{"q":5,"r":5},{"q":-8,"r":5}],"finish":{"q":-5,"r":-4},"start":{"q":-5,"r":-4,"facing":0},"grid":[[-4,-4],[-4,-5],[-5,-3],[-5,-5],[-6,-4],[-6,-3],[-6,-5],[-7,-3]],"runes":[{"q":-2,"r":-4},{"q":-3,"r":-3},{"q":-1,"r":-3},{"q":2,"r":-3},{"q":3,"r":-4},{"q":5,"r":-5},{"q":8,"r":-2},{"q":7,"r":-1},{"q":6,"r":1},{"q":6,"r":3},{"q":3,"r":5},{"q":2,"r":4},{"q":0,"r":4},{"q":-2,"r":3},{"q":-4,"r":4},{"q":-6,"r":5},{"q":-9,"r":3},{"q":-7,"r":1},{"q":-7,"r":-1}],"description":"Follow gates 1–4 to F. Enter a Rune to ready a spent Swerve for a later step this cycle.","routeLength":48},"vesper":{"name":"The Mirror Mile","format":"circuit","road":[{"q":0,"r":-6},{"q":1,"r":-6},{"q":0,"r":-5},{"q":-1,"r":-5},{"q":-1,"r":-6},{"q":0,"r":-7},{"q":1,"r":-7},{"q":2,"r":-6},{"q":1,"r":-5},{"q":2,"r":-7},{"q":3,"r":-6},{"q":2,"r":-5},{"q":3,"r":-7},{"q":4,"r":-6},{"q":3,"r":-5},{"q":4,"r":-7},{"q":5,"r":-6},{"q":4,"r":-5},{"q":5,"r":-7},{"q":5,"r":-5},{"q":4,"r":-4},{"q":3,"r":-4},{"q":5,"r":-4},{"q":4,"r":-3},{"q":3,"r":-3},{"q":5,"r":-3},{"q":4,"r":-2},{"q":3,"r":-2},{"q":6,"r":-3},{"q":5,"r":-2},{"q":6,"r":-4},{"q":7,"r":-3},{"q":6,"r":-2},{"q":7,"r":-4},{"q":8,"r":-3},{"q":7,"r":-2},{"q":8,"r":-4},{"q":9,"r":-3},{"q":8,"r":-2},{"q":9,"r":-4},{"q":10,"r":-3},{"q":9,"r":-2},{"q":10,"r":-4},{"q":10,"r":-2},{"q":9,"r":-1},{"q":8,"r":-1},{"q":10,"r":-1},{"q":9,"r":0},{"q":8,"r":0},{"q":10,"r":0},{"q":9,"r":1},{"q":8,"r":1},{"q":8,"r":2},{"q":7,"r":2},{"q":7,"r":1},{"q":7,"r":3},{"q":6,"r":3},{"q":6,"r":2},{"q":6,"r":4},{"q":5,"r":4},{"q":5,"r":3},{"q":5,"r":5},{"q":4,"r":5},{"q":4,"r":4},{"q":4,"r":6},{"q":3,"r":6},{"q":3,"r":5},{"q":3,"r":7},{"q":2,"r":7},{"q":2,"r":6},{"q":1,"r":7},{"q":1,"r":6},{"q":2,"r":5},{"q":0,"r":7},{"q":0,"r":6},{"q":1,"r":5},{"q":-1,"r":7},{"q":-1,"r":6},{"q":0,"r":5},{"q":-2,"r":7},{"q":-2,"r":6},{"q":-1,"r":5},{"q":-3,"r":7},{"q":-3,"r":6},{"q":-2,"r":5},{"q":-4,"r":7},{"q":-4,"r":6},{"q":-3,"r":5},{"q":-5,"r":7},{"q":-5,"r":6},{"q":-4,"r":5},{"q":-5,"r":5},{"q":-4,"r":4},{"q":-3,"r":4},{"q":-5,"r":4},{"q":-4,"r":3},{"q":-3,"r":3},{"q":-5,"r":3},{"q":-4,"r":2},{"q":-3,"r":2},{"q":-6,"r":4},{"q":-6,"r":3},{"q":-5,"r":2},{"q":-7,"r":4},{"q":-7,"r":3},{"q":-6,"r":2},{"q":-8,"r":4},{"q":-8,"r":3},{"q":-7,"r":2},{"q":-9,"r":4},{"q":-9,"r":3},{"q":-8,"r":2},{"q":-10,"r":4},{"q":-10,"r":3},{"q":-9,"r":2},{"q":-10,"r":2},{"q":-9,"r":1},{"q":-8,"r":1},{"q":-10,"r":1},{"q":-9,"r":0},{"q":-8,"r":0},{"q":-10,"r":0},{"q":-9,"r":-1},{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":-8,"r":-2},{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":-7,"r":-3},{"q":-6,"r":-3},{"q":-5,"r":-3},{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-4,"r":-4},{"q":-5,"r":-5},{"q":-4,"r":-5},{"q":-3,"r":-5},{"q":-4,"r":-6},{"q":-3,"r":-6},{"q":-2,"r":-6},{"q":-3,"r":-7},{"q":-2,"r":-7},{"q":-2,"r":-5},{"q":-1,"r":-7},{"q":1,"r":-4},{"q":2,"r":-4},{"q":2,"r":-3},{"q":6,"r":-5},{"q":6,"r":-6},{"q":7,"r":-5},{"q":7,"r":0},{"q":6,"r":1},{"q":5,"r":2},{"q":4,"r":3},{"q":3,"r":4},{"q":-4,"r":-7},{"q":-1,"r":4},{"q":-2,"r":4},{"q":-2,"r":3},{"q":-6,"r":5},{"q":-6,"r":6},{"q":-7,"r":5},{"q":-7,"r":0},{"q":-6,"r":-1},{"q":-5,"r":-2},{"q":-4,"r":-3},{"q":-3,"r":-4},{"q":4,"r":7}],"checkpoints":[{"q":5,"r":-3},{"q":8,"r":1},{"q":-5,"r":3},{"q":-8,"r":-1}],"finish":{"q":-3,"r":-6},"start":{"q":-3,"r":-6,"facing":0},"grid":[[-2,-6],[-2,-7],[-3,-5],[-3,-7],[-4,-6],[-4,-5],[-4,-7],[-5,-5]],"ice":[{"q":0,"r":-6},{"q":1,"r":-6},{"q":1,"r":-5},{"q":2,"r":-5},{"q":3,"r":-5},{"q":2,"r":-4},{"q":3,"r":-4},{"q":3,"r":-3},{"q":4,"r":-4},{"q":6,"r":-5},{"q":7,"r":-3},{"q":7,"r":-2},{"q":8,"r":-2},{"q":8,"r":-1},{"q":6,"r":2},{"q":5,"r":3},{"q":4,"r":4},{"q":0,"r":6},{"q":-1,"r":6},{"q":-1,"r":5},{"q":-2,"r":5},{"q":-3,"r":5},{"q":-2,"r":4},{"q":-3,"r":4},{"q":-3,"r":3},{"q":-4,"r":4},{"q":-6,"r":5},{"q":-7,"r":3},{"q":-7,"r":2},{"q":-8,"r":2},{"q":-8,"r":1},{"q":-6,"r":-2},{"q":-5,"r":-3},{"q":-4,"r":-4}],"description":"Follow gates 1–4 to F. On ice, a turn moves straight first, then rotates at the landing. Studs turn normally.","routeLength":43,"groundLength":43},"bloom":{"name":"The Canopy Run","format":"circuit","road":[{"q":-6,"r":-5},{"q":-5,"r":-5},{"q":-6,"r":-4},{"q":-7,"r":-4},{"q":-7,"r":-5},{"q":-6,"r":-6},{"q":-5,"r":-6},{"q":-4,"r":-5},{"q":-5,"r":-4},{"q":-4,"r":-6},{"q":-3,"r":-5},{"q":-4,"r":-4},{"q":-3,"r":-6},{"q":-2,"r":-5},{"q":-3,"r":-4},{"q":-2,"r":-6},{"q":-1,"r":-5},{"q":-2,"r":-4},{"q":-1,"r":-6},{"q":0,"r":-5},{"q":-1,"r":-4},{"q":0,"r":-6},{"q":1,"r":-5},{"q":0,"r":-4},{"q":1,"r":-6},{"q":2,"r":-5},{"q":1,"r":-4},{"q":2,"r":-6},{"q":2,"r":-4},{"q":1,"r":-3},{"q":0,"r":-3},{"q":2,"r":-3},{"q":1,"r":-2},{"q":0,"r":-2},{"q":2,"r":-2},{"q":1,"r":-1},{"q":0,"r":-1},{"q":3,"r":-2},{"q":2,"r":-1},{"q":3,"r":-3},{"q":4,"r":-2},{"q":3,"r":-1},{"q":4,"r":-3},{"q":5,"r":-2},{"q":4,"r":-1},{"q":5,"r":-3},{"q":6,"r":-2},{"q":5,"r":-1},{"q":6,"r":-3},{"q":7,"r":-2},{"q":6,"r":-1},{"q":7,"r":-3},{"q":8,"r":-3},{"q":7,"r":-4},{"q":8,"r":-4},{"q":9,"r":-4},{"q":8,"r":-5},{"q":9,"r":-5},{"q":10,"r":-5},{"q":9,"r":-6},{"q":10,"r":-6},{"q":11,"r":-6},{"q":10,"r":-7},{"q":11,"r":-7},{"q":11,"r":-5},{"q":10,"r":-4},{"q":11,"r":-4},{"q":10,"r":-3},{"q":9,"r":-3},{"q":11,"r":-3},{"q":10,"r":-2},{"q":9,"r":-2},{"q":9,"r":-1},{"q":8,"r":-1},{"q":8,"r":-2},{"q":8,"r":0},{"q":7,"r":0},{"q":7,"r":-1},{"q":7,"r":1},{"q":6,"r":1},{"q":6,"r":0},{"q":6,"r":2},{"q":5,"r":2},{"q":5,"r":1},{"q":7,"r":2},{"q":6,"r":3},{"q":5,"r":3},{"q":7,"r":3},{"q":6,"r":4},{"q":5,"r":4},{"q":7,"r":4},{"q":6,"r":5},{"q":5,"r":5},{"q":7,"r":5},{"q":6,"r":6},{"q":5,"r":6},{"q":5,"r":7},{"q":4,"r":7},{"q":4,"r":6},{"q":3,"r":7},{"q":3,"r":6},{"q":4,"r":5},{"q":2,"r":7},{"q":2,"r":6},{"q":3,"r":5},{"q":1,"r":7},{"q":1,"r":6},{"q":2,"r":5},{"q":0,"r":7},{"q":0,"r":6},{"q":1,"r":5},{"q":-1,"r":7},{"q":-1,"r":6},{"q":0,"r":5},{"q":-1,"r":5},{"q":0,"r":4},{"q":1,"r":4},{"q":-1,"r":4},{"q":0,"r":3},{"q":1,"r":3},{"q":-1,"r":3},{"q":0,"r":2},{"q":1,"r":2},{"q":-2,"r":4},{"q":-2,"r":3},{"q":-1,"r":2},{"q":-3,"r":4},{"q":-3,"r":3},{"q":-2,"r":2},{"q":-4,"r":4},{"q":-4,"r":3},{"q":-3,"r":2},{"q":-5,"r":4},{"q":-5,"r":3},{"q":-4,"r":2},{"q":-5,"r":5},{"q":-6,"r":5},{"q":-6,"r":4},{"q":-6,"r":6},{"q":-7,"r":6},{"q":-7,"r":5},{"q":-7,"r":7},{"q":-8,"r":7},{"q":-8,"r":6},{"q":-9,"r":7},{"q":-9,"r":6},{"q":-8,"r":5},{"q":-10,"r":7},{"q":-10,"r":6},{"q":-9,"r":5},{"q":-11,"r":7},{"q":-11,"r":6},{"q":-10,"r":5},{"q":-11,"r":5},{"q":-10,"r":4},{"q":-9,"r":4},{"q":-11,"r":4},{"q":-10,"r":3},{"q":-9,"r":3},{"q":-11,"r":3},{"q":-10,"r":2},{"q":-9,"r":2},{"q":-11,"r":2},{"q":-10,"r":1},{"q":-9,"r":1},{"q":-8,"r":1},{"q":-9,"r":0},{"q":-8,"r":0},{"q":-7,"r":0},{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":-6,"r":-1},{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":-5,"r":-2},{"q":-6,"r":-3},{"q":-5,"r":-3},{"q":-7,"r":-3},{"q":3,"r":-5},{"q":4,"r":-5},{"q":4,"r":-4},{"q":-2,"r":6},{"q":-3,"r":6},{"q":-4,"r":6},{"q":-5,"r":6}],"checkpoints":[{"q":4,"r":-2},{"q":9,"r":-3},{"q":3,"r":6},{"q":-10,"r":4}],"finish":{"q":-5,"r":-5},"start":{"q":-5,"r":-5,"facing":0},"grid":[[-4,-5],[-4,-6],[-5,-4],[-5,-6],[-6,-5],[-6,-4],[-6,-6],[-7,-4]],"flowers":[{"q":-2,"r":-5},{"q":4,"r":-5},{"q":1,"r":-3},{"q":7,"r":-3},{"q":6,"r":1},{"q":5,"r":4},{"q":-1,"r":4},{"q":-5,"r":3},{"q":-7,"r":0},{"q":-6,"r":-3}],"description":"Take the flowering branches or cut through the middle. End a step on a flower you entered that step to collect Nectar. Follow gates 1–4 to F.","routeLength":46},"cinder":{"name":"The Breakyard","format":"circuit","road":[{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":-8,"r":0},{"q":-9,"r":0},{"q":-9,"r":-1},{"q":-8,"r":-2},{"q":-7,"r":-2},{"q":-6,"r":-1},{"q":-7,"r":0},{"q":-6,"r":-2},{"q":-5,"r":-1},{"q":-6,"r":0},{"q":-5,"r":-2},{"q":-4,"r":-1},{"q":-5,"r":0},{"q":-4,"r":-2},{"q":-3,"r":-1},{"q":-4,"r":0},{"q":-3,"r":-2},{"q":-2,"r":-1},{"q":-3,"r":0},{"q":-2,"r":-2},{"q":-1,"r":-1},{"q":-2,"r":0},{"q":-1,"r":-2},{"q":0,"r":-1},{"q":-1,"r":0},{"q":0,"r":-2},{"q":1,"r":-1},{"q":0,"r":0},{"q":1,"r":-2},{"q":2,"r":-1},{"q":1,"r":0},{"q":2,"r":-2},{"q":3,"r":-1},{"q":2,"r":0},{"q":3,"r":-2},{"q":4,"r":-1},{"q":3,"r":0},{"q":4,"r":-2},{"q":5,"r":-1},{"q":4,"r":0},{"q":5,"r":-2},{"q":6,"r":-1},{"q":5,"r":0},{"q":6,"r":-2},{"q":7,"r":-1},{"q":6,"r":0},{"q":7,"r":-2},{"q":8,"r":-1},{"q":7,"r":0},{"q":8,"r":-2},{"q":9,"r":-1},{"q":8,"r":0},{"q":9,"r":-2},{"q":9,"r":0},{"q":8,"r":1},{"q":7,"r":1},{"q":9,"r":1},{"q":8,"r":2},{"q":7,"r":2},{"q":9,"r":2},{"q":8,"r":3},{"q":7,"r":3},{"q":7,"r":4},{"q":6,"r":4},{"q":6,"r":3},{"q":6,"r":5},{"q":5,"r":5},{"q":5,"r":4},{"q":5,"r":6},{"q":4,"r":6},{"q":4,"r":5},{"q":4,"r":7},{"q":3,"r":7},{"q":3,"r":6},{"q":2,"r":7},{"q":2,"r":6},{"q":3,"r":5},{"q":1,"r":7},{"q":1,"r":6},{"q":2,"r":5},{"q":0,"r":7},{"q":0,"r":6},{"q":1,"r":5},{"q":-1,"r":7},{"q":-1,"r":6},{"q":0,"r":5},{"q":-2,"r":7},{"q":-2,"r":6},{"q":-1,"r":5},{"q":-3,"r":7},{"q":-3,"r":6},{"q":-2,"r":5},{"q":-4,"r":7},{"q":-4,"r":6},{"q":-3,"r":5},{"q":-5,"r":7},{"q":-5,"r":6},{"q":-4,"r":5},{"q":-6,"r":7},{"q":-6,"r":6},{"q":-5,"r":5},{"q":-7,"r":7},{"q":-7,"r":6},{"q":-6,"r":5},{"q":-5,"r":4},{"q":-4,"r":4},{"q":-3,"r":4},{"q":-4,"r":3},{"q":-3,"r":3},{"q":-2,"r":3},{"q":-3,"r":2},{"q":-2,"r":2},{"q":-1,"r":2},{"q":-2,"r":1},{"q":-1,"r":1},{"q":0,"r":1},{"q":2,"r":-3},{"q":3,"r":-3},{"q":4,"r":-3},{"q":3,"r":-4},{"q":4,"r":-4},{"q":5,"r":-4},{"q":4,"r":-5},{"q":5,"r":-5},{"q":6,"r":-5},{"q":5,"r":-6},{"q":6,"r":-6},{"q":7,"r":-6},{"q":6,"r":-7},{"q":7,"r":-7},{"q":4,"r":-6},{"q":5,"r":-7},{"q":3,"r":-5},{"q":3,"r":-6},{"q":4,"r":-7},{"q":2,"r":-5},{"q":2,"r":-6},{"q":3,"r":-7},{"q":1,"r":-5},{"q":1,"r":-6},{"q":2,"r":-7},{"q":0,"r":-5},{"q":0,"r":-6},{"q":1,"r":-7},{"q":-1,"r":-5},{"q":-1,"r":-6},{"q":0,"r":-7},{"q":-2,"r":-5},{"q":-2,"r":-6},{"q":-1,"r":-7},{"q":-3,"r":-5},{"q":-3,"r":-6},{"q":-2,"r":-7},{"q":-4,"r":-5},{"q":-4,"r":-6},{"q":-3,"r":-7},{"q":-4,"r":-4},{"q":-5,"r":-4},{"q":-5,"r":-5},{"q":-5,"r":-3},{"q":-6,"r":-3},{"q":-6,"r":-4},{"q":-7,"r":-3},{"q":4,"r":1},{"q":3,"r":2},{"q":2,"r":3},{"q":1,"r":4},{"q":6,"r":1},{"q":5,"r":2},{"q":4,"r":3},{"q":3,"r":4}],"checkpoints":[{"q":5,"r":-1},{"q":-3,"r":6},{"q":5,"r":-6},{"q":-3,"r":-6}],"finish":{"q":-7,"r":-1},"start":{"q":-7,"r":-1,"facing":0},"grid":[[-6,-1],[-6,-2],[-7,0],[-7,-2],[-8,-1],[-8,0],[-8,-2],[-9,0]],"exposed":[{"q":-4,"r":-1},{"q":-3,"r":-1},{"q":-2,"r":-1},{"q":0,"r":-1},{"q":2,"r":-1},{"q":3,"r":-1},{"q":-3,"r":0},{"q":-2,"r":0},{"q":-1,"r":0},{"q":2,"r":0},{"q":3,"r":0},{"q":4,"r":1},{"q":3,"r":2},{"q":2,"r":3},{"q":1,"r":4},{"q":-2,"r":2},{"q":3,"r":-3},{"q":4,"r":-4},{"q":2,"r":-5},{"q":1,"r":-5},{"q":0,"r":-5},{"q":-1,"r":-5}],"depots":[{"q":-1,"r":-2},{"q":6,"r":1},{"q":4,"r":3},{"q":7,"r":2},{"q":4,"r":5},{"q":-5,"r":4},{"q":-2,"r":1},{"q":2,"r":-3},{"q":0,"r":-7}],"description":"Cross the drag strip, take the cut or swing wide for ammunition, then race back through the crossing. Follow gates 1–4 to F.","routeLength":40},"brine":{"name":"The Saltworks","format":"circuit","road":[{"q":-6,"r":-3},{"q":-5,"r":-3},{"q":-6,"r":-2},{"q":-7,"r":-2},{"q":-7,"r":-3},{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-4,"r":-3},{"q":-5,"r":-2},{"q":-4,"r":-4},{"q":-3,"r":-3},{"q":-4,"r":-2},{"q":-3,"r":-4},{"q":-2,"r":-3},{"q":-3,"r":-2},{"q":-2,"r":-4},{"q":-1,"r":-3},{"q":-2,"r":-2},{"q":-1,"r":-4},{"q":0,"r":-3},{"q":-1,"r":-2},{"q":0,"r":-4},{"q":1,"r":-3},{"q":0,"r":-2},{"q":1,"r":-4},{"q":2,"r":-4},{"q":1,"r":-5},{"q":2,"r":-5},{"q":3,"r":-5},{"q":2,"r":-6},{"q":3,"r":-6},{"q":4,"r":-6},{"q":3,"r":-7},{"q":4,"r":-7},{"q":5,"r":-6},{"q":4,"r":-5},{"q":5,"r":-7},{"q":6,"r":-6},{"q":5,"r":-5},{"q":6,"r":-7},{"q":7,"r":-6},{"q":6,"r":-5},{"q":7,"r":-7},{"q":7,"r":-5},{"q":6,"r":-4},{"q":5,"r":-4},{"q":7,"r":-4},{"q":6,"r":-3},{"q":5,"r":-3},{"q":7,"r":-3},{"q":6,"r":-2},{"q":5,"r":-2},{"q":8,"r":-3},{"q":7,"r":-2},{"q":8,"r":-4},{"q":9,"r":-3},{"q":8,"r":-2},{"q":9,"r":-4},{"q":10,"r":-3},{"q":9,"r":-2},{"q":10,"r":-4},{"q":10,"r":-2},{"q":9,"r":-1},{"q":8,"r":-1},{"q":10,"r":-1},{"q":9,"r":0},{"q":8,"r":0},{"q":10,"r":0},{"q":9,"r":1},{"q":8,"r":1},{"q":8,"r":2},{"q":7,"r":2},{"q":7,"r":1},{"q":7,"r":3},{"q":6,"r":3},{"q":6,"r":2},{"q":5,"r":3},{"q":5,"r":2},{"q":6,"r":1},{"q":4,"r":3},{"q":4,"r":2},{"q":5,"r":1},{"q":3,"r":3},{"q":3,"r":2},{"q":4,"r":1},{"q":2,"r":3},{"q":2,"r":2},{"q":3,"r":1},{"q":1,"r":3},{"q":1,"r":2},{"q":2,"r":1},{"q":0,"r":3},{"q":0,"r":2},{"q":1,"r":1},{"q":0,"r":4},{"q":-1,"r":4},{"q":-1,"r":3},{"q":-1,"r":5},{"q":-2,"r":5},{"q":-2,"r":4},{"q":-2,"r":6},{"q":-3,"r":6},{"q":-3,"r":5},{"q":-4,"r":6},{"q":-4,"r":5},{"q":-3,"r":4},{"q":-5,"r":6},{"q":-5,"r":5},{"q":-4,"r":4},{"q":-6,"r":6},{"q":-6,"r":5},{"q":-5,"r":4},{"q":-7,"r":6},{"q":-7,"r":5},{"q":-6,"r":4},{"q":-7,"r":4},{"q":-6,"r":3},{"q":-5,"r":3},{"q":-7,"r":3},{"q":-6,"r":2},{"q":-5,"r":2},{"q":-7,"r":2},{"q":-6,"r":1},{"q":-5,"r":1},{"q":-8,"r":3},{"q":-8,"r":2},{"q":-7,"r":1},{"q":-9,"r":3},{"q":-9,"r":2},{"q":-8,"r":1},{"q":-10,"r":3},{"q":-10,"r":2},{"q":-9,"r":1},{"q":-10,"r":1},{"q":-9,"r":0},{"q":-8,"r":0},{"q":-10,"r":0},{"q":-9,"r":-1},{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":-8,"r":-2},{"q":2,"r":-3},{"q":3,"r":-3},{"q":4,"r":-3},{"q":-4,"r":2},{"q":-3,"r":2},{"q":-2,"r":2},{"q":-1,"r":2}],"rough":[{"q":2,"r":-3},{"q":3,"r":-3},{"q":4,"r":-3},{"q":-4,"r":2},{"q":-3,"r":2},{"q":-2,"r":2},{"q":-1,"r":2}],"checkpoints":[{"q":8,"r":-3},{"q":6,"r":2},{"q":-7,"r":2},{"q":-8,"r":-1}],"finish":{"q":-4,"r":-3},"start":{"q":-4,"r":-3,"facing":0},"grid":[[-3,-3],[-3,-4],[-3,-2],[-4,-2]],"description":"Follow gates 1–4 and return to F. Cross the two salt flats on Rough or take the longer paved roads around them.","routeLength":36},"aerie":{"name":"The Bell Run","format":"circuit","road":[{"q":-3,"r":-6},{"q":-2,"r":-6},{"q":-3,"r":-5},{"q":-4,"r":-5},{"q":-4,"r":-6},{"q":-3,"r":-7},{"q":-2,"r":-7},{"q":-1,"r":-6},{"q":-2,"r":-5},{"q":-1,"r":-7},{"q":0,"r":-6},{"q":-1,"r":-5},{"q":0,"r":-7},{"q":1,"r":-6},{"q":0,"r":-5},{"q":1,"r":-7},{"q":2,"r":-6},{"q":1,"r":-5},{"q":2,"r":-7},{"q":2,"r":-5},{"q":1,"r":-4},{"q":0,"r":-4},{"q":2,"r":-4},{"q":1,"r":-3},{"q":0,"r":-3},{"q":2,"r":-3},{"q":1,"r":-2},{"q":0,"r":-2},{"q":2,"r":-2},{"q":1,"r":-1},{"q":0,"r":-1},{"q":3,"r":-3},{"q":3,"r":-4},{"q":4,"r":-4},{"q":3,"r":-5},{"q":4,"r":-5},{"q":5,"r":-5},{"q":4,"r":-6},{"q":5,"r":-6},{"q":6,"r":-6},{"q":5,"r":-7},{"q":6,"r":-7},{"q":7,"r":-6},{"q":6,"r":-5},{"q":7,"r":-7},{"q":8,"r":-6},{"q":7,"r":-5},{"q":8,"r":-7},{"q":9,"r":-6},{"q":8,"r":-5},{"q":9,"r":-7},{"q":10,"r":-6},{"q":9,"r":-5},{"q":10,"r":-7},{"q":10,"r":-5},{"q":9,"r":-4},{"q":8,"r":-4},{"q":10,"r":-4},{"q":9,"r":-3},{"q":8,"r":-3},{"q":10,"r":-3},{"q":9,"r":-2},{"q":8,"r":-2},{"q":10,"r":-2},{"q":9,"r":-1},{"q":8,"r":-1},{"q":8,"r":0},{"q":7,"r":0},{"q":7,"r":-1},{"q":7,"r":1},{"q":6,"r":1},{"q":6,"r":0},{"q":6,"r":2},{"q":5,"r":2},{"q":5,"r":1},{"q":5,"r":3},{"q":4,"r":3},{"q":4,"r":2},{"q":3,"r":3},{"q":3,"r":2},{"q":4,"r":1},{"q":2,"r":3},{"q":2,"r":2},{"q":3,"r":1},{"q":1,"r":3},{"q":1,"r":2},{"q":2,"r":1},{"q":0,"r":3},{"q":0,"r":2},{"q":1,"r":1},{"q":1,"r":4},{"q":0,"r":4},{"q":2,"r":4},{"q":1,"r":5},{"q":0,"r":5},{"q":2,"r":5},{"q":1,"r":6},{"q":0,"r":6},{"q":2,"r":6},{"q":1,"r":7},{"q":0,"r":7},{"q":-1,"r":7},{"q":-1,"r":6},{"q":-2,"r":7},{"q":-2,"r":6},{"q":-1,"r":5},{"q":-3,"r":7},{"q":-3,"r":6},{"q":-2,"r":5},{"q":-4,"r":7},{"q":-4,"r":6},{"q":-3,"r":5},{"q":-5,"r":7},{"q":-5,"r":6},{"q":-4,"r":5},{"q":-6,"r":7},{"q":-6,"r":6},{"q":-5,"r":5},{"q":-6,"r":5},{"q":-5,"r":4},{"q":-4,"r":4},{"q":-6,"r":4},{"q":-5,"r":3},{"q":-4,"r":3},{"q":-6,"r":3},{"q":-5,"r":2},{"q":-4,"r":2},{"q":-6,"r":2},{"q":-5,"r":1},{"q":-4,"r":1},{"q":-7,"r":3},{"q":-7,"r":2},{"q":-6,"r":1},{"q":-8,"r":3},{"q":-8,"r":2},{"q":-7,"r":1},{"q":-9,"r":3},{"q":-9,"r":2},{"q":-8,"r":1},{"q":-10,"r":3},{"q":-10,"r":2},{"q":-9,"r":1},{"q":-10,"r":1},{"q":-9,"r":0},{"q":-8,"r":0},{"q":-10,"r":0},{"q":-9,"r":-1},{"q":-8,"r":-1},{"q":-7,"r":-1},{"q":-8,"r":-2},{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":-7,"r":-3},{"q":-6,"r":-3},{"q":-5,"r":-3},{"q":-6,"r":-4},{"q":-5,"r":-4},{"q":-4,"r":-4},{"q":-5,"r":-5}],"checkpoints":[{"q":6,"r":-6},{"q":3,"r":2},{"q":0,"r":5},{"q":-7,"r":2}],"finish":{"q":-2,"r":-6},"start":{"q":-2,"r":-6,"facing":0},"grid":[[-1,-6],[-1,-5],[-1,-7],[-3,-6]],"ramps":[{"q":1,"r":-6,"facing":0},{"q":8,"r":-2,"facing":2},{"q":-2,"r":5,"facing":3},{"q":-8,"r":0,"facing":5}],"description":"Fly across the notch between the two wings or take the lower bend. Follow gates 1–4 to the finish. Ramps also let you leap traffic on the way home.","routeLength":34,"groundLength":40},"figure8":{"name":"Crossroads Eight","format":"circuit","road":[{"q":0,"r":0},{"q":1,"r":0},{"q":0,"r":1},{"q":-1,"r":1},{"q":-1,"r":0},{"q":0,"r":-1},{"q":1,"r":-1},{"q":2,"r":0},{"q":1,"r":1},{"q":2,"r":-1},{"q":3,"r":0},{"q":2,"r":1},{"q":3,"r":-1},{"q":4,"r":0},{"q":3,"r":1},{"q":4,"r":-1},{"q":5,"r":0},{"q":4,"r":1},{"q":5,"r":-1},{"q":6,"r":0},{"q":5,"r":1},{"q":6,"r":-1},{"q":7,"r":0},{"q":6,"r":1},{"q":7,"r":-1},{"q":6,"r":-2},{"q":7,"r":-2},{"q":5,"r":-2},{"q":6,"r":-3},{"q":7,"r":-3},{"q":5,"r":-3},{"q":6,"r":-4},{"q":7,"r":-4},{"q":5,"r":-4},{"q":6,"r":-5},{"q":7,"r":-5},{"q":5,"r":-5},{"q":6,"r":-6},{"q":7,"r":-6},{"q":5,"r":-6},{"q":6,"r":-7},{"q":7,"r":-7},{"q":4,"r":-5},{"q":4,"r":-6},{"q":5,"r":-7},{"q":3,"r":-5},{"q":3,"r":-6},{"q":4,"r":-7},{"q":2,"r":-5},{"q":2,"r":-6},{"q":3,"r":-7},{"q":1,"r":-5},{"q":1,"r":-6},{"q":2,"r":-7},{"q":0,"r":-5},{"q":0,"r":-6},{"q":1,"r":-7},{"q":-1,"r":-5},{"q":-1,"r":-6},{"q":0,"r":-7},{"q":0,"r":-4},{"q":-1,"r":-4},{"q":1,"r":-4},{"q":0,"r":-3},{"q":-1,"r":-3},{"q":1,"r":-3},{"q":0,"r":-2},{"q":-1,"r":-2},{"q":1,"r":-2},{"q":-1,"r":-1},{"q":-1,"r":2},{"q":-2,"r":2},{"q":-2,"r":1},{"q":-2,"r":3},{"q":-3,"r":3},{"q":-3,"r":2},{"q":-3,"r":4},{"q":-4,"r":4},{"q":-4,"r":3},{"q":-4,"r":5},{"q":-5,"r":5},{"q":-5,"r":4},{"q":-5,"r":6},{"q":-6,"r":6},{"q":-6,"r":5},{"q":-6,"r":7},{"q":-7,"r":7},{"q":-7,"r":6},{"q":-7,"r":5},{"q":-6,"r":4},{"q":-7,"r":4},{"q":-6,"r":3},{"q":-5,"r":3},{"q":-7,"r":3},{"q":-6,"r":2},{"q":-5,"r":2},{"q":-7,"r":2},{"q":-6,"r":1},{"q":-5,"r":1},{"q":-7,"r":1},{"q":-6,"r":0},{"q":-5,"r":0},{"q":-7,"r":0},{"q":-6,"r":-1},{"q":-5,"r":-1},{"q":-4,"r":0},{"q":-4,"r":-1},{"q":-3,"r":0},{"q":-4,"r":1},{"q":-3,"r":-1},{"q":-2,"r":0},{"q":-3,"r":1},{"q":-2,"r":-1}],"checkpoints":[{"q":6,"r":-3},{"q":0,"r":-5},{"q":-6,"r":4},{"q":-5,"r":0}],"finish":{"q":0,"r":0},"start":{"q":0,"r":0,"facing":0},"description":"Same-level central crossing. Visit four checkpoints in order to complete both lobes.","routeLength":27},"city":{"name":"City Scramble","format":"unordered","road":[{"q":-7,"r":-7},{"q":-7,"r":-6},{"q":-7,"r":-5},{"q":-7,"r":-4},{"q":-7,"r":-3},{"q":-7,"r":-2},{"q":-7,"r":-1},{"q":-7,"r":0},{"q":-7,"r":1},{"q":-7,"r":2},{"q":-7,"r":3},{"q":-7,"r":4},{"q":-7,"r":5},{"q":-7,"r":6},{"q":-7,"r":7},{"q":-6,"r":-7},{"q":-6,"r":-6},{"q":-6,"r":-5},{"q":-6,"r":-4},{"q":-6,"r":-3},{"q":-6,"r":-2},{"q":-6,"r":-1},{"q":-6,"r":0},{"q":-6,"r":1},{"q":-6,"r":2},{"q":-6,"r":3},{"q":-6,"r":4},{"q":-6,"r":5},{"q":-6,"r":6},{"q":-6,"r":7},{"q":-5,"r":-7},{"q":-5,"r":-6},{"q":-5,"r":-5},{"q":-5,"r":-4},{"q":-5,"r":-3},{"q":-5,"r":-2},{"q":-5,"r":-1},{"q":-5,"r":0},{"q":-5,"r":1},{"q":-5,"r":2},{"q":-5,"r":3},{"q":-5,"r":4},{"q":-5,"r":5},{"q":-5,"r":6},{"q":-5,"r":7},{"q":-4,"r":-7},{"q":-4,"r":-6},{"q":-4,"r":-5},{"q":-4,"r":-1},{"q":-4,"r":0},{"q":-4,"r":1},{"q":-4,"r":5},{"q":-4,"r":6},{"q":-4,"r":7},{"q":-3,"r":-7},{"q":-3,"r":-6},{"q":-3,"r":-5},{"q":-3,"r":-1},{"q":-3,"r":0},{"q":-3,"r":1},{"q":-3,"r":5},{"q":-3,"r":6},{"q":-3,"r":7},{"q":-2,"r":-7},{"q":-2,"r":-6},{"q":-2,"r":-5},{"q":-2,"r":-1},{"q":-2,"r":0},{"q":-2,"r":1},{"q":-2,"r":5},{"q":-2,"r":6},{"q":-2,"r":7},{"q":-1,"r":-7},{"q":-1,"r":-6},{"q":-1,"r":-5},{"q":-1,"r":-4},{"q":-1,"r":-3},{"q":-1,"r":-2},{"q":-1,"r":-1},{"q":-1,"r":0},{"q":-1,"r":1},{"q":-1,"r":2},{"q":-1,"r":3},{"q":-1,"r":4},{"q":-1,"r":5},{"q":-1,"r":6},{"q":-1,"r":7},{"q":0,"r":-7},{"q":0,"r":-6},{"q":0,"r":-5},{"q":0,"r":-4},{"q":0,"r":-3},{"q":0,"r":-2},{"q":0,"r":-1},{"q":0,"r":0},{"q":0,"r":1},{"q":0,"r":2},{"q":0,"r":3},{"q":0,"r":4},{"q":0,"r":5},{"q":0,"r":6},{"q":0,"r":7},{"q":1,"r":-7},{"q":1,"r":-6},{"q":1,"r":-5},{"q":1,"r":-4},{"q":1,"r":-3},{"q":1,"r":-2},{"q":1,"r":-1},{"q":1,"r":0},{"q":1,"r":1},{"q":1,"r":2},{"q":1,"r":3},{"q":1,"r":4},{"q":1,"r":5},{"q":1,"r":6},{"q":1,"r":7},{"q":2,"r":-7},{"q":2,"r":-6},{"q":2,"r":-5},{"q":2,"r":-1},{"q":2,"r":0},{"q":2,"r":1},{"q":2,"r":5},{"q":2,"r":6},{"q":2,"r":7},{"q":3,"r":-7},{"q":3,"r":-6},{"q":3,"r":-5},{"q":3,"r":-1},{"q":3,"r":0},{"q":3,"r":1},{"q":3,"r":5},{"q":3,"r":6},{"q":3,"r":7},{"q":4,"r":-7},{"q":4,"r":-6},{"q":4,"r":-5},{"q":4,"r":-1},{"q":4,"r":0},{"q":4,"r":1},{"q":4,"r":5},{"q":4,"r":6},{"q":4,"r":7},{"q":5,"r":-7},{"q":5,"r":-6},{"q":5,"r":-5},{"q":5,"r":-4},{"q":5,"r":-3},{"q":5,"r":-2},{"q":5,"r":-1},{"q":5,"r":0},{"q":5,"r":1},{"q":5,"r":2},{"q":5,"r":3},{"q":5,"r":4},{"q":5,"r":5},{"q":5,"r":6},{"q":5,"r":7},{"q":6,"r":-7},{"q":6,"r":-6},{"q":6,"r":-5},{"q":6,"r":-4},{"q":6,"r":-3},{"q":6,"r":-2},{"q":6,"r":-1},{"q":6,"r":0},{"q":6,"r":1},{"q":6,"r":2},{"q":6,"r":3},{"q":6,"r":4},{"q":6,"r":5},{"q":6,"r":6},{"q":6,"r":7},{"q":7,"r":-7},{"q":7,"r":-6},{"q":7,"r":-5},{"q":7,"r":-4},{"q":7,"r":-3},{"q":7,"r":-2},{"q":7,"r":-1},{"q":7,"r":0},{"q":7,"r":1},{"q":7,"r":2},{"q":7,"r":3},{"q":7,"r":4},{"q":7,"r":5},{"q":7,"r":6},{"q":7,"r":7}],"checkpoints":[{"q":6,"r":-6},{"q":6,"r":6},{"q":-6,"r":6}],"finish":{"q":-6,"r":-6},"start":{"q":-6,"r":-6,"facing":0},"description":"Collect all three checkpoints in any order, then return to the finish. One route per race.","routeLength":46},"rally":{"name":"Switchback Rally","format":"point-to-point","road":[{"q":-12,"r":0},{"q":-11,"r":0},{"q":-12,"r":1},{"q":-13,"r":1},{"q":-13,"r":0},{"q":-12,"r":-1},{"q":-11,"r":-1},{"q":-10,"r":0},{"q":-11,"r":1},{"q":-10,"r":-1},{"q":-9,"r":0},{"q":-10,"r":1},{"q":-9,"r":-1},{"q":-8,"r":0},{"q":-9,"r":1},{"q":-8,"r":-1},{"q":-7,"r":0},{"q":-8,"r":1},{"q":-7,"r":-1},{"q":-6,"r":0},{"q":-7,"r":1},{"q":-6,"r":-1},{"q":-7,"r":-2},{"q":-6,"r":-2},{"q":-8,"r":-2},{"q":-7,"r":-3},{"q":-6,"r":-3},{"q":-8,"r":-3},{"q":-7,"r":-4},{"q":-6,"r":-4},{"q":-8,"r":-4},{"q":-7,"r":-5},{"q":-6,"r":-5},{"q":-5,"r":-4},{"q":-5,"r":-5},{"q":-4,"r":-4},{"q":-5,"r":-3},{"q":-4,"r":-5},{"q":-3,"r":-4},{"q":-4,"r":-3},{"q":-3,"r":-5},{"q":-2,"r":-4},{"q":-3,"r":-3},{"q":-2,"r":-5},{"q":-1,"r":-4},{"q":-2,"r":-3},{"q":-1,"r":-5},{"q":-1,"r":-3},{"q":-2,"r":-2},{"q":-3,"r":-2},{"q":-1,"r":-2},{"q":-2,"r":-1},{"q":-3,"r":-1},{"q":-1,"r":-1},{"q":-2,"r":0},{"q":-3,"r":0},{"q":-1,"r":0},{"q":-2,"r":1},{"q":-3,"r":1},{"q":0,"r":0},{"q":-1,"r":1},{"q":0,"r":-1},{"q":1,"r":0},{"q":0,"r":1},{"q":1,"r":-1},{"q":2,"r":0},{"q":1,"r":1},{"q":2,"r":-1},{"q":3,"r":0},{"q":2,"r":1},{"q":3,"r":-1},{"q":4,"r":0},{"q":3,"r":1},{"q":4,"r":-1},{"q":3,"r":-2},{"q":4,"r":-2},{"q":2,"r":-2},{"q":3,"r":-3},{"q":4,"r":-3},{"q":2,"r":-3},{"q":3,"r":-4},{"q":4,"r":-4},{"q":2,"r":-4},{"q":3,"r":-5},{"q":4,"r":-5},{"q":2,"r":-5},{"q":3,"r":-6},{"q":4,"r":-6},{"q":5,"r":-5},{"q":5,"r":-6},{"q":6,"r":-5},{"q":5,"r":-4},{"q":6,"r":-6},{"q":7,"r":-5},{"q":6,"r":-4},{"q":7,"r":-6},{"q":8,"r":-5},{"q":7,"r":-4},{"q":8,"r":-6},{"q":9,"r":-5},{"q":8,"r":-4},{"q":9,"r":-6},{"q":9,"r":-4},{"q":8,"r":-3},{"q":7,"r":-3},{"q":9,"r":-3},{"q":8,"r":-2},{"q":7,"r":-2},{"q":9,"r":-2},{"q":8,"r":-1},{"q":7,"r":-1},{"q":9,"r":-1},{"q":8,"r":0},{"q":7,"r":0},{"q":10,"r":-1},{"q":9,"r":0},{"q":10,"r":-2},{"q":11,"r":-1},{"q":10,"r":0},{"q":11,"r":-2},{"q":12,"r":-1},{"q":11,"r":0},{"q":12,"r":-2},{"q":13,"r":-1},{"q":12,"r":0},{"q":13,"r":-2}],"checkpoints":[{"q":-7,"r":-3},{"q":-2,"r":-1},{"q":3,"r":-4},{"q":8,"r":-2}],"finish":{"q":12,"r":-1},"start":{"q":-12,"r":0,"facing":0},"description":"Four ordered checkpoints and one finish. No lap refresh during a stage.","routeLength":28}};
 const zone=function zone(c,z){return Math.max(Math.abs(c.q-z.q),Math.abs(c.r-z.r),Math.abs(c.q+c.r-z.q-z.r))<=1;};
 const routeAdvance=function routeAdvance(c,t,def){const n={...c,...t},count=def.checkpoints.length;let state=c.routeState??0;
  if(def.format==='unordered'){for(let i=0;i<count;i++)if(!(state&(1<<i))&&!zone(c,def.checkpoints[i])&&zone(n,def.checkpoints[i]))state|=1<<i;}
@@ -639,7 +955,7 @@ const targets=function targets(E,c,cars,course){
  const out=[];
  for(const cmd of ['L','F','R']){
   let p=E.destination(c,cmd);
-  for(let n=1;n<=(c.mods?.scope?3:2);n++,p=E.destination(p,'F')){
+  for(let n=1;n<=2+Number(c.mods?.scope??0);n++,p=E.destination(p,'F')){
    if(!E.road(p.q,p.r,course))break;
    const group=cars.filter(o=>o.id!==c.id&&!o.finishStamp&&E.same(o,p));
    if(group.length){out.push(...group.filter(o=>!o.wrecked));break;}

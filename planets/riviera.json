@@ -1,0 +1,70 @@
+{
+  "id": "riviera",
+  "planet": "Riviera",
+  "course": "The Bellavista Trophy",
+  "extra": "paddock",
+  "color": "#6ff2d2",
+  "ink": "#006867",
+  "gates": "teal",
+  "guide": "Enter a red Hairpin in gear 4 or 5 and mark Forced Down. Finish the stack, then shift down one gear without cooling. Heel-toe ignores Hairpins in fourth.",
+  "foot": "Hairpin    /    Enter in gears 4–5 to mark Forced Down. Heel-toe ignores fourth. Finish the stack before shifting.",
+  "themes": [
+    [
+      "hairpins",
+      "Hairpin",
+      "#a82c25",
+      "#ffd2a4",
+      "!"
+    ]
+  ],
+  "intro": "At the first Bellavista Trophy, the postmaster bet the pilot of the morning mail plane he could beat her to the harbour. Every spring the town rolls up the market awnings and paints the hairpins red. The plane still flies the first lap.",
+  "tips": [
+    "Heel-toe. Cool 1 at each required gate. Boost and Burst cost 1 less. After Free Up, Cool 2.",
+    "Heel-toe. Swerve costs 1 less. Cool 1 after Free Up and at each required gate. Three turns in gears 3 and 4.",
+    "Up costs 0. Stack three turns in gear 2. Add a Forward in gear 5. Down and Double Down cool 3.",
+    "Keep heading on a Rub in gears 1–3. Cool 3 at each required gate. Up costs 0. Free Up cools 1."
+  ],
+  "plays": [
+    "Lucia saves the long straight for the Supercharger. Hold fourth through a marked corner, then use Afterburner when the road opens up.",
+    "Marcel chalks his braking points on the hood. Stack three turns in fourth. Keep the Hairpin Signature in hand for a surprise move from another car.",
+    "Ada salvaged the Wasp’s engine from the mail plane. Stay in third on the tight side of town. Use Redline when you can see a clear straight ahead.",
+    "Otto sets his chronograph at the flag. Pay attention to the next red hex. Perfect Line can move a turn earlier in the stack to reach the outside lane."
+  ],
+  "rules": [
+    [
+      "Hairpin",
+      "Enter a red hex in gear 4 or 5 and survive contact to mark Forced Down. Use the Force marker you already have. The corner itself adds no heat and deals no damage."
+    ],
+    [
+      "Heel-toe",
+      "Ignore red hexes in fourth gear. Fifth gear still earns the marker. Heel-toe never clears an earlier warning."
+    ],
+    [
+      "Timing",
+      "Check every entry, even on a bonus move. Finish the current stack in your current gear. Brake cancels the revealed move. If you stay still, there is no entry."
+    ],
+    [
+      "Cleanup",
+      "One or more warnings force one Down without cooling. Ignore Free Up. Cooling does not remove the marker. Wreck recovery takes priority."
+    ],
+    [
+      "Example",
+      "Enter red in fourth and finish the stack at 2 heat. Shift to third and keep 2 heat. With Heel-toe and no other warning you may choose your shift."
+    ]
+  ],
+  "reminder": "Use one Force marker for all warnings. Leave it in place even after cooling. Apply it only at cleanup.",
+  "codes": [
+    "D48",
+    "D49",
+    "D50",
+    "D51",
+    "F38",
+    "F39",
+    "F40",
+    "F41",
+    "E13",
+    "T13",
+    "A19",
+    "U16"
+  ]
+}

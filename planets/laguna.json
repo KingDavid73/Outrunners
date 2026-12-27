@@ -1,0 +1,73 @@
+{
+  "id": "laguna",
+  "planet": "Laguna",
+  "course": "The Glasswater Cup",
+  "extra": "surf",
+  "tokens": true,
+  "scene": {"height": 488, "left": -49, "top": 0},
+  "surface": ["#124c73", "#0e4569"],
+  "color": "#63efff",
+  "ink": "#b74433",
+  "gates": "coral",
+  "guide": "Start on a blue Wave. Forward + Pass gives one free bonus hex straight. Carve also works on Left or Right + Pass. Check both hexes for contact.",
+  "foot": "Surf    /    Start on a Wave. Forward + Pass gives one bonus hex straight. With Carve, Left or Right + Pass also works.",
+  "themes": [
+    [
+      "waves",
+      "Wave",
+      "#086480",
+      "#44e9fa",
+      "≈"
+    ]
+  ],
+  "intro": "Laguna’s first wave machines kept the reef pools full at low tide. A night mechanic discovered that firing them in sequence could carry a board clear across the bay. Now the beach empties at noon and a thousand people crowd the glass tunnels below the course.",
+  "tips": [
+    "Carve. Cool 1 at a required gate. Cool 2 after Free Up. Boost and Burst cost 1 less. One extra Forward in fifth.",
+    "Three turns in gears 3 and 4. Keep heading on Rub in gears 1–3. Prevent 1 on a pileup and 2 on a head-on. Deal 1 more on a Rub in gears 4–5.",
+    "Carve. Up costs 0. Cool 2 after Free Up and 1 at a required gate. Swerve costs 1 less. Prevent 1 on a head-on or pileup.",
+    "Boost, Burst and Swerve cost 1 less. Cool 2 at a required gate. First wall each cycle costs 1 less hull. Down and Double Down cool 3."
+  ],
+  "plays": [
+    "Mika won the first night race by following the underwater lights. Use Carve to turn across a Wave, then spend Boost on flat water.",
+    "Rio built Tangelo from a retired rescue bike. Take a straight Wave into traffic. Arm Full Send if you need to keep moving after a hit.",
+    "Pearl races standing up. Stack a turn onto a Wave and a second turn to ride it. Keep Hairpin ready in case someone cuts you off.",
+    "Solis designs the choreography for the closing show. Plan a long straight across the bay and use Perfect Line to fix a mistimed turn."
+  ],
+  "rules": [
+    [
+      "Surf",
+      "Start the step on a blue Wave. With Forward and Pass, drive normally, then take one free straight hex in the first bonus move."
+    ],
+    [
+      "Carve",
+      "Left or Right with Pass also triggers Surf. Turn and drive, then take the bonus straight along your current heading. Multiple copies give only one hex."
+    ],
+    [
+      "Contact",
+      "Check both hexes. Damaging contact cancels Surf, even on a Rub. Full Send keeps it along your new heading. A wall, wreck or finish still ends movement."
+    ],
+    [
+      "Timing",
+      "No revealed move means no Surf. Other responses replace Pass. Surf costs no heat and leaves Boost ready if it was ready. A Wave you reach waits until the next step."
+    ],
+    [
+      "Example",
+      "Reveal Forward on a Wave. Pass carries you two hexes. Brake skips the card and leaves you on the Wave. You may Surf on a later reveal."
+    ]
+  ],
+  "reminder": "A Wave is compulsory on a qualifying Pass. Look two hexes ahead. Your jet bike or board uses the same slots and dashboard as a car.",
+  "codes": [
+    "D60",
+    "D61",
+    "D62",
+    "D63",
+    "F50",
+    "F51",
+    "F52",
+    "F53",
+    "E16",
+    "T16",
+    "A22",
+    "U19"
+  ]
+}

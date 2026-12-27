@@ -2,5 +2,5 @@
   "name": "outrunners-loop-prototype",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.mjs", "build": "node build-prototype.mjs", "test": "node --test engine.test.mjs prototype.test.mjs builds.test.mjs mechanics.test.mjs garage.test.mjs" }
+  "scripts": { "start": "node server.mjs", "build": "node build-prototype.mjs", "test": "node --test engine.test.mjs prototype.test.mjs builds.test.mjs mechanics.test.mjs garage.test.mjs sky-mechanics.test.mjs aerie-ui.test.mjs brine-mechanics.test.mjs brine-ui.test.mjs cinder-mechanics.test.mjs bloom-mechanics.test.mjs vesper-mechanics.test.mjs wyrm-mechanics.test.mjs nexus-mechanics.test.mjs riviera-mechanics.test.mjs aurum-mechanics.test.mjs marrow-mechanics.test.mjs laguna-mechanics.test.mjs veil-mechanics.test.mjs mire-mechanics.test.mjs axiom-mechanics.test.mjs worlds.test.mjs pit-recovery.test.mjs playtest/compatibility/terrain.mjs playtest/compatibility/pairs.mjs" }
 }

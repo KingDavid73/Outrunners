@@ -1,0 +1,76 @@
+{
+  "id": "veil",
+  "planet": "Veil",
+  "course": "The Long Vigil",
+  "extra": "wicks",
+  "tokens": true,
+  "reverse": [1, 3],
+  "surface": [
+    "#253650",
+    "#223049"
+  ],
+  "color": "#a9cfff",
+  "ink": "#92501d",
+  "gates": "amber",
+  "guide": "Mist prevents a two-car Rub. Keep your heading, hull and bonus moves. Head-ons and pileups still count. Lantern cools 1 on entry.",
+  "foot": "Mist    /    Ignore Rubs. Resolve head-ons and pileups normally. Lantern cools 1 on each entry.",
+  "themes": [
+    [
+      "mist",
+      "Mist",
+      "#4258a0",
+      "#b7d4ff",
+      "☽"
+    ]
+  ],
+  "intro": "At midnight the river gives back every light it swallowed that year. Yune follows the blue ones. Once, at the far bend, she saw her own skiff coming toward her with a different woman at the tiller.",
+  "tips": [
+    "Lantern. Cool 1 on each Mist entry. Three turns in gears 2–4. Boost and Burst cost 1 less heat.",
+    "Add one Forward in fourth. Swerve costs 1 less. Prevent 1 on a pileup and 2 on a head-on. Down and Double Down cool 3.",
+    "Lantern. First wall each cycle costs 1 less hull. Up costs 0. Swerve costs 1 less. Add one Forward in fifth.",
+    "Cool 2 and Reload 1 at each required checkpoint. Cool 2 after Free Up. Boost and Burst cost 1 less."
+  ],
+  "plays": [
+    "Yune makes paper boats for the dead. Run beside a rival through the Mist, then spend Boost to emerge a hex ahead.",
+    "Toll drives the last hearse across the bridge. Catch a rival on solid road in gear 4. His Freight Train needs a real Rub.",
+    "The moths only gather when a lantern is about to go out. Save Perfect Line to follow the last patch of Mist into a corner.",
+    "Vell still stops for passengers at stations that sank a century ago. A rival can slip through your chassis in the fog and still take a shot."
+  ],
+  "rules": [
+    [
+      "Mist",
+      "If two racers would Rub on blue Mist, ignore that Rub. Keep both headings, hull and bonus moves. Neither racer triggers a Rub ability."
+    ],
+    [
+      "Traffic",
+      "Head-ons, blocked swaps, pileups and first gear work normally. Two racers can share Mist, but a third arrival can still cause a pileup."
+    ],
+    [
+      "Lantern",
+      "After contact, Cool 1 each time you enter Mist and survive. Count bonus moves. Staying put earns nothing. Multiple Lanterns cool only 1 per entry."
+    ],
+    [
+      "Sharing",
+      "Keep both pieces on the hex. Their headings still matter. Shots and range work normally. Sharing still blocks Up at cleanup."
+    ],
+    [
+      "Example",
+      "Two racers enter Mist facing east and southeast. They keep both headings. If one chose Boost, it still drives the extra hex along its own heading."
+    ]
+  ],
+  "reminder": "Mark crowded Mist with a spare shared hex as usual. Skip only the Rub. Do not remove either racer or move it early.",
+  "codes": [
+    "D64",
+    "D65",
+    "D66",
+    "D67",
+    "F54",
+    "F55",
+    "F56",
+    "F57",
+    "E17",
+    "T17",
+    "A23",
+    "U20"
+  ]
+}

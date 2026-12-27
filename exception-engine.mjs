@@ -29,8 +29,15 @@ export function reorder(E,c,r){
   for(let i=0;i<seq.length;i++){
    const t=E.destination(p,seq[i]);
    if(!E.road(t.q,t.r,r.circuit))return -1000+i;
+   const surf=r.circuit==='laguna'&&E.canSurf({...p,plan:[seq[i]]},0);
    p=advance(p,t);
    if(p.lap>=r.laps)return 1000-i;
+   if(surf){
+    const extra=E.destination(p,'F');
+    if(!E.road(extra.q,extra.r,r.circuit))return -1000+i;
+    p=advance(p,extra);
+    if(p.lap>=r.laps)return 1000-i;
+   }
   }
   return pace(p,r.circuit);
  }

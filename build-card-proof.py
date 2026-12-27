@@ -27,7 +27,7 @@ def cards(group):
 hand=list(cards('hand'))
 rig=list(cards('rig'))
 unique=list(dict((a[-2],(a,b)) for a,b in hand).values())
-assert (len(hand),len(unique),len(rig))==(26,15,72)
+assert (len(hand),len(unique),len(rig))==(26,15,96+12*len(list(Path('planets').glob('*.json'))))
 ink='#101b25'
 cream='#fff1d1'
 gold='#e9b15b'

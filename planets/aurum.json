@@ -1,0 +1,72 @@
+{
+  "id": "aurum",
+  "planet": "Aurum",
+  "course": "The Circus of Suns",
+  "extra": "laurels",
+  "tokens": true,
+  "surface": ["#5d453b", "#543e35"],
+  "color": "#ff8592",
+  "ink": "#93243d",
+  "gates": "ruby",
+  "guide": "End movement on a gold laurel you entered this step with a surviving rival one hex away. Roar gives Free Up and Cool 1. Fan Favorite cools 2 total.",
+  "foot": "Roar    /    Land on gold with a rival exactly one hex away. Mark Free Up and Cool 1. Fan Favorite cools 2 instead.",
+  "themes": [
+    [
+      "cheers",
+      "Roar",
+      "#986318",
+      "#ffe294",
+      "★"
+    ]
+  ],
+  "intro": "For years the imperial box sat at the finish. Then Niko and Cassia ran wheel to wheel down the back straight and the emperor missed the whole thing. Today the cheap seats stand over the gold laurels. The emperor buys a ticket.",
+  "tips": [
+    "Fan Favorite. Cool 2 on a Roar. Free Up cools 1. Swerve and Boost cost 1 less.",
+    "Keep heading on a Rub in gears 1–3. Prevent 1 on a pileup and 2 on a head-on. Down and Double Down cool 3.",
+    "Cool 3 at each required gate. Free Up cools 2. Keep heading on a Rub in gears 1–3.",
+    "Fan Favorite. Cool 2 on a Roar. Up costs 0. Three turns in second gear. One extra Forward in fifth."
+  ],
+  "plays": [
+    "Cassia watches the shadow of her rival’s wheel. Swerve onto the laurel just as the other team draws level. Take the Free Up to cool again.",
+    "Niko drove the stone cart that built the far turn. Use the wide blue chariot to contest the inside lane. A Rub in fourth can make Wrecking Ball count.",
+    "Zuri raised the arena lions from cubs. Stay close on the straight and use the gate cooling to carry speed into the next bend.",
+    "Pell comes from the courier stables. His upshifts are already free, so take the cooling and use Afterburner to leave the pack on the home stretch."
+  ],
+  "rules": [
+    [
+      "Roar",
+      "End movement on a gold laurel you entered this step. If another surviving racer is exactly one hex away, mark Free Up and Cool 1. Resolve once before Vent and shots."
+    ],
+    [
+      "Fan Favorite",
+      "Cool 2 total from Roar instead of 1. Multiple copies give the same benefit."
+    ],
+    [
+      "Rivals",
+      "Check after contact and all bonus moves. A stopped survivor counts. Wrecked or finished racers and racers in your own hex do not count. Any number can earn Roar."
+    ],
+    [
+      "Free Up",
+      "Keep one Free Up even if Draft also earns it. Use it on a legal Up at cleanup. Sharing and Forced Down still block Up. Discard unused Free Up at cleanup."
+    ],
+    [
+      "Example",
+      "Two teams drive side by side. One lands on gold and earns Roar. If its rival had braked and ended two hexes away, neither team would earn it."
+    ]
+  ],
+  "reminder": "One hex away in any direction counts. Use the existing Free Up marker. Gear 1 stays at zero heat.",
+  "codes": [
+    "D52",
+    "D53",
+    "D54",
+    "D55",
+    "F42",
+    "F43",
+    "F44",
+    "F45",
+    "E14",
+    "T14",
+    "A20",
+    "U17"
+  ]
+}

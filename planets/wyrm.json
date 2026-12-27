@@ -1,0 +1,70 @@
+{
+  "id": "wyrm",
+  "planet": "Wyrm",
+  "course": "The Dragon’s Toll",
+  "extra": "heraldry",
+  "color": "#c5abff",
+  "ink": "#65459f",
+  "gates": "violet",
+  "guide": "Enter a gold Rune to ready Swerve after contact. Spellbound also readies Boost. You can use a refreshed card on a later reveal. Pay its heat again.",
+  "foot": "Rune    /    Ready Swerve on entry. Spellbound also readies Boost. Pay for each use. One response per reveal.",
+  "themes": [
+    [
+      "runes",
+      "Rune",
+      "#94531b",
+      "#ffdc65",
+      "◆"
+    ]
+  ],
+  "intro": "For three centuries the dragon under Crown Bridge demanded a horse from every knight who crossed. Then a goblin drove a car across. The dragon came up to watch, and the toll has been a race ever since.",
+  "tips": [
+    "Swerve costs 1. Keep your heading on a Rub in gears 1–3. At each required gate Cool 1. Down and Double Down cool 3.",
+    "Spellbound. Boost and Burst cost 1 less. Cool 1 at each required gate. Add a Forward in gear 5.",
+    "Spellbound. After Free Up, Cool 1. Stack up to three turns in gears 3 and 4.",
+    "Prevent 1 on a head-on or pileup. Ram Plate prevents 1 more on a head-on. Cool 1 at each required gate."
+  ],
+  "plays": [
+    "Sabine tips her lance before the bend. Swerve onto a Rune to take the next bend with a second Swerve. Save Hairpin for a stretch without gold diamonds.",
+    "Brindle keeps the dragon’s seal in his glove box. Boost through a Rune before the straight. Check how much heat a second Boost would cost.",
+    "Orra trained the wyrmling that lights the gates. Let the bends bring a rival into Seeker range. Save Heavy Round until you can predict its exit.",
+    "Odo built the drawbridge wide enough for one Bastion. Take the inside line into traffic. Wrecking Ball turns a tight squeeze into an attack."
+  ],
+  "rules": [
+    [
+      "Rune",
+      "Enter a gold diamond and survive contact to ready Swerve. Return both directions to hand, even if you just played one. Everyone who enters can do this."
+    ],
+    [
+      "Spellbound",
+      "On the same entry, also ready Boost. Leave a spent Burst face up. If Burst is unused, you may still choose it with a ready Boost."
+    ],
+    [
+      "Timing",
+      "A bonus move can cross a Rune. Check each arrival separately. Braking on a Rune or staying there gives nothing. A stopped survivor still readies cards."
+    ],
+    [
+      "Limits",
+      "You get one response per reveal. Pay its cost each time. Gear 5 still forbids Swerve. A ready card cannot store another use."
+    ],
+    [
+      "Example",
+      "Swerve right onto a Rune. At the next reveal you may Swerve left. You pay heat for both. The first Swerve never changes your next movement card."
+    ]
+  ],
+  "reminder": "Turn the spent card upright as you enter a Rune. You can play it again on a later reveal.",
+  "codes": [
+    "D40",
+    "D41",
+    "D42",
+    "D43",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "E11",
+    "T11",
+    "A17",
+    "U14"
+  ]
+}

@@ -1,9 +1,11 @@
+import {visitors} from './visitors.js';
 import {profiles,defaults,botReaction} from './bots.js';
 import {rig} from './tabletop.js';
-import {inspectBuild,fields} from './garage-stats.js';
+import {inspectBuild,fields,aerieField,brineField,cinderField,bloomField,vesperField,wyrmField,nexusField,rivieraField,aurumField,marrowField,lagunaField,veilField,mireField,axiomField} from './garage-stats.js';
 import {library} from './prototype-data.js';
 import {canArm,targets} from './prototype-engine.js';
-const {parts,presets,signatures}=library;
+const {parts,signatures}=library;
+const presets={...library.presets,...Object.fromEntries(visitors.map(b=>[b.name,b]))};
 const $=id=>document.getElementById(id);
 const option=(value,label,current)=>`<option value="${value}" ${value===current?'selected':''}>${label}</option>`;
 const slots=['Driver','Frame','Engine','Tires','Body','Utility'];
@@ -16,10 +18,11 @@ const artwork = {
  F01:'afterburn',F02:'needle',F03:'shiftbreaker',F04:'longlight'
 };
 export function cardArt(ids){
- const illustrated=ids.slice(0,2).filter(id=>artwork[id]);
+ const illustrated=ids.slice(0,2).filter(id=>artwork[id]||/^(D[2-9]\d|F[1-9]\d)$/.test(id));
  if(!illustrated.length)return '';
  return '<div class="card-art">'+illustrated.map(id=>{
   const name=parts[id].name;
+  if(!artwork[id])return `<button type="button" data-face="${id}" aria-label="Inspect ${name}" title="${name}"><img src="art/table/${id}.png" alt="${name}"></button>`;
   return `<button type="button" data-art="${id}" aria-label="View ${name} artwork" title="${name}"><img src="art/furnace-run/${artwork[id]}.png" alt="${name}"></button>`;
  }).join('')+'</div>';
 }
@@ -40,15 +43,31 @@ function info(b){
 }
 function panel(b){
  const s=inspectBuild(b);
+ const active=$('circuit').value;
+ const abilities=[
+  ['aerie',s.bank,'Bank','Swerve on landing'],['aerie',s.freeLaunch,'Launch','no heat'],
+  ['brine',s.grip,'Grip','Rough +1 heat in gears 3–5'],['cinder',s.plated,'Plated','Ignore Exposed'],
+  ['bloom',s.graft,'Graft','Repair 1 with Nectar'],['vesper',s.studs,'Studs','Normal turns on ice'],
+  ['wyrm',s.spellbound,'Spellbound','Runes also ready Boost'],['nexus',s.sync,'Sync','Cool 1 per transit'],
+  ['riviera',s.heelToe,'Heel-toe','Ignore hairpins in gear 4'],['aurum',s.fanFavorite,'Fan Favorite','Roar cools 2'],
+  ['laguna',s.carve,'Carve','Surf on Left or Right with Pass'],
+  ['veil',s.lantern,'Lantern','Cool 1 each time you enter Mist and survive contact'],
+  ['mire',s.paddle,'Paddle','Ignore Bog']
+ ].filter(([,has])=>has);
+ const asleep=abilities.filter(([id])=>id!==active).map(([id,,key])=>key+' ('+id[0].toUpperCase()+id.slice(1)+')');
+ const terrain=(s.regulator?'<br><b>Regulator</b> · Hold cools 1, or 3 on a Pad.':'')+
+  (s.regrow?'<br><b>Regrow</b> · At 1–3 hull, Repair 1 at a required checkpoint.':'')+
+  abilities.filter(([id])=>id===active).map(([,,k,v])=>'<br><b>'+k+'</b> · '+v).join('')+
+  (asleep.length?'<br><span class="micro">Inactive here · '+asleep.join(' · ')+'</span>':'');
  const warning=s.warnings.map(w=>'<div class="hurt">'+w+'</div>').join('');
  if(s.points>10)return warning;
  return '<div class="build-stats">'+s.hull+' hull · '+s.heat+' heat cap · '+(s.ammo?'2 shots':'No weapon')+
  '<br>Moves '+s.moves.join('/')+' · Turns '+s.turns.join('/')+
- '<br>Gear 2+ · Boost +'+s.boost+' · Swerve +'+s.swerve+' · Up +'+s.up+'</div>'+warning;
+ '<br>Gear 2+ · Boost +'+s.boost+' · Swerve +'+s.swerve+' · Up +'+s.up+terrain+'</div>'+warning;
 }
 export function equipment(c){
  if(!c.buildIds.length)return '';
- const flags=[c.draftShift&&'Free Up',c.forcedDownshift&&'Forced Down',c.prize&&'Free Boost',c.mods.shield&&(c.shieldSpent?'Shield spent':'Shield ready'),c.jamming&&'Countermeasures',c.bumperUsed&&'Bumper spent',c.wallSaved&&'Tires spent',c.rewarded&&(c.mods.salvage||c.mods.predator)&&'Body spent'].filter(Boolean);
+ const flags=[c.draftShift&&'Free Up',c.forcedDownshift&&'Forced Down',c.prize&&'Free Boost',c.mods.shield&&(c.shieldSpent?'Shield spent':'Shield ready'),c.jamming&&'Countermeasures',c.bumperUsed&&'Bumper spent',c.wallSaved&&'Wall guard spent',c.rewarded&&(c.mods.salvage||c.mods.predator)&&'Body spent'].filter(Boolean);
  return `<details class="equipment"><summary>${parts[c.pilot].name} · ${parts[c.buildIds[1]].name}</summary>${info({ids:c.buildIds})}</details>
  ${flags.length?'<div class="flags">'+flags.join(' · ')+'</div>':''}`;
 }
@@ -57,8 +76,10 @@ export const seats=()=>controllers.slice();
 function controller(i,value){
  return '<label>Car '+(i+1)+' control<select data-field="controller">'+option('','Human',value)+profiles.map(p=>option(p,'AI · '+p,value)).join('')+'</select></label>';
 }
-export function garage(start){
- let data=[],draft=[];
+export function garage(start,grid=[],exchange=[]){
+ // A shared four-car grid carries preset names only. Reject the whole grid on a stale name.
+ let data=grid.length===4&&grid.every(n=>Object.hasOwn(library.presets,n))?grid.map(n=>preset(n,'burst')):exchange;
+ let draft=[];
  const count=()=>Number($('player-count').value);
  function showSeats(values){
   $('seats').innerHTML=Array.from({length:count()},(_,i)=>controller(i,values[i]||'')).join('');
@@ -93,10 +114,15 @@ export function garage(start){
   $('start-built').disabled=invalid;
  }
  $('garage').onclick=()=>{draft=structuredClone(fill()).map((b,i)=>({...b,controller:controllers[i]}));show();$('garage-modal').showModal();};
- ['overpass','alternates'].forEach((id,k)=>$(id).onclick=()=>{
-  draft=draft.map((b,i)=>({...preset(fields[(k+Math.floor(i/4))%2][i%4],b.tuning),controller:b.controller}));
+ $('visitors').onclick=()=>{
+  draft=draft.map((b,i)=>({...structuredClone(visitors[i%4]),controller:b.controller}));
   show();
- });
+ };
+ const lineups={axiom:[axiomField,mireField],mire:[mireField,veilField],veil:[veilField,lagunaField],laguna:[lagunaField,marrowField],marrow:[marrowField,aurumField],aurum:[aurumField,rivieraField],riviera:[rivieraField,nexusField],nexus:[nexusField,wyrmField],wyrm:[wyrmField,vesperField],vesper:[vesperField,bloomField],bloom:[bloomField,cinderField],cinder:[cinderField,brineField],overpass:fields,alternates:[fields[1],fields[0]],aerie:[aerieField,fields[1]],brine:[brineField,aerieField]};
+ for(const [id,pair] of Object.entries(lineups))$(id).onclick=()=>{
+  draft=draft.map((b,i)=>({...preset(pair[Math.floor(i/4)][i%4],b.tuning),controller:b.controller}));
+  show();
+ };
  $('loadouts').onchange=e=>{
   const i=+e.target.closest('section').dataset.index,k=e.target.dataset.field,b=draft[i],v=e.target.value;
   if(k==='name')draft[i]={...preset(v,b.tuning),controller:b.controller};

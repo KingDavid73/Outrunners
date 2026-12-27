@@ -1,0 +1,77 @@
+{
+  "id": "cinder",
+  "planet": "Cinder",
+  "course": "The Breakyard",
+  "extra": "slag",
+  "color": "#60baff",
+  "ink": "#225c92",
+  "guide": "Orange crosshairs mark Exposed. A volley that hits you here gets +1 damage before prevention unless you have Plated. Enter a green Depot to reload 1.",
+  "foot": "Exposed    /    +1 per hitting volley, before prevention. Plated ignores the bonus.     Depot    /    Reload 1 on entry.",
+  "themes": [
+    [
+      "exposed",
+      "Exposed",
+      "#a5451f",
+      "#ffa45b",
+      "target"
+    ],
+    [
+      "depots",
+      "Depot",
+      "#156446",
+      "#80e998",
+      "crate"
+    ]
+  ],
+  "intro": "The last navy on Cinder sold its fleet for scrap. Every year the shipbreakers auction one last prize. The winning crew gets the salvage rights to an entire battleship, right down to the guns.",
+  "tips": [
+    "Plated. Seeker range 3. Each required checkpoint cools 3. After Free Up, Cool 1.",
+    "Keep heading on a Rub in gears 1–3. Prevent 1 on a severe crash. Each required checkpoint cools 1.",
+    "Plated. Down and Double Down cool 3. Pulse checks the locked hex after movement.",
+    "Plated. Cool 1 after Free Up. The cannon needs its target directly ahead after movement."
+  ],
+  "plays": [
+    "Rook bought a rangefinder from a cruiser and built Hellkite around it. Pick a target on the drag strip. Fire at a car that will still be in range and on a crosshair after its move.",
+    "Mull used to tow the hulls into the yard. He still drives his tug. Let the pack unload its weapons on the straight, then cut across the merge. Reactive Armor readies when you earn a checkpoint.",
+    "Hex learned to read a ship’s fault lines through a welding visor. Lock Pulse when you expect a Brake or an empty stack. Perfect Line lets you rearrange your remaining moves before a reveal.",
+    "Fuse cuts through bulkheads with a drill salvaged from a mine. Draft behind a rival to set up the cannon. Save Afterburner for a straight where two extra hexes will carry you out of the firing lane."
+  ],
+  "rules": [
+    [
+      "Exposed",
+      "An orange crosshair adds 1 damage to a volley that hits a car there. Check the target’s final hex after all movement. Add once per target before Guard and armor, even if several cars hit."
+    ],
+    [
+      "Plated",
+      "Ignore the Exposed bonus. Normal hits still hurt. Multiple sources of Plated give the same protection."
+    ],
+    [
+      "Depot",
+      "Enter a green crate hex to reload 1 weapon charge, up to 2. First resolve contact. Each surviving entrant reloads, even on bonus movement. Staying put gives nothing."
+    ],
+    [
+      "Timing",
+      "Pay for shots when responses are revealed. Ammo picked up this step is available from the next reveal. A car that wrecks or finishes before shots cannot be hit."
+    ],
+    [
+      "Example",
+      "Two Seekers hit an Exposed car for 2 each. Total 4, add 1 for the hex and prevent 2 with Reactive Armor. Lose 3 hull. With Plated the same volley costs 2 hull."
+    ]
+  ],
+  "reminder": "Watch the target’s final hex. Only a hitting volley gets the Exposed bonus. Enter a Depot to reload 1, up to 2.",
+  "gates": "blue",
+  "codes": [
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "E08",
+    "T08",
+    "A14",
+    "U11"
+  ]
+}

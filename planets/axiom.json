@@ -1,0 +1,75 @@
+{
+  "id": "axiom",
+  "planet": "Axiom",
+  "course": "The Clockwork Exchange",
+  "extra": "clocks",
+  "tokens": true,
+  "surface": [
+    "#465363",
+    "#3b4858"
+  ],
+  "color": "#8af2ed",
+  "ink": "#b3323c",
+  "gates": "red",
+  "guide": "End your stack on a cyan Pad and choose Hold at cleanup to Cool 2. Regulator adds Cool 1 on any Hold, even on another world.",
+  "foot": "Pad    /    Hold on cyan to Cool 2. Regulator adds Cool 1 on any course. Check at the shift, after every stack ends.",
+  "themes": [
+    [
+      "pads",
+      "Pad",
+      "#126780",
+      "#86fff0",
+      "Ⅱ"
+    ]
+  ],
+  "intro": "The machines of Axiom eliminated rush hour by giving every vehicle an exact second to leave home. Then a sorting arm arrived early. The engineers built a track around the fault and started timing it.",
+  "tips": [
+    "Regulator. Hold to Cool 1 anywhere or 3 on a Pad. Stack three turns in gears 2–4. Boost, Burst and Swerve cost 1 less.",
+    "Keep your heading on a Rub in gears 1–3. Prevent 1 on a pileup and 2 on a head-on. One extra Forward in fourth.",
+    "Regulator. Up costs 0. Down and Double Down cool 3. Swerve, Boost and Burst cost 1 less. Cool 1 at each required gate.",
+    "Extend each weapon ray by one hex. Cool 1 and Reload 1 at a required gate. Free Up cools 2. One extra Forward in fifth."
+  ],
+  "plays": [
+    "Iso schedules a cooling stop to the millisecond. Count your moves to the next Pad and spend the heat you expect to get back.",
+    "Servo Nine was built to push freight. Take the seven-card fourth gear and arrive at a Pad with enough steering left to defend it.",
+    "Octet keeps eight racing lines in memory. Use Perfect Line to rearrange the cards still in your stack if a rival spoils your first approach.",
+    "Prime used to inspect express trains in motion. Watch for a hot rival creeping up on a Pad. They make an easy target if they slow down to stay there."
+  ],
+  "rules": [
+    [
+      "Pad",
+      "At cleanup, choose Hold on a cyan Pad to Cool 2. Check your hex after everyone finishes moving. Driving over a Pad gives nothing."
+    ],
+    [
+      "Regulator",
+      "Cool 1 on a legal Hold anywhere, even on another course. On a Pad, Cool 3 total. Extra Regulators give no further cooling."
+    ],
+    [
+      "Timing",
+      "Reveal shifts together. Each racer who chose Hold cools once. Sharing allows Hold. Staying on the same Pad for another cycle can pay again."
+    ],
+    [
+      "Limits",
+      "Wreck recovery, pit service and Forced Down give no Hold cooling. A failed shift gives none either. Heat never goes below zero."
+    ],
+    [
+      "Example",
+      "Finish on a Pad in gear 3 at 4 heat. Hold to keep gear 3 and go to 2 heat. With Regulator, go to 1 heat instead. Choose Up and the Pad gives nothing."
+    ]
+  ],
+  "reminder": "Leave your piece where it finishes. At the normal shift reveal, zero fingers means Hold. Check cooling then. No new marker is needed.",
+  "codes": [
+    "D72",
+    "D73",
+    "D74",
+    "D75",
+    "F62",
+    "F63",
+    "F64",
+    "F65",
+    "E19",
+    "T19",
+    "A25",
+    "U22"
+  ]
+}

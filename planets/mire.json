@@ -1,0 +1,75 @@
+{
+  "id": "mire",
+  "planet": "Mire",
+  "course": "The Crawdad 500",
+  "extra": "bayou",
+  "tokens": true,
+  "surface": [
+    "#314d3d",
+    "#293f35"
+  ],
+  "color": "#efc970",
+  "ink": "#af5226",
+  "gates": "orange",
+  "guide": "Enter a brown Bog and lose the remaining bonus hexes of this step. Keep the rest of your stack. Paddle lets you power through.",
+  "foot": "Bog    /    Lose the remaining bonus moves of this step on entry. Paddle ignores Bog. Normal movement continues next step.",
+  "themes": [
+    [
+      "bog",
+      "Bog",
+      "#70601f",
+      "#ffe489",
+      "≋"
+    ]
+  ],
+  "intro": "Auntie Goo started the Crawdad 500 to settle a bet about a washing machine motor. Nobody remembers who won, but the motor’s still running. You can hear it in the top end of Skeet’s fanboat from three bends away.",
+  "tips": [
+    "Paddle. Swerve, Boost and Burst cost 1 less. Cool 2 after Free Up. Three turns in gear 2.",
+    "Cool 1 at a required gate. Add a Forward in fourth. Prevent 1 on a pileup and 2 on a head-on. Deal 1 more on a Rub in gears 4–5.",
+    "Paddle. Up costs 0. Cool 2 at each required gate. Three turns in gears 3 and 4. Add a Forward in fifth.",
+    "Boost, Burst and Swerve cost 1 less. Cool 2 at each required gate. Extend each weapon ray by one hex."
+  ],
+  "plays": [
+    "Skeet salvaged Flathead’s fan from a crop duster that never quite got airborne. Aim straight across the deepest mud with Afterburner.",
+    "Auntie Goo has won every trophy except the one she welded herself. Keep the truck on dry ground for Burst. Full Send only gets you through traffic.",
+    "Clutch replaces his rocket nozzle after every heat. The paddles carry him over the mud. Look for a turn late in fourth to set up a full eight-card straight.",
+    "Lulubelle hunts by the light of a swarm of fireflies. If someone is about to bog down, check whether your shot will still reach after you move."
+  ],
+  "rules": [
+    [
+      "Bog",
+      "Enter a brown Bog and cancel the rest of your bonus movement this step. Keep the hex you entered. Keep playing your stack next step."
+    ],
+    [
+      "Paddle",
+      "Ignore the Bog. Apply contact, walls and other effects as usual. A Paddle cannot restore movement already lost. Two Paddles work like one."
+    ],
+    [
+      "Entry",
+      "Check after contact on every move. Starting on a Bog costs nothing. If the first bonus lands in a Bog, skip the second. Full Send only protects against car contact."
+    ],
+    [
+      "Costs",
+      "Pay and exhaust as usual even when the Bog cuts you short. For a two-hex Draft gap, check Free Up from the actual final positions."
+    ],
+    [
+      "Example",
+      "Reveal Forward and play Burst. If you enter a Bog on Forward, move one hex total. If the first bonus finds mud, move two. With Paddle and a clear path, move three."
+    ]
+  ],
+  "reminder": "You never need a mud marker. Entering the Bog cuts this step short. On the next reveal, drive normally.",
+  "codes": [
+    "D68",
+    "D69",
+    "D70",
+    "D71",
+    "F58",
+    "F59",
+    "F60",
+    "F61",
+    "E18",
+    "T18",
+    "A24",
+    "U21"
+  ]
+}

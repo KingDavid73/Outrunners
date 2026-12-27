@@ -4,7 +4,8 @@ import {catalog,routeAdvance,zone} from './track-catalog.mjs';
 export async function trackEngine({transformSource}={}){return roadEngine({transformSource:s=>{
  const rep=(a,b)=>{assert.ok(s.includes(a),'Track hook missing '+a);s=s.replace(a,b);};
  s+='\nconst COURSE_DEFS='+JSON.stringify(Object.fromEntries(Object.entries(catalog).filter(([,c])=>!c.legacy)))+';\nconst zone='+zone.toString()+';\nconst routeAdvance='+routeAdvance.toString()+';\n';
- rep("export const CIRCUITS = { road:","export const CIRCUITS = { figure8:{name:'Crossroads Eight'},city:{name:'City Scramble'},rally:{name:'Switchback Rally'},road:");
+ const courses=Object.entries(catalog).filter(([,c])=>!c.legacy).map(([id,c])=>JSON.stringify(id)+':{name:'+JSON.stringify(c.name)+'},').join('');
+ rep("export const CIRCUITS = { road:","export const CIRCUITS = { "+courses+"road:");
  rep("  if (!CIRCUITS[circuit]) throw new Error('Unknown circuit.');", "  if (!CIRCUITS[circuit]) throw new Error('Unknown circuit.');if(['city','rally'].includes(circuit)&&laps!==1)throw new Error('City and rally use a single route, not laps.');");
  rep("if(circuit==='road')return", "if(COURSE_DEFS[circuit])return COURSE_DEFS[circuit].road.some(c=>c.q===q&&c.r===r);if(circuit==='road')return");
  rep('function progress(race, car, from) {',`function progress(race,car,from){

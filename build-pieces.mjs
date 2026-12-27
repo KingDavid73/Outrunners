@@ -7,6 +7,10 @@ const pics={D01:'mara-voss',D02:'iri-vale',D03:'dax-rook',D04:'sol-renn',D10:'ju
 const groups={D:'Driver',F:'Frame',E:'Engine',T:'Tires',A:'Body',U:'Utility',S:'Signature'};
 const colors={D:'#78dce1',F:'#ffb262',E:'#ff9167',T:'#d2ed8a',A:'#9cd6ba',U:'#9ecaff',S:'#ffcc65'};
 const panels={
+ brine:'D24 D25 D26 D27 F14 F15 F16 F17 E07',
+ salt:'T07 A13 U10',
+ aerie:'D20 D21 D22 D23 F10 F11 F12 F13 T06',
+ bells:'E06 A12 U09',
  overpass:'F07 F08 F09 E04 E05 T05 A10 A11 U08',
  power:'E00 E01 E02 E03 T00 T01 T02 T03 T04',
  armor:'A00 A01 A02 A03 A04 A05 A06 A07 A08',
@@ -14,6 +18,13 @@ const panels={
  specials:'S01 S02 S03 S04 S05 S06 S07 S08 S09',
  pilots:'D05 D06 D07 D08 D09 F06 S10'
 };
+import {readdir} from 'node:fs/promises';
+for(const file of (await readdir('planets')).filter(n=>n.endsWith('.json')).sort()){
+ const s=JSON.parse(await readFile('planets/'+file,'utf8'));
+ const codes=s.codes;
+ panels[s.id]=codes.slice(0,9).join(' ');
+ panels[s.extra]=codes.slice(9).join(' ');
+}
 const locations=new Map();
 for(const [file,list] of Object.entries(panels))list.split(' ').forEach((id,i)=>locations.set(id,[file,i]));
 function tile(file,i,n=3,cls='picture'){

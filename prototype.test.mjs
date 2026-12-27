@@ -18,7 +18,7 @@ function duel(name,signature){
  r.cars.forEach((c,i)=>Object.assign(c,{q:i*2,r:-7,gear:3,facing:0,plan:Array(5).fill('F'),action:'pass'}));
  return r;
 }
-test('All garage presets have legal starts on six circuits',()=>{
+test('All garage presets have legal starts on all circuits',()=>{
  for(const track of Object.keys(E.CIRCUITS))for(const name of Object.keys(library.presets)){
   const r=E.createRace(1,1,track,'garage','burst',false,[rig(name)]);
   const c=r.cars[0];assert.equal(c.buildIds.length,6);assert.equal(E.stackLength(c),3);
@@ -78,7 +78,7 @@ test('All human control preserves manual stacks and responses',()=>{
  B.respondBots(r);
  assert.deepEqual(r,original);
 });
-test('All four profiles race all six courses with the original and expanded presets',()=>{
+test('All four profiles race all courses with the original and expanded presets',()=>{
  const builds=Object.entries(library.presets).map(([name,b])=>({...b,name,tuning:'burst'}));
  for(const [i,id] of Object.keys(E.CIRCUITS).entries()){
   const offset=i%3*8;
@@ -103,7 +103,7 @@ import * as T from './tabletop.js';
 import {faces,boards} from './table-assets.js';
 import {existsSync} from 'node:fs';
 test('Tabletop print assets cover every card and board and align with road hexes',()=>{
- assert.equal(Object.keys(faces).length,80);
+ assert.equal(Object.keys(faces).length,104+12*Object.keys(boards).filter(k=>!['sprint','ring','road','city','rally','figure8','aerie','brine'].includes(k)).length);
  for(const name of [...Object.keys(faces),...Object.keys(boards)])assert.ok(existsSync('art/table/'+name+'.png'),name);
  for(const id of Object.keys(E.CIRCUITS)){
   const g=T.boardGeometry(id);

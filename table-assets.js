@@ -1,4 +1,4 @@
-export const boards={"ring": [528, 468, 264.0, 234.0], "road": [564, 426, 313.25, 256.3012701892219], "figure8": [434, 376, 217.0, 188.0], "city": [564, 392, 282.0, 196.0], "rally": [740, 244, 376.25, 176.12658773652743], "sprint": [328, 271, 164, 135.5]};
+export const boards={"aurum": [542, 376, 271, 188], "bloom": [542, 376, 277.25, 188], "cinder": [542, 376, 264.75, 188], "nexus": [542, 376, 271, 166.34936490538905], "riviera": [542, 376, 271, 177.17468245269453], "vesper": [542, 376, 271, 188], "wyrm": [542, 376, 271, 188], "brine": [542, 376, 271, 198.82531754730547], "aerie": [542, 376, 283.5, 188], "ring": [528, 468, 264, 234], "road": [564, 426, 313.25, 256.3012701892219], "figure8": [434, 376, 217, 188], "city": [564, 392, 282, 196], "rally": [740, 244, 376.25, 176.12658773652743], "sprint": [328, 271, 164, 135.5], "marrow": [542, 376, 271, 188], "laguna": [542, 376, 271, 188], "veil": [542, 376, 271, 188], "mire": [542, 376, 271, 166.34936490538905], "axiom": [542, 376, 271.0, 188.0]};
 export const faces={
  "hand0": [
   "Move",
@@ -311,6 +311,78 @@ export const faces={
   "A11",
   "OUTRUNNERS"
  ],
+ "A12": [
+  "Body",
+  "2 PT",
+  "Keel Guard",
+  "Add 1 to maximum hull. On a head-on or pileup, Prevent 1. You still stop.",
+  "A12",
+  "OUTRUNNERS"
+ ],
+ "A13": [
+  "Body",
+  "2 PT",
+  "Rib Cage",
+  "Add 1 to maximum hull. Keep your heading on a Rub in gears 1\u20133.",
+  "A13",
+  "OUTRUNNERS"
+ ],
+ "A14": [
+  "Body",
+  "1 PT",
+  "Blast Skirt",
+  "Add 1 to maximum hull. Plated. Ignore the Exposed bonus.",
+  "A14",
+  "OUTRUNNERS"
+ ],
+ "A15": [
+  "Body",
+  "2 PT",
+  "Bark Shell",
+  "Add 1 to maximum hull. Cool 1 at each required checkpoint.",
+  "A15",
+  "OUTRUNNERS"
+ ],
+ "A16": [
+  "Body",
+  "2 PT",
+  "Silver Foil",
+  "Add 1 to maximum hull. Cool 2 after Free Up.",
+  "A16",
+  "OUTRUNNERS"
+ ],
+ "A17": [
+  "Body",
+  "2 PT",
+  "Lion Shield",
+  "Add 1 to maximum hull. Prevent 1 on your first wall hit each cycle. You still stop and gain heat.",
+  "A17",
+  "OUTRUNNERS"
+ ],
+ "A18": [
+  "Body",
+  "2 PT",
+  "Gravity Well",
+  "Add 1 to maximum hull. On a head-on or pileup, Prevent 1. You still stop.",
+  "A18",
+  "OUTRUNNERS"
+ ],
+ "A19": [
+  "Body",
+  "2 PT",
+  "Alloy Body",
+  "Add 1 to maximum hull. Raise heat capacity by 1, up to 7.",
+  "A19",
+  "OUTRUNNERS"
+ ],
+ "A20": [
+  "Body",
+  "2 PT",
+  "Bronze Lion Plate",
+  "Add 1 to maximum hull. Keep your heading on a Rub in gears 1\u20133.",
+  "A20",
+  "OUTRUNNERS"
+ ],
  "D02": [
   "Driver",
   "2 PT",
@@ -391,6 +463,294 @@ export const faces={
   "D14",
   "OUTRUNNERS"
  ],
+ "D20": [
+  "Driver",
+  "1 PT",
+  "Sela Quill",
+  "Bank. On an aligned ramp Forward, Swerve to Launch and turn at touchdown.",
+  "D20",
+  "OUTRUNNERS"
+ ],
+ "D21": [
+  "Driver",
+  "2 PT",
+  "Bront",
+  "Straight Launch costs 0 heat. When you earn a required checkpoint, Cool 1.",
+  "D21",
+  "OUTRUNNERS"
+ ],
+ "D22": [
+  "Driver",
+  "2 PT",
+  "Tavi Reef",
+  "Keep your heading on a Rub in gears 1\u20133. After you use Free Up, Cool 1.",
+  "D22",
+  "OUTRUNNERS"
+ ],
+ "D23": [
+  "Driver",
+  "1 PT",
+  "Nox Bell",
+  "You may stack three turns in gear 2.",
+  "D23",
+  "OUTRUNNERS"
+ ],
+ "D24": [
+  "Driver",
+  "1 PT",
+  "Paz Flint",
+  "Grip. Enter Rough for 1 heat instead of 2 in gears 3\u20135.",
+  "D24",
+  "OUTRUNNERS"
+ ],
+ "D25": [
+  "Driver",
+  "2 PT",
+  "Orris Deep",
+  "Cool 1 at each required checkpoint. Down and Double Down cool 3 instead of 2.",
+  "D25",
+  "OUTRUNNERS"
+ ],
+ "D26": [
+  "Driver",
+  "2 PT",
+  "Kara Vane",
+  "Keep your heading on a Rub in gears 1\u20133. Reload 1 charge at each required checkpoint.",
+  "D26",
+  "OUTRUNNERS"
+ ],
+ "D27": [
+  "Driver",
+  "2 PT",
+  "Lumen",
+  "Swerve costs 1 less heat. Cool 1 at each required checkpoint.",
+  "D27",
+  "OUTRUNNERS"
+ ],
+ "D28": [
+  "Driver",
+  "2 PT",
+  "Rook Vale",
+  "Add 1 to your weapon arc range. Cool 1 at each required checkpoint.",
+  "D28",
+  "OUTRUNNERS"
+ ],
+ "D29": [
+  "Driver",
+  "2 PT",
+  "Mull",
+  "Keep your heading on a Rub in gears 1\u20133. On a head-on or pileup, Prevent 1. You still stop.",
+  "D29",
+  "OUTRUNNERS"
+ ],
+ "D30": [
+  "Driver",
+  "2 PT",
+  "Hex",
+  "Plated. Ignore the Exposed bonus. Down and Double Down cool 3 instead of 2.",
+  "D30",
+  "OUTRUNNERS"
+ ],
+ "D31": [
+  "Driver",
+  "2 PT",
+  "Fuse",
+  "Boost and Burst cost 1 less heat. Cool 1 after you use Free Up.",
+  "D31",
+  "OUTRUNNERS"
+ ],
+ "D32": [
+  "Driver",
+  "2 PT",
+  "Pip",
+  "Graft. Repair 1 when you collect Nectar. Cool 1 after Free Up.",
+  "D32",
+  "OUTRUNNERS"
+ ],
+ "D33": [
+  "Driver",
+  "2 PT",
+  "Mina Moss",
+  "Swerve costs 1 less heat. Prevent 1 on your first wall hit each cycle. You still stop and gain heat.",
+  "D33",
+  "OUTRUNNERS"
+ ],
+ "D34": [
+  "Driver",
+  "2 PT",
+  "Katydid",
+  "Up costs 0 heat. Keep your heading on a Rub in gears 1\u20133.",
+  "D34",
+  "OUTRUNNERS"
+ ],
+ "D35": [
+  "Driver",
+  "2 PT",
+  "Dr. Spore",
+  "Cool 2 at each required checkpoint.",
+  "D35",
+  "OUTRUNNERS"
+ ],
+ "D36": [
+  "Driver",
+  "2 PT",
+  "Alva North",
+  "Studs. Turn normally on ice. Cool 1 at each required checkpoint.",
+  "D36",
+  "OUTRUNNERS"
+ ],
+ "D37": [
+  "Driver",
+  "2 PT",
+  "Sable",
+  "Swerve costs 1 less heat. Cool 1 after Free Up.",
+  "D37",
+  "OUTRUNNERS"
+ ],
+ "D38": [
+  "Driver",
+  "2 PT",
+  "Boris Blue",
+  "Stack up to three turns in gears 3 and 4. Keep your heading on a Rub in gears 1\u20133.",
+  "D38",
+  "OUTRUNNERS"
+ ],
+ "D39": [
+  "Driver",
+  "2 PT",
+  "Vega",
+  "Up costs 0 heat. Cool 1 at each required checkpoint.",
+  "D39",
+  "OUTRUNNERS"
+ ],
+ "D40": [
+  "Driver",
+  "2 PT",
+  "Sabine",
+  "Swerve costs 1 less heat. Keep your heading on a Rub in gears 1\u20133.",
+  "D40",
+  "OUTRUNNERS"
+ ],
+ "D41": [
+  "Driver",
+  "2 PT",
+  "Brindle",
+  "Boost and Burst cost 1 less heat. Cool 1 at each required checkpoint.",
+  "D41",
+  "OUTRUNNERS"
+ ],
+ "D42": [
+  "Driver",
+  "2 PT",
+  "Orra",
+  "Spellbound. Enter a Rune to ready Boost too. Cool 1 after Free Up.",
+  "D42",
+  "OUTRUNNERS"
+ ],
+ "D43": [
+  "Driver",
+  "2 PT",
+  "Odo",
+  "On a head-on or pileup, Prevent 1. You still stop. Cool 1 at each required checkpoint.",
+  "D43",
+  "OUTRUNNERS"
+ ],
+ "D44": [
+  "Driver",
+  "2 PT",
+  "Sola",
+  "Sync. Cool 1 after each portal transit. Up costs 0 heat.",
+  "D44",
+  "OUTRUNNERS"
+ ],
+ "D45": [
+  "Driver",
+  "2 PT",
+  "K-0",
+  "Keep your heading on a Rub in gears 1\u20133. Prevent 1 on your first wall hit each cycle. You still stop and gain heat.",
+  "D45",
+  "OUTRUNNERS"
+ ],
+ "D46": [
+  "Driver",
+  "2 PT",
+  "Nyri",
+  "Swerve costs 1 less heat. Cool 2 after Free Up.",
+  "D46",
+  "OUTRUNNERS"
+ ],
+ "D47": [
+  "Driver",
+  "2 PT",
+  "Kepler",
+  "Stack up to three turns in gear 2. Cool 1 at each required checkpoint.",
+  "D47",
+  "OUTRUNNERS"
+ ],
+ "D48": [
+  "Driver",
+  "2 PT",
+  "Lucia",
+  "Heel-toe. Ignore hairpins in gear 4. Cool 1 at each required checkpoint.",
+  "D48",
+  "OUTRUNNERS"
+ ],
+ "D49": [
+  "Driver",
+  "2 PT",
+  "Marcel",
+  "Swerve costs 1 less heat. Cool 1 after Free Up.",
+  "D49",
+  "OUTRUNNERS"
+ ],
+ "D50": [
+  "Driver",
+  "2 PT",
+  "Ada",
+  "Stack up to three turns in gear 2. Up costs 0 heat.",
+  "D50",
+  "OUTRUNNERS"
+ ],
+ "D51": [
+  "Driver",
+  "2 PT",
+  "Otto",
+  "Keep your heading on a Rub in gears 1\u20133. Cool 2 at each required checkpoint.",
+  "D51",
+  "OUTRUNNERS"
+ ],
+ "D52": [
+  "Driver",
+  "2 PT",
+  "Cassia",
+  "Fan Favorite. Cool 1 more when you earn Roar. Cool 1 after Free Up.",
+  "D52",
+  "OUTRUNNERS"
+ ],
+ "D53": [
+  "Driver",
+  "2 PT",
+  "Niko",
+  "Keep your heading on a Rub in gears 1\u20133. On a head-on or pileup, Prevent 1. You still stop.",
+  "D53",
+  "OUTRUNNERS"
+ ],
+ "D54": [
+  "Driver",
+  "2 PT",
+  "Zuri",
+  "Swerve costs 1 less heat. Cool 1 at each required checkpoint.",
+  "D54",
+  "OUTRUNNERS"
+ ],
+ "D55": [
+  "Driver",
+  "2 PT",
+  "Pell",
+  "Up costs 0 heat. Stack up to three turns in gear 2.",
+  "D55",
+  "OUTRUNNERS"
+ ],
  "E00": [
   "Engine",
   "0 PT",
@@ -421,6 +781,78 @@ export const faces={
   "Gate Cooler",
   "When you earn a required checkpoint, Cool 1.",
   "E05",
+  "OUTRUNNERS"
+ ],
+ "E06": [
+  "Engine",
+  "1 PT",
+  "Lift Fan",
+  "Straight Launch costs 0 heat.",
+  "E06",
+  "OUTRUNNERS"
+ ],
+ "E07": [
+  "Engine",
+  "1 PT",
+  "Tide Turbine",
+  "After you use Free Up, Cool 2.",
+  "E07",
+  "OUTRUNNERS"
+ ],
+ "E08": [
+  "Engine",
+  "1 PT",
+  "Furnace Core",
+  "Cool 2 at each required checkpoint.",
+  "E08",
+  "OUTRUNNERS"
+ ],
+ "E09": [
+  "Engine",
+  "1 PT",
+  "Sap Pump",
+  "Cool 3 after you use Free Up.",
+  "E09",
+  "OUTRUNNERS"
+ ],
+ "E10": [
+  "Engine",
+  "2 PT",
+  "Polar Dynamo",
+  "Cool 1 after Free Up. Cool 1 at each required checkpoint.",
+  "E10",
+  "OUTRUNNERS"
+ ],
+ "E11": [
+  "Engine",
+  "1 PT",
+  "Ember Bellows",
+  "Down and Double Down cool 3 instead of 2. Cool 1 after Free Up.",
+  "E11",
+  "OUTRUNNERS"
+ ],
+ "E12": [
+  "Engine",
+  "1 PT",
+  "Ion Pump",
+  "Cool 1 at each required checkpoint. Cool 2 after Free Up.",
+  "E12",
+  "OUTRUNNERS"
+ ],
+ "E13": [
+  "Engine",
+  "2 PT",
+  "Supercharger",
+  "Boost and Burst cost 1 less heat.",
+  "E13",
+  "OUTRUNNERS"
+ ],
+ "E14": [
+  "Engine",
+  "2 PT",
+  "Matched Reins",
+  "Boost and Burst cost 1 less heat.",
+  "E14",
   "OUTRUNNERS"
  ],
  "F05": [
@@ -463,6 +895,294 @@ export const faces={
   "F09",
   "OUTRUNNERS"
  ],
+ "F10": [
+  "Frame",
+  "3 PT",
+  "Sunskate",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F10",
+  "OUTRUNNERS"
+ ],
+ "F11": [
+  "Frame",
+  "3 PT",
+  "Belfry",
+  "7 hull \u00b7 5 heat \u00b7 gears 1\u20135. Keep your heading on a Rub in gears 1\u20133.",
+  "F11",
+  "OUTRUNNERS"
+ ],
+ "F12": [
+  "Frame",
+  "3 PT",
+  "Forktail",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Bank. Swerve on an aligned ramp Forward to Launch and turn at touchdown.",
+  "F12",
+  "OUTRUNNERS"
+ ],
+ "F13": [
+  "Frame",
+  "3 PT",
+  "Moon Moth",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Up costs 0 heat.",
+  "F13",
+  "OUTRUNNERS"
+ ],
+ "F14": [
+  "Frame",
+  "3 PT",
+  "Jackrabbit",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. Stack up to three turns in gears 3 and 4.",
+  "F14",
+  "OUTRUNNERS"
+ ],
+ "F15": [
+  "Frame",
+  "3 PT",
+  "Ironclad",
+  "7 hull \u00b7 5 heat \u00b7 gears 1\u20135. Grip. Enter Rough for 1 heat instead of 2 in gears 3\u20135.",
+  "F15",
+  "OUTRUNNERS"
+ ],
+ "F16": [
+  "Frame",
+  "3 PT",
+  "Sawtooth",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Boost and Burst cost 1 less heat.",
+  "F16",
+  "OUTRUNNERS"
+ ],
+ "F17": [
+  "Frame",
+  "3 PT",
+  "Glass Eel",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. Stack up to three turns in gear 2.",
+  "F17",
+  "OUTRUNNERS"
+ ],
+ "F18": [
+  "Frame",
+  "3 PT",
+  "Hellkite",
+  "6 hull \u00b7 6 heat \u00b7 gears 1\u20135. Plated. Ignore the Exposed bonus.",
+  "F18",
+  "OUTRUNNERS"
+ ],
+ "F19": [
+  "Frame",
+  "3 PT",
+  "Anvil",
+  "8 hull \u00b7 5 heat \u00b7 gears 1\u20135. Use standard movement and turn limits.",
+  "F19",
+  "OUTRUNNERS"
+ ],
+ "F20": [
+  "Frame",
+  "3 PT",
+  "Stinger",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. Stack up to three turns in gear 2.",
+  "F20",
+  "OUTRUNNERS"
+ ],
+ "F21": [
+  "Frame",
+  "3 PT",
+  "Cutworm",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Stack up to three turns in gears 3 and 4.",
+  "F21",
+  "OUTRUNNERS"
+ ],
+ "F22": [
+  "Frame",
+  "3 PT",
+  "Seedpod",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. Graft. Repair 1 when you collect Nectar.",
+  "F22",
+  "OUTRUNNERS"
+ ],
+ "F23": [
+  "Frame",
+  "3 PT",
+  "Kingfisher",
+  "6 hull \u00b7 6 heat \u00b7 gears 1\u20135. Stack up to three turns in gear 2.",
+  "F23",
+  "OUTRUNNERS"
+ ],
+ "F24": [
+  "Frame",
+  "3 PT",
+  "Orchid",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Swerve costs 1 less heat.",
+  "F24",
+  "OUTRUNNERS"
+ ],
+ "F25": [
+  "Frame",
+  "3 PT",
+  "Bullfrog",
+  "7 hull \u00b7 5 heat \u00b7 gears 1\u20135. Stack up to three turns in gears 3 and 4.",
+  "F25",
+  "OUTRUNNERS"
+ ],
+ "F26": [
+  "Frame",
+  "3 PT",
+  "Sundog",
+  "6 hull \u00b7 6 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F26",
+  "OUTRUNNERS"
+ ],
+ "F27": [
+  "Frame",
+  "3 PT",
+  "Icebreaker",
+  "7 hull \u00b7 5 heat \u00b7 gears 1\u20135. Studs. Turn normally on ice.",
+  "F27",
+  "OUTRUNNERS"
+ ],
+ "F28": [
+  "Frame",
+  "3 PT",
+  "Mirage",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. Boost and Burst cost 1 less heat.",
+  "F28",
+  "OUTRUNNERS"
+ ],
+ "F29": [
+  "Frame",
+  "3 PT",
+  "Astrolabe",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Stack up to three turns in gear 2. Down and Double Down cool 3.",
+  "F29",
+  "OUTRUNNERS"
+ ],
+ "F30": [
+  "Frame",
+  "3 PT",
+  "Paladin",
+  "6 hull \u00b7 6 heat \u00b7 gears 1\u20135. Stack up to three turns in gear 2.",
+  "F30",
+  "OUTRUNNERS"
+ ],
+ "F31": [
+  "Frame",
+  "3 PT",
+  "Grin",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F31",
+  "OUTRUNNERS"
+ ],
+ "F32": [
+  "Frame",
+  "3 PT",
+  "Firedrake",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. Stack up to three turns in gears 3 and 4.",
+  "F32",
+  "OUTRUNNERS"
+ ],
+ "F33": [
+  "Frame",
+  "3 PT",
+  "Bastion",
+  "8 hull \u00b7 5 heat \u00b7 gears 1\u20135. Use standard movement and turn limits.",
+  "F33",
+  "OUTRUNNERS"
+ ],
+ "F34": [
+  "Frame",
+  "3 PT",
+  "Comet",
+  "6 hull \u00b7 6 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F34",
+  "OUTRUNNERS"
+ ],
+ "F35": [
+  "Frame",
+  "3 PT",
+  "Drone",
+  "7 hull \u00b7 5 heat \u00b7 gears 1\u20135. Stack up to three turns in gears 3 and 4.",
+  "F35",
+  "OUTRUNNERS"
+ ],
+ "F36": [
+  "Frame",
+  "3 PT",
+  "Manta",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. Sync. Cool 1 after each portal transit.",
+  "F36",
+  "OUTRUNNERS"
+ ],
+ "F37": [
+  "Frame",
+  "3 PT",
+  "Eclipse",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Boost and Burst cost 1 less heat.",
+  "F37",
+  "OUTRUNNERS"
+ ],
+ "F38": [
+  "Frame",
+  "3 PT",
+  "Rosso",
+  "6 hull \u00b7 6 heat \u00b7 gears 1\u20135. Stack up to three turns in gears 3 and 4.",
+  "F38",
+  "OUTRUNNERS"
+ ],
+ "F39": [
+  "Frame",
+  "3 PT",
+  "Bleu",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. Heel-toe. Ignore hairpins in gear 4.",
+  "F39",
+  "OUTRUNNERS"
+ ],
+ "F40": [
+  "Frame",
+  "3 PT",
+  "Wasp",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F40",
+  "OUTRUNNERS"
+ ],
+ "F41": [
+  "Frame",
+  "3 PT",
+  "Silber",
+  "7 hull \u00b7 5 heat \u00b7 gears 1\u20135. Boost and Burst cost 1 less heat.",
+  "F41",
+  "OUTRUNNERS"
+ ],
+ "F42": [
+  "Frame",
+  "3 PT",
+  "Aquila",
+  "6 hull \u00b7 6 heat \u00b7 gears 1\u20135. Stack up to three turns in gears 3 and 4.",
+  "F42",
+  "OUTRUNNERS"
+ ],
+ "F43": [
+  "Frame",
+  "3 PT",
+  "Neptune",
+  "8 hull \u00b7 5 heat \u00b7 gears 1\u20135. Use standard movement and turn limits.",
+  "F43",
+  "OUTRUNNERS"
+ ],
+ "F44": [
+  "Frame",
+  "3 PT",
+  "Leo",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. Boost and Burst cost 1 less heat.",
+  "F44",
+  "OUTRUNNERS"
+ ],
+ "F45": [
+  "Frame",
+  "3 PT",
+  "Mercury",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F45",
+  "OUTRUNNERS"
+ ],
  "T03": [
   "Tires",
   "1 PT",
@@ -485,6 +1205,78 @@ export const faces={
   "Slipstream Slicks",
   "After you use Free Up, Cool 2.",
   "T05",
+  "OUTRUNNERS"
+ ],
+ "T06": [
+  "Tires",
+  "1 PT",
+  "Hollow Rims",
+  "Raise heat capacity by 1, up to 7.",
+  "T06",
+  "OUTRUNNERS"
+ ],
+ "T07": [
+  "Tires",
+  "1 PT",
+  "Salt Cleats",
+  "Grip. Enter Rough for 1 heat instead of 2 in gears 3\u20135.",
+  "T07",
+  "OUTRUNNERS"
+ ],
+ "T08": [
+  "Tires",
+  "1 PT",
+  "Slag Tires",
+  "Prevent 1 on your first wall hit each cycle. Still stop and gain heat. Cool 1 after Free Up.",
+  "T08",
+  "OUTRUNNERS"
+ ],
+ "T09": [
+  "Tires",
+  "1 PT",
+  "Pollen Tires",
+  "Raise heat capacity by 1, up to 7. Cool 1 after Free Up.",
+  "T09",
+  "OUTRUNNERS"
+ ],
+ "T10": [
+  "Tires",
+  "1 PT",
+  "Ice Spikes",
+  "Raise heat capacity by 1, up to 7. Keep your heading on a Rub in gears 1\u20133.",
+  "T10",
+  "OUTRUNNERS"
+ ],
+ "T11": [
+  "Tires",
+  "1 PT",
+  "Moonsteel Rims",
+  "Raise heat capacity by 1, up to 7. Cool 1 at each required checkpoint.",
+  "T11",
+  "OUTRUNNERS"
+ ],
+ "T12": [
+  "Tires",
+  "2 PT",
+  "Mag Clamps",
+  "Raise heat capacity by 1, up to 7. Swerve costs 1 less heat.",
+  "T12",
+  "OUTRUNNERS"
+ ],
+ "T13": [
+  "Tires",
+  "2 PT",
+  "Wire Wheels",
+  "Stack up to three turns in gears 3 and 4.",
+  "T13",
+  "OUTRUNNERS"
+ ],
+ "T14": [
+  "Tires",
+  "1 PT",
+  "Spoked Wheels",
+  "Cool 2 after you use Free Up.",
+  "T14",
   "OUTRUNNERS"
  ],
  "U00": [
@@ -533,6 +1325,78 @@ export const faces={
   "Jammer",
   "When you Brake, all shots targeting you this step miss.",
   "U08",
+  "OUTRUNNERS"
+ ],
+ "U09": [
+  "Utility",
+  "1 PT",
+  "Weather Vane",
+  "When you earn a required checkpoint, Cool 1.",
+  "U09",
+  "OUTRUNNERS"
+ ],
+ "U10": [
+  "Utility",
+  "1 PT",
+  "Mist Net",
+  "After you use Free Up, Cool 1.",
+  "U10",
+  "OUTRUNNERS"
+ ],
+ "U11": [
+  "Utility",
+  "1 PT",
+  "Cab Fan",
+  "Cool 1 at each required checkpoint.",
+  "U11",
+  "OUTRUNNERS"
+ ],
+ "U12": [
+  "Utility",
+  "1 PT",
+  "Root Kit",
+  "Graft. Repair 1 when you collect Nectar.",
+  "U12",
+  "OUTRUNNERS"
+ ],
+ "U13": [
+  "Utility",
+  "1 PT",
+  "Dewar Flask",
+  "Raise heat capacity by 1, up to 7.",
+  "U13",
+  "OUTRUNNERS"
+ ],
+ "U14": [
+  "Utility",
+  "1 PT",
+  "Wyrm Seal",
+  "Spellbound. Enter a Rune to ready Boost too. Pay the usual heat when you use it.",
+  "U14",
+  "OUTRUNNERS"
+ ],
+ "U15": [
+  "Utility",
+  "1 PT",
+  "Phase Coil",
+  "Sync. Cool 1 after each portal transit.",
+  "U15",
+  "OUTRUNNERS"
+ ],
+ "U16": [
+  "Utility",
+  "1 PT",
+  "Chronograph",
+  "Cool 1 after Free Up. Cool 1 at each required checkpoint.",
+  "U16",
+  "OUTRUNNERS"
+ ],
+ "U17": [
+  "Utility",
+  "1 PT",
+  "Victory Wreath",
+  "Fan Favorite. Cool 1 more when you earn Roar.",
+  "U17",
   "OUTRUNNERS"
  ],
  "S01": [
@@ -613,6 +1477,486 @@ export const faces={
   "Last Stand",
   "The next time you would wreck this cycle, keep 1 hull instead. One save only. Other penalties still apply.",
   "S10",
+  "OUTRUNNERS"
+ ],
+ "A21": [
+  "Body",
+  "1 PT",
+  "Chitin",
+  "Add 1 to maximum hull.",
+  "A21",
+  "OUTRUNNERS"
+ ],
+ "D56": [
+  "Driver",
+  "2 PT",
+  "Iva",
+  "Regrow. At each required checkpoint, if you have 1\u20133 hull, Repair 1.",
+  "D56",
+  "OUTRUNNERS"
+ ],
+ "D57": [
+  "Driver",
+  "2 PT",
+  "Kesh",
+  "Stack up to three turns in gears 3 and 4. Keep your heading on a Rub in gears 1\u20133.",
+  "D57",
+  "OUTRUNNERS"
+ ],
+ "D58": [
+  "Driver",
+  "2 PT",
+  "Sister Coil",
+  "Swerve costs 1 less heat. Cool 1 at each required checkpoint.",
+  "D58",
+  "OUTRUNNERS"
+ ],
+ "D59": [
+  "Driver",
+  "2 PT",
+  "Miro",
+  "Extend your weapon arc by one hex along each ray. Reload 1 charge at each required checkpoint.",
+  "D59",
+  "OUTRUNNERS"
+ ],
+ "E15": [
+  "Engine",
+  "1 PT",
+  "Second Heart",
+  "Down and Double Down cool 3 instead of 2. Cool 1 at each required checkpoint.",
+  "E15",
+  "OUTRUNNERS"
+ ],
+ "F46": [
+  "Frame",
+  "3 PT",
+  "Eyetooth",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F46",
+  "OUTRUNNERS"
+ ],
+ "F47": [
+  "Frame",
+  "3 PT",
+  "Husk",
+  "8 hull \u00b7 5 heat \u00b7 gears 1\u20135. Use standard movement and turn limits.",
+  "F47",
+  "OUTRUNNERS"
+ ],
+ "F48": [
+  "Frame",
+  "3 PT",
+  "Vesicle",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. Stack up to three turns in gear 2.",
+  "F48",
+  "OUTRUNNERS"
+ ],
+ "F49": [
+  "Frame",
+  "3 PT",
+  "Scissorwing",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Boost and Burst cost 1 less heat.",
+  "F49",
+  "OUTRUNNERS"
+ ],
+ "T15": [
+  "Tires",
+  "1 PT",
+  "Hookfeet",
+  "Keep your heading on a Rub in gears 1\u20133. Cool 1 after Free Up.",
+  "T15",
+  "OUTRUNNERS"
+ ],
+ "U18": [
+  "Utility",
+  "1 PT",
+  "Bud",
+  "Regrow. At each required checkpoint, if you have 1\u20133 hull, Repair 1.",
+  "U18",
+  "OUTRUNNERS"
+ ],
+ "A22": [
+  "Body",
+  "2 PT",
+  "Bubble Shell",
+  "Add 1 to maximum hull. Raise heat capacity by 1, up to 7.",
+  "A22",
+  "OUTRUNNERS"
+ ],
+ "D60": [
+  "Driver",
+  "2 PT",
+  "Mika",
+  "Carve. You can also Surf on Left or Right with Pass. Cool 1 at each required checkpoint.",
+  "D60",
+  "OUTRUNNERS"
+ ],
+ "D61": [
+  "Driver",
+  "2 PT",
+  "Rio",
+  "Keep your heading on a Rub in gears 1\u20133. On a head-on or pileup, Prevent 1. You still stop.",
+  "D61",
+  "OUTRUNNERS"
+ ],
+ "D62": [
+  "Driver",
+  "2 PT",
+  "Pearl",
+  "Up costs 0 heat. Cool 1 after Free Up.",
+  "D62",
+  "OUTRUNNERS"
+ ],
+ "D63": [
+  "Driver",
+  "2 PT",
+  "Solis",
+  "Swerve costs 1 less heat. Cool 1 at each required checkpoint.",
+  "D63",
+  "OUTRUNNERS"
+ ],
+ "E16": [
+  "Engine",
+  "2 PT",
+  "Turbofan",
+  "Boost and Burst cost 1 less heat.",
+  "E16",
+  "OUTRUNNERS"
+ ],
+ "F50": [
+  "Frame",
+  "3 PT",
+  "Bubblejet",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F50",
+  "OUTRUNNERS"
+ ],
+ "F51": [
+  "Frame",
+  "3 PT",
+  "Tangelo",
+  "7 hull \u00b7 5 heat \u00b7 gears 1\u20135. Stack up to three turns in gears 3 and 4.",
+  "F51",
+  "OUTRUNNERS"
+ ],
+ "F52": [
+  "Frame",
+  "3 PT",
+  "Skipper",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. Stack up to three turns in gear 2.",
+  "F52",
+  "OUTRUNNERS"
+ ],
+ "F53": [
+  "Frame",
+  "3 PT",
+  "Mirai",
+  "6 hull \u00b7 6 heat \u00b7 gears 1\u20135. Boost and Burst cost 1 less heat.",
+  "F53",
+  "OUTRUNNERS"
+ ],
+ "T16": [
+  "Tires",
+  "2 PT",
+  "Hydrofoils",
+  "Swerve costs 1 less heat. Cool 1 after Free Up.",
+  "T16",
+  "OUTRUNNERS"
+ ],
+ "U19": [
+  "Utility",
+  "1 PT",
+  "Fin Kit",
+  "Carve. You can also Surf on Left or Right with Pass.",
+  "U19",
+  "OUTRUNNERS"
+ ],
+ "A23": [
+  "Body",
+  "1 PT",
+  "Spirit Silk",
+  "Raise heat capacity by 1, up to 7.",
+  "A23",
+  "OUTRUNNERS"
+ ],
+ "D64": [
+  "Driver",
+  "2 PT",
+  "Yune",
+  "Lantern. Cool 1 when you enter Mist and survive contact. Stack up to three turns in gear 2.",
+  "D64",
+  "OUTRUNNERS"
+ ],
+ "D65": [
+  "Driver",
+  "2 PT",
+  "Toll",
+  "On a head-on or pileup, Prevent 1. You still stop. Down and Double Down cool 3 instead of 2.",
+  "D65",
+  "OUTRUNNERS"
+ ],
+ "D66": [
+  "Driver",
+  "2 PT",
+  "Nacre",
+  "Prevent 1 on your first wall hit each cycle. Still stop and gain heat. Cool 1 at each required checkpoint.",
+  "D66",
+  "OUTRUNNERS"
+ ],
+ "D67": [
+  "Driver",
+  "2 PT",
+  "Vell",
+  "Boost and Burst cost 1 less heat. Reload 1 charge at each required checkpoint.",
+  "D67",
+  "OUTRUNNERS"
+ ],
+ "E17": [
+  "Engine",
+  "2 PT",
+  "Ghost Fire",
+  "Boost and Burst cost 1 less heat.",
+  "E17",
+  "OUTRUNNERS"
+ ],
+ "F54": [
+  "Frame",
+  "3 PT",
+  "Moonwake",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Stack up to three turns in gears 3 and 4.",
+  "F54",
+  "OUTRUNNERS"
+ ],
+ "F55": [
+  "Frame",
+  "3 PT",
+  "Pallbearer",
+  "8 hull \u00b7 5 heat \u00b7 gears 1\u20135. Use standard movement and turn limits.",
+  "F55",
+  "OUTRUNNERS"
+ ],
+ "F56": [
+  "Frame",
+  "3 PT",
+  "Mothlight",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F56",
+  "OUTRUNNERS"
+ ],
+ "F57": [
+  "Frame",
+  "3 PT",
+  "Dirge",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Cool 1 at each required checkpoint.",
+  "F57",
+  "OUTRUNNERS"
+ ],
+ "T17": [
+  "Tires",
+  "1 PT",
+  "Pall Wheels",
+  "Swerve costs 1 less heat.",
+  "T17",
+  "OUTRUNNERS"
+ ],
+ "U20": [
+  "Utility",
+  "1 PT",
+  "Wick",
+  "Lantern. Cool 1 when you enter Mist and survive contact.",
+  "U20",
+  "OUTRUNNERS"
+ ],
+ "A24": [
+  "Body",
+  "1 PT",
+  "Tin Roof",
+  "Add 1 to maximum hull.",
+  "A24",
+  "OUTRUNNERS"
+ ],
+ "D68": [
+  "Driver",
+  "2 PT",
+  "Skeet",
+  "Paddle. Ignore Bog. Swerve costs 1 less heat.",
+  "D68",
+  "OUTRUNNERS"
+ ],
+ "D69": [
+  "Driver",
+  "2 PT",
+  "Auntie Goo",
+  "On a head-on or pileup, Prevent 1. You still stop. Cool 1 at each required checkpoint.",
+  "D69",
+  "OUTRUNNERS"
+ ],
+ "D70": [
+  "Driver",
+  "2 PT",
+  "Clutch",
+  "Stack up to three turns in gears 3 and 4. Up costs 0 heat.",
+  "D70",
+  "OUTRUNNERS"
+ ],
+ "D71": [
+  "Driver",
+  "2 PT",
+  "Lulubelle",
+  "Add 1 to your weapon arc range. Cool 1 at each required checkpoint.",
+  "D71",
+  "OUTRUNNERS"
+ ],
+ "E18": [
+  "Engine",
+  "2 PT",
+  "Still Motor",
+  "Boost and Burst cost 1 less heat.",
+  "E18",
+  "OUTRUNNERS"
+ ],
+ "F58": [
+  "Frame",
+  "3 PT",
+  "Flathead",
+  "6 hull \u00b7 6 heat \u00b7 gears 1\u20135. Stack up to three turns in gear 2.",
+  "F58",
+  "OUTRUNNERS"
+ ],
+ "F59": [
+  "Frame",
+  "3 PT",
+  "Gator Jack",
+  "8 hull \u00b7 5 heat \u00b7 gears 1\u20135. Use standard movement and turn limits.",
+  "F59",
+  "OUTRUNNERS"
+ ],
+ "F60": [
+  "Frame",
+  "3 PT",
+  "Catfish",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F60",
+  "OUTRUNNERS"
+ ],
+ "F61": [
+  "Frame",
+  "3 PT",
+  "Skeeter",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. Boost and Burst cost 1 less heat.",
+  "F61",
+  "OUTRUNNERS"
+ ],
+ "T18": [
+  "Tires",
+  "1 PT",
+  "Mud Paddles",
+  "Paddle. Ignore Bog.",
+  "T18",
+  "OUTRUNNERS"
+ ],
+ "U21": [
+  "Utility",
+  "1 PT",
+  "Bilge Pump",
+  "Cool 2 at each required checkpoint.",
+  "U21",
+  "OUTRUNNERS"
+ ],
+ "A25": [
+  "Body",
+  "1 PT",
+  "Ceramics",
+  "Add 1 to maximum hull.",
+  "A25",
+  "OUTRUNNERS"
+ ],
+ "D72": [
+  "Driver",
+  "2 PT",
+  "Iso",
+  "Regulator. When you choose Hold, Cool 1. Stack up to three turns in gear 2.",
+  "D72",
+  "OUTRUNNERS"
+ ],
+ "D73": [
+  "Driver",
+  "2 PT",
+  "Servo Nine",
+  "Keep your heading on a Rub in gears 1\u20133. On a head-on or pileup, Prevent 1. You still stop.",
+  "D73",
+  "OUTRUNNERS"
+ ],
+ "D74": [
+  "Driver",
+  "2 PT",
+  "Octet",
+  "Swerve costs 1 less heat. Cool 1 at each required checkpoint.",
+  "D74",
+  "OUTRUNNERS"
+ ],
+ "D75": [
+  "Driver",
+  "2 PT",
+  "Prime",
+  "Extend your weapon arc by one hex along each ray. Reload 1 charge at each required checkpoint.",
+  "D75",
+  "OUTRUNNERS"
+ ],
+ "E19": [
+  "Engine",
+  "2 PT",
+  "Pulse Core",
+  "Boost and Burst cost 1 less heat.",
+  "E19",
+  "OUTRUNNERS"
+ ],
+ "F62": [
+  "Frame",
+  "3 PT",
+  "Vector",
+  "6 hull \u00b7 5 heat \u00b7 gears 1\u20135. Stack up to three turns in gears 3 and 4.",
+  "F62",
+  "OUTRUNNERS"
+ ],
+ "F63": [
+  "Frame",
+  "3 PT",
+  "Forge",
+  "8 hull \u00b7 5 heat \u00b7 gears 1\u20135. Use standard movement and turn limits.",
+  "F63",
+  "OUTRUNNERS"
+ ],
+ "F64": [
+  "Frame",
+  "3 PT",
+  "Lattice",
+  "5 hull \u00b7 7 heat \u00b7 gears 1\u20135. Boost and Burst cost 1 less heat.",
+  "F64",
+  "OUTRUNNERS"
+ ],
+ "F65": [
+  "Frame",
+  "3 PT",
+  "Redshift",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. In fifth gear add one Forward to your stack.",
+  "F65",
+  "OUTRUNNERS"
+ ],
+ "T19": [
+  "Tires",
+  "1 PT",
+  "Flywheels",
+  "Down and Double Down cool 3 instead of 2.",
+  "T19",
+  "OUTRUNNERS"
+ ],
+ "U22": [
+  "Utility",
+  "1 PT",
+  "Governor",
+  "Regulator. When you choose Hold, Cool 1.",
+  "U22",
   "OUTRUNNERS"
  ]
 };

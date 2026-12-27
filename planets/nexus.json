@@ -1,0 +1,77 @@
+{
+  "id": "nexus",
+  "planet": "Nexus",
+  "course": "The Foldway",
+  "extra": "singularity",
+  "color": "#ffc064",
+  "ink": "#9c530c",
+  "gates": "amber",
+  "guide": "Move onto violet IN and land on the matching turquoise OUT instead. Keep your heading. Check contact only at the exit. With Sync, Cool 1 if you survive the transit.",
+  "foot": "Portal    /    Land on matching OUT instead of IN. Keep heading. Resolve contact there. Sync survivors Cool 1.",
+  "themes": [
+    [
+      "portals",
+      "IN",
+      "#7134bf",
+      "#ddaaff",
+      "in"
+    ],
+    [
+      "outlets",
+      "OUT",
+      "#036b72",
+      "#8bfff1",
+      "out"
+    ]
+  ],
+  "intro": "Light from the first race is still circling the black hole. Station families book the same seats every year to watch their grandparents round the bend. The live race runs a few lanes closer to the edge.",
+  "tips": [
+    "Sync. Free Up cools 2. Up costs 0. Cool 1 at each required gate. Stack one more Forward in fifth.",
+    "Sync. Swerve costs 1 less. Keep heading on a Rub in gears 1–3. Prevent 1 on the first wall hit each cycle.",
+    "Sync. Swerve costs 2 less. Free Up cools 2. Down and Double Down cool 3. Prevent 1 in a head-on or pileup.",
+    "Boost and Burst cost 1 less. Up costs 0. Cool 2 at each required gate. Up to three turns in gear 2."
+  ],
+  "plays": [
+    "Sola raced the original freight loop before the rings opened. Approach the first exit from the long lane. A rival emerging alongside might give you a shot.",
+    "K-0 can predict every exit except its own. Swerve to change your approach. Use Hairpin to keep the next Swerve available.",
+    "Nyri grew up in the flooded observation deck. Fold through at an angle if you need the next move to carry you off the main line.",
+    "Kepler set the rings by hand. Check your heading at the second exit and use Perfect Line before a reveal to reorder your hidden moves."
+  ],
+  "rules": [
+    [
+      "Portal",
+      "Move onto violet IN and place your car directly on the matching turquoise OUT instead. Keep the move’s heading. One move pays for the whole trip. Driving onto OUT normally does nothing."
+    ],
+    [
+      "Contact",
+      "Check traffic at OUT together with all other arrivals. Skip the space between the rings. A car on OUT can leave as others arrive. A survivor with Sync cools 1 after transit contact."
+    ],
+    [
+      "Bonuses",
+      "Check every move, including Boost, Burst and Draft. Continue unused moves from OUT if still allowed. A sideways Draft keeps your heading even through a portal."
+    ],
+    [
+      "Range",
+      "Measure weapons and Draft on the board. A portal never extends range. Check a sideways Draft’s empty landing at OUT. Charges and heat are paid before travel."
+    ],
+    [
+      "Example",
+      "Face east one hex before IN 1. Forward puts you on OUT 1 facing east. Boost continues one hex east unless contact cancels it. Multiple copies of Sync still Cool 1."
+    ]
+  ],
+  "reminder": "Match the ring number. Only the landing counts. Contact can cancel bonus movement at the exit.",
+  "codes": [
+    "D44",
+    "D45",
+    "D46",
+    "D47",
+    "F34",
+    "F35",
+    "F36",
+    "F37",
+    "E12",
+    "T12",
+    "A18",
+    "U15"
+  ]
+}
