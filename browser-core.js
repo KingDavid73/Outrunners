@@ -108,7 +108,7 @@ function heat(race, car, amount) {
 
 function damage(race, car, amount) {
   if (car.wrecked) return;
-  car.hull -= amount; checkWreck(race, car);
+  car.hull -= Math.max(0,amount); checkWreck(race, car);
 }
 
 function crossedGate(from,to,gate,circuit){if(circuit==='road')return roadGate(from,to,gate);
@@ -127,7 +127,7 @@ function progress(race,car,from){
  if(COURSE_DEFS[race.circuit]){
    const def=COURSE_DEFS[race.circuit],oldState=from.routeState??0,n=routeAdvance(from,car,def),newLap=n.lap>from.lap;
    Object.assign(car,{routeState:n.routeState,started:n.started,checkpoint:n.checkpoint,lap:n.lap});
-   if(!newLap&&n.routeState!==oldState){const removed=car.mods?.checkpointCool?Math.min(car.balanced?2:1,car.heat):0;car.heat-=removed;
+   if(!newLap&&n.routeState!==oldState){const removed=car.mods?.checkpointCool?Math.min(car.mods.checkpointCooling??2,car.heat):0;car.heat-=removed;
      race.crossings.push({carId:car.id,kind:'checkpoint',gate:n.routeState,round:race.round,step:race.tick+1});
      if(car.mods?.checkpointCool)race.audit.push({type:'checkpointCool',car:car.id,removed,round:race.round});
    }
@@ -138,7 +138,7 @@ function progress(race,car,from){
 
   if (!crossedGate(from,car,car.checkpoint,race.circuit)) return;
   const gate = car.checkpoint;
-  if(car.mods?.checkpointCool&&gate!==0){const removed=Math.min(car.balanced?2:1,car.heat);car.heat-=removed;race.audit.push({type:'checkpointCool',car:car.id,removed,gate,round:race.round});}
+  if(car.mods?.checkpointCool&&gate!==0){const removed=Math.min(car.mods.checkpointCooling??2,car.heat);car.heat-=removed;race.audit.push({type:'checkpointCool',car:car.id,removed,gate,round:race.round});}
   if(gate===0&&car.started&&car.mods?.lapRefresh&&car.lap+1<race.laps){if(car.balanced){const removed=Math.min(2,car.heat);car.heat-=removed;race.audit.push({type:'lapCool',car:car.id,removed,round:race.round});}if(car.specialSpent){car.specialSpent=false;race.audit.push({type:'lapRefresh',car:car.id,round:race.round});}}
 
   race.crossings.push({ carId: car.id, gate, kind: gate === 0 ? (car.started ? 'lap' : 'start') : 'checkpoint', round: race.round, step: race.tick + 1 });
@@ -244,7 +244,7 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
       }
     }
     car.spentFocus=car.focus<selectionRace.cars.find(o=>o.id===car.id).focus;car.spend=false;
-    car.penetrated=false;car.evading=car.mods.evade&&['left','right'].includes(car.action)&&actionAllowed(car,next.tick,car.action);
+    car.penetrated=false;car.evading=valid&&(car.mods.evade&&['left','right'].includes(car.action)||car.mods.jammer&&car.action==='brake');
     car.burstActive=car.longBoost||car.power==='Speed';
     if(car.action==='fire'){
       const t=arc(car,selectionRace.cars,next.circuit).find(o=>o.id===car.pulseTarget);
@@ -385,22 +385,7 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
     }
     newContacts = [];
     for (let i=0;i<before.length;i++) for(let j=i+1;j<before.length;j++) if(same(destinations[i],destinations[j])) newContacts.push(pairId(before[i],before[j]));
-    next.cars.forEach((car, i) => {
-      Object.assign(car, destinations[i]);
-      if (!same(before[i], car)) {
-        
-
-        const crossings=next.crossings.length;
-        progress(next, car, before[i]);
-        if(next.crossings.slice(crossings).some(e=>e.kind==='checkpoint')){
-          if(car.mods.reactive&&car.shieldSpent){car.shieldSpent=false;next.audit.push({type:'refresh',car:car.id});}
-          if(car.mods.ace&&car.focus<2){car.focus++;next.audit.push({type:'focus',car:car.id});}
-        }
-        if(car.reload&&car.ammo<2&&next.crossings.slice(crossings).some(e=>e.kind==='checkpoint')){
-          car.ammo++;next.audit.push({type:'reload',car:car.id});
-        }
-      }
-    });
+    next.cars.forEach((car,i)=>Object.assign(car,destinations[i]));
     // Each car takes one collision penalty per substep, even in a pileup.
     const hit = new Set();
     encounters.forEach(([i, j]) => {
@@ -433,6 +418,19 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
       if(c.wrecked)event(other,'rubKO');
     }
     if(c.heavy)event(c,'collision');
+    });
+    next.cars.forEach((car, i) => {
+      if (!same(before[i], car)) {
+        const crossings=next.crossings.length;
+        progress(next, car, before[i]);
+        if(next.crossings.slice(crossings).some(e=>e.kind==='checkpoint')){
+          if(car.mods.reactive&&car.shieldSpent){car.shieldSpent=false;next.audit.push({type:'refresh',car:car.id});}
+          if(car.mods.ace&&car.focus<2){car.focus++;next.audit.push({type:'focus',car:car.id});}
+        }
+        if(car.reload&&car.ammo<2&&next.crossings.slice(crossings).some(e=>e.kind==='checkpoint')){
+          car.ammo=Math.min(2,car.ammo+(car.mods.reloadAmount??1));next.audit.push({type:'reload',car:car.id});
+        }
+      }
     });
     next.contacts = newContacts;
     for(const car of next.cars.filter(c=>c.lap>=next.laps&&!c.finishStamp)){car.finishStamp={round:next.round,step:next.tick+1,extraIndex:boostStep?extraIndex:0,boostStep};car.stalled=true;car.q=100+car.id;car.r=0;}
@@ -477,7 +475,7 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
       t.focus--;amount--;next.audit.push({type:'guard',car:t.id});
     }
     if(t.mods.shield&&!t.shieldSpent){
-      t.shieldSpent=true;amount=Math.max(0,amount-2);
+      t.shieldSpent=true;amount=Math.max(0,amount-(t.mods.reactive?2:3));
       next.audit.push({type:'shield',car:t.id});
     }
     if(amount>0)t.penetrated=true;const hunterHit=hits.some(h=>h.target===t&&h.shooter.profile==='Hunter');
@@ -497,7 +495,7 @@ export function resolveTick(race,{movementOnly=false,actionsOnly=false,reactive=
     }
   }
 
-  for(const shooter of next.cars)if(shooter.pilot==='D14'&&shooter.ammo<selectionRace.cars.find(o=>o.id===shooter.id).ammo){
+  for(const shooter of next.cars)if(shooter.pilot==='D14'&&pending.some(p=>p.shooter===shooter.id&&(p.kind==='fire'||p.kind==='pulse'))){
     gain(shooter);
     
     if(shooter.wrecked)continue;
@@ -535,8 +533,7 @@ export function nextRound(race, shifts = {}, recoveryFacings = {}) {
   for(const c of next.cars){c.activeRule=null;c.resetBoost=c.resetDraft=false;}
   shifts={...shifts};
   next.cars.forEach(car => {
-    if(shifts[car.id]===-2&&car.heat+2>car.heatCap)shifts[car.id]=0;
-    if(!car.wrecked&&!car.forcedDownshift&&Number(shifts[car.id])===-2&&car.gear<3)throw new Error('Double downshift requires gear 3 or higher.');
+    if(Number(shifts[car.id])===-2&&(car.gear<3||car.heat+2>car.heatCap))shifts[car.id]=0;
     if(!car.wrecked&&!car.forcedDownshift&&Number(shifts[car.id])===-2&&car.gear>=3)heat(next,car,2);
     if (car.wrecked) {
       car.hull = car.maxHull??RULES.hull; car.heat = 0; car.gear = 1;
@@ -548,7 +545,7 @@ export function nextRound(race, shifts = {}, recoveryFacings = {}) {
       if (![-2, -1, 0, 1].includes(shift)) throw new Error('Invalid shift.');
       if ((shift === -1 || shift === -2) && car.gear > 1) { car.gear = Math.max(1,car.gear+(shift===-2?-2:-1)); car.heat = Math.max(0, car.heat - 2-(car.mods?.cooling?1:0)); }
       if(shift===1&&next.cars.some(other=>other.id!==car.id&&same(other,car)))next.audit.push({type:'sharedHexUpshiftBlocked',round:next.round,car:car.id});
-      if (shift === 1 && car.gear < (car.mods.fort?4:RULES.maxGear) && !next.cars.some(other=>other.id!==car.id&&same(other,car))) { car.gear += 1; if(car.draftShift){next.audit.push({type:'freeDraftShiftUsed',round:next.round,car:car.id});if(car.mods?.sol)car.heat=Math.max(0,car.heat-1);}else heat(next,car,car.mods?.efficient?0:1); }
+      if (shift === 1 && car.gear < (car.mods.fort?4:RULES.maxGear) && !next.cars.some(other=>other.id!==car.id&&same(other,car))) { car.gear += 1; if(car.draftShift){next.audit.push({type:'freeDraftShiftUsed',round:next.round,car:car.id});if(car.mods?.sol)car.heat=Math.max(0,car.heat-(car.mods.draftCooling??1));}else heat(next,car,car.mods?.efficient?0:1); }
       if (car.wrecked) { car.hull = car.maxHull??RULES.hull; car.heat = 0; car.gear = 1; }
       else if (car.forcedDownshift) car.gear = Math.max(1, car.gear - 1);
     }
@@ -598,11 +595,11 @@ export function draftSelection(car,race){
   for(let gap=1;gap<=3;gap++){
     p=destination(p,'F');if(!road(p.q,p.r,race.circuit))return null;
     const occupants=race.cars.filter(c=>c.id!==car.id&&same(c,p));
-    if(occupants.length){const lead=occupants.find(c=>c.facing===car.facing&&!c.wrecked&&!c.stalled);if(!lead)return null;
+    if(occupants.length){const lead=occupants.find(c=>c.facing===car.facing&&!c.wrecked&&!c.stalled&&!c.serviceThisCycle);if(!lead)return null;
       const side=car.draftSide==='R'?'R':'L';
       if(gap===1&&car.gear===RULES.maxGear)return null;
       if(gap===1){const base=race.actionWindowOnly?car:intent(car,race.tick),t=destination(base,side);if(!road(t.q,t.r,race.circuit)||race.cars.some(c=>c.id!==car.id&&same(c,t)))return null;}
-      return {id:lead.id,ids:occupants.filter(o=>o.facing===car.facing&&!o.stalled&&!o.wrecked).map(o=>o.id),gap,side};
+      return {id:lead.id,ids:occupants.filter(o=>o.facing===car.facing&&!o.stalled&&!o.wrecked&&!o.serviceThisCycle).map(o=>o.id),gap,side};
     }
   }
   return null;

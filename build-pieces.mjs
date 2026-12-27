@@ -7,6 +7,7 @@ const pics={D01:'mara-voss',D02:'iri-vale',D03:'dax-rook',D04:'sol-renn',D10:'ju
 const groups={D:'Driver',F:'Frame',E:'Engine',T:'Tires',A:'Body',U:'Utility',S:'Signature'};
 const colors={D:'#78dce1',F:'#ffb262',E:'#ff9167',T:'#d2ed8a',A:'#9cd6ba',U:'#9ecaff',S:'#ffcc65'};
 const panels={
+ overpass:'F07 F08 F09 E04 E05 T05 A10 A11 U08',
  power:'E00 E01 E02 E03 T00 T01 T02 T03 T04',
  armor:'A00 A01 A02 A03 A04 A05 A06 A07 A08',
  utility:'A09 U00 U01 U03 U04 U05 U06 U07 F05',

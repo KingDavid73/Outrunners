@@ -2,6 +2,18 @@
 
 A local prototype for Tabletop 0.6. You control Car 1 by default. AI opponents use the simulation profiles. Supports 1–8 cars, six tracks, basic cars, four starters or custom builds, and 1–5 circuit laps. City and Rally use one route.
 
+## Overpass
+
+[Race on Crossroads Eight](index.html?field=overpass) · [Alternate field](index.html?field=alternates) · [Table replay](TABLE.html) · [Balance and playtime results](playtest/README.md)
+
+Open these pages through the local server. In the Garage, load either set of four rigs or mix individual parts. Check heat capacity and turns before spending the last point. Warnings identify cards without the matching weapon or driver. In the replay, compare Switchblade’s Boost to Brake while everyone else makes the same choices. Both outcomes use the live engine.
+
+- [Four-seat kit](output/pdf/Overpass.pdf) includes the rules, board, two fields, four hands and matching dashboards. Print 1–28 at actual size on A4. Include 29–35 for backs if playing without opaque sleeves. Add 36–43 for the alternate field.
+- [Two-page update](output/pdf/Overpass-update.pdf) is for owners of the full previous card library. It contains nine new designs, the two replacements and the build list.
+- [Complete card library](OUTRUNNERS-CARDS.pdf) includes duplicate parts for First Grid, one hand and matching backs. Print extra copies for duplicate custom builds.
+
+The table images [before](output/reveal.jpg) and [after driving](output/drive.jpg) are rendered at 4 pixels per millimeter. The layout assumes a 114 × 82 cm surface with spare cards in hand. Dashboard and token images come from the assembled PDF. To rebuild, run `npm run build`, `node build-print.mjs`, `python build-card-proof.py`, `python build-table-assets.py`, `node build-replay.mjs`, `python build-overpass.py`, then `python build-update.py`. The print build uses Windows fonts, ReportLab, Pillow, pypdf and Poppler. Serve TABLE.html to view the regenerated state.
+
 ## Physical play
 
 [Tabletop 0.6 and cut sheets](TABLETOP.html) · [Rulebook source](TABLETOP_RULES.md) · [Four printable references](PLAYER_REFERENCE.html). Use the current card sheets linked in section 11. Run `node build-print.mjs` to rebuild the handbook and decks.
@@ -20,7 +32,7 @@ The game opens with the illustrated Starter field. Switch **Track art** off or o
 
 **Drivers** sets each seat to Human, Reckless, Planner, Opportunist or Conservative independently of the build. **All human** restores manual testing. AI stacks commit before you plan. Responses use only public positions and the current reveal. AI drivers handle their own shifts, recovery headings, Focus and Signatures.
 
-**Garage** opens 16 presets and a six-slot editor. The initial field is Speed, Handling, Hunter and Express. Pick each car’s Reserve and optional Signature, then select **Start race**. Open the driver and frame line on a car to inspect equipment. Select actions first for matching modifiers. Overdrive can be armed before choosing a spent action. Focus reactions prompt during resolution. Perfect Line prompts before a reveal when a different order is possible. You can keep your existing stack.
+**Garage** opens 24 presets and a six-slot editor. The initial field is Speed, Handling, Hunter and Express. Pick each car’s Reserve and optional Signature, then select **Start race**. Open the driver and frame line on a car to inspect equipment. Select actions first for matching modifiers. Overdrive can be armed before choosing a spent action. Focus reactions prompt during resolution. Perfect Line prompts before a reveal when a different order is possible. You can keep your existing stack.
 
 1. Choose Circuit, Cars, Laps and Builds. Reserve selects Burst or Coolant for all starter cars in this prototype. Optional pits work on Foundry Road. Fields above four repeat builds for stress testing.
 2. Start at gear 1 with three movement cards. Stack length is base speed + gear − 1: normally 3/4/5/6/7. Programmed turn limits are 1/2/2/2/0, before build modifiers. **Fill with forward** completes a stack.

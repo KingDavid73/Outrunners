@@ -91,7 +91,7 @@ export function reorderBot(c,r){
 // No live references, history, planned responses or future cards in this view.
 export function publicView(r){
  const {round,tick,circuit,laps,pitsEnabled}=r;
- const cars=r.cars.map(c=>({...c,plan:c.plan.slice(0,tick+1),action:'pass',
+ const cars=r.cars.map(c=>({...c,tuning:c.specialSpent?c.tuning:null,plan:c.plan.slice(0,tick+1),action:'pass',
   draftSide:null,pulseTarget:null,activate:false,guard:false,spend:0,reaction:null}));
  return structuredClone({round,tick,circuit,laps,pitsEnabled,cars});
 }
@@ -100,15 +100,30 @@ export function respondBots(r){
  const random=rng(r.seed+r.round*100+r.tick+1);
  for(const c of view.cars){
   if(!c.profile||c.stalled||c.wrecked||c.serviceThisCycle)continue;
-  const driver={...c,heavy:c.mods.train,timing:'read',policy:'read'};
-  const o=decide(E,driver,view,chooseResponse,{...styles[c.profile],stackSize:E.stackLength(c)},random);
   const live=r.cars.find(t=>t.id===c.id);
+  const driver={...c,tuning:live.tuning,heavy:c.mods.train,timing:'read',policy:'read'};
+  const pulse=E.targets(c,view,'chargePulse');
+  // A wreck blocks movement but isn't a legal lock. A Pit card already on
+  // the dashboard cannot be played again this cycle.
+  if(!pulse.length)driver.mods={...c.mods,chargedWeapon:false};
+  const board=c.pitIntent?{...view,pitsEnabled:false}:view;
+  const style={...styles[c.profile],stackSize:E.stackLength(c)};
+  let o=decide(E,driver,board,chooseResponse,style,random);
+  if(o.action==='chargePulse')o.target=pulse[0].id;
+  // Check the opportunity cost of a speculative shot. Take a clean extra
+  // move instead of holding for a lock, unless the hit could wreck a rival.
+  if(c.weapon&&(o.action==='fire'||o.action==='brake')){
+   const target=view.cars.find(t=>t.id===o.target);
+   const lethal=target&&target.hull<=(c.weapon==='U05'?3:o.activate&&c.card==='Heavy Round'?4:2);
+   const drive=decide(E,{...driver,weapon:null},board,chooseResponse,style,()=>.5);
+   if(['draft','boost','burst'].includes(drive.action)&&!lethal)o=drive;
+  }
   live.action=o.action;
   live.draftSide=o.side??'L';
   live.pulseTarget=o.target;
   live.activate=!!o.activate&&E.canArm(live);
   live.guard=!!o.guard;
-  live.spend=Number(o.spend||0);
+  live.spend=o.spend&&c.mods.ace?2:Number(o.spend||0);
   if(live.activate&&['Hairpin','Afterburner'].includes(c.card)||c.prize&&o.action==='boost')live.spend=0;
   if(!E.responseAllowed(live,r,o.action))throw Error('Illegal AI response '+o.action);
  }

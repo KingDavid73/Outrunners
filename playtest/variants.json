@@ -1,0 +1,217 @@
+[
+  {
+    "name": "hunter-priority",
+    "source": {
+      "prototype-engine.js": "cb39682e439e4f83",
+      "prototype-data.js": "b45904f87ce3351c",
+      "bots.js": "0b0b2288b370822a",
+      "browser-core.js": "78cebf5709d2e03d",
+      "browser-policy.js": "e853938b04e6d93e"
+    },
+    "completed": 256,
+    "failed": [],
+    "close": 241,
+    "wins": {
+      "Speed": 0.25390625,
+      "Handling": 0.33984375,
+      "Hunter": 0.16406250000000003,
+      "Express": 0.2421875
+    },
+    "lastStandSaves": 0
+  },
+  {
+    "name": "predator",
+    "source": {
+      "prototype-engine.js": "8adfd483d3ff5214",
+      "prototype-data.js": "71d7741c2b32ec27",
+      "bots.js": "d3fb755b441564d6",
+      "browser-core.js": "9e7803b2724db41b",
+      "browser-policy.js": "6135008c1ab9f36f"
+    },
+    "completed": 250,
+    "failed": [
+      {
+        "course": "figure8",
+        "group": "comparison",
+        "seed": 719723,
+        "i": 1,
+        "j": 3,
+        "done": false,
+        "error": "Error: Illegal AI response chargePulse"
+      },
+      {
+        "course": "city",
+        "group": "comparison",
+        "seed": 719723,
+        "i": 3,
+        "j": 2,
+        "done": false,
+        "error": "Error: Illegal AI response chargePulse"
+      },
+      {
+        "course": "road2",
+        "group": "comparison",
+        "seed": 719723,
+        "i": 2,
+        "j": 2,
+        "done": false,
+        "error": "Error: Illegal AI response chargePulse"
+      },
+      {
+        "course": "road2",
+        "group": "comparison",
+        "seed": 719723,
+        "i": 3,
+        "j": 0,
+        "done": false,
+        "error": "Error: Illegal AI response chargePulse"
+      },
+      {
+        "course": "road2",
+        "group": "comparison",
+        "seed": 719723,
+        "i": 3,
+        "j": 3,
+        "done": false,
+        "error": "Error: Illegal AI response chargePulse"
+      },
+      {
+        "course": "figure8",
+        "group": "comparison",
+        "seed": 20261227,
+        "i": 3,
+        "j": 1,
+        "done": false,
+        "error": "Error: Illegal AI response chargePulse"
+      }
+    ],
+    "close": 226,
+    "wins": {
+      "Speed": 0.24733333333333332,
+      "Handling": 0.298,
+      "Hunter/A04": 0.186,
+      "Express": 0.26866666666666666
+    },
+    "lastStandSaves": 0
+  },
+  {
+    "name": "predator-priority",
+    "source": {
+      "prototype-engine.js": "34b388904afbcac8",
+      "prototype-data.js": "e4c107647fcf6a55",
+      "bots.js": "0b0b2288b370822a",
+      "browser-core.js": "78cebf5709d2e03d",
+      "browser-policy.js": "e853938b04e6d93e"
+    },
+    "completed": 256,
+    "failed": [],
+    "close": 233,
+    "wins": {
+      "Speed": 0.259765625,
+      "Handling": 0.33984375,
+      "Hunter/A04": 0.142578125,
+      "Express": 0.2578125
+    },
+    "lastStandSaves": 0
+  },
+  {
+    "name": "initial-field",
+    "source": {
+      "prototype-engine.js": "34b388904afbcac8",
+      "prototype-data.js": "e4c107647fcf6a55",
+      "bots.js": "0b0b2288b370822a",
+      "browser-core.js": "0bbaa477d23b17ea",
+      "browser-policy.js": "e853938b04e6d93e"
+    },
+    "completed": 256,
+    "failed": [],
+    "close": 225,
+    "wins": {
+      "Crosswind": 0.3492838541666667,
+      "Breaker": 0.14615885416666666,
+      "Switchblade": 0.2874348958333333,
+      "Bandolier": 0.21712239583333334
+    },
+    "lastStandSaves": 0
+  },
+  {
+    "name": "lighter",
+    "source": {
+      "prototype-engine.js": "812ea736d22e4c84",
+      "prototype-data.js": "2bf719124f2ee6b0",
+      "bots.js": "0b0b2288b370822a",
+      "browser-core.js": "0bbaa477d23b17ea",
+      "browser-policy.js": "e853938b04e6d93e"
+    },
+    "completed": 256,
+    "failed": [],
+    "close": 230,
+    "wins": {
+      "Crosswind": 0.3450520833333333,
+      "Breaker/A01": 0.1640625,
+      "Switchblade": 0.298828125,
+      "Bandolier": 0.19205729166666666
+    },
+    "lastStandSaves": 0
+  },
+  {
+    "name": "turbo",
+    "source": {
+      "prototype-engine.js": "812ea736d22e4c84",
+      "prototype-data.js": "2bf719124f2ee6b0",
+      "bots.js": "0b0b2288b370822a",
+      "browser-core.js": "ba00c5fd38f42da1",
+      "browser-policy.js": "e853938b04e6d93e"
+    },
+    "completed": 256,
+    "failed": [],
+    "close": 233,
+    "wins": {
+      "Crosswind": 0.37532552083333326,
+      "Breaker/Afterburner": 0.14680989583333334,
+      "Switchblade": 0.3011067708333333,
+      "Bandolier": 0.1767578125
+    },
+    "lastStandSaves": 0
+  },
+  {
+    "name": "street",
+    "source": {
+      "prototype-engine.js": "812ea736d22e4c84",
+      "prototype-data.js": "2bf719124f2ee6b0",
+      "bots.js": "0b0b2288b370822a",
+      "browser-core.js": "ba00c5fd38f42da1",
+      "browser-policy.js": "e853938b04e6d93e"
+    },
+    "completed": 256,
+    "failed": [],
+    "close": 233,
+    "wins": {
+      "Crosswind": 0.3743489583333333,
+      "Breaker/Afterburner/T01": 0.19010416666666666,
+      "Switchblade": 0.2708333333333333,
+      "Bandolier": 0.16471354166666666
+    },
+    "lastStandSaves": 0
+  },
+  {
+    "name": "send",
+    "source": {
+      "prototype-engine.js": "812ea736d22e4c84",
+      "prototype-data.js": "2bf719124f2ee6b0",
+      "bots.js": "0b0b2288b370822a",
+      "browser-core.js": "ba00c5fd38f42da1",
+      "browser-policy.js": "e853938b04e6d93e"
+    },
+    "completed": 256,
+    "failed": [],
+    "close": 224,
+    "wins": {
+      "Crosswind": 0.3570963541666667,
+      "Breaker/Full Send": 0.14420572916666669,
+      "Switchblade": 0.2815755208333333,
+      "Bandolier": 0.21712239583333334
+    },
+    "lastStandSaves": 0
+  }
+]

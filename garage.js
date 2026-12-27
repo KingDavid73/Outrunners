@@ -1,5 +1,6 @@
 import {profiles,defaults,botReaction} from './bots.js';
 import {rig} from './tabletop.js';
+import {inspectBuild,fields} from './garage-stats.js';
 import {library} from './prototype-data.js';
 import {canArm,targets} from './prototype-engine.js';
 const {parts,presets,signatures}=library;
@@ -37,6 +38,14 @@ document.addEventListener('error',e=>{
 function info(b){
  return b.ids.map(id=>`<p><b>${parts[id].name}</b> · ${parts[id].text}</p>`).join('');
 }
+function panel(b){
+ const s=inspectBuild(b);
+ const warning=s.warnings.map(w=>'<div class="hurt">'+w+'</div>').join('');
+ if(s.points>10)return warning;
+ return '<div class="build-stats">'+s.hull+' hull · '+s.heat+' heat cap · '+(s.ammo?'2 shots':'No weapon')+
+ '<br>Moves '+s.moves.join('/')+' · Turns '+s.turns.join('/')+
+ '<br>Gear 2+ · Boost +'+s.boost+' · Swerve +'+s.swerve+' · Up +'+s.up+'</div>'+warning;
+}
 export function equipment(c){
  if(!c.buildIds.length)return '';
  const flags=[c.draftShift&&'Free Up',c.forcedDownshift&&'Forced Down',c.prize&&'Free Boost',c.mods.shield&&(c.shieldSpent?'Shield spent':'Shield ready'),c.jamming&&'Countermeasures',c.bumperUsed&&'Bumper spent',c.wallSaved&&'Tires spent',c.rewarded&&(c.mods.salvage||c.mods.predator)&&'Body spent'].filter(Boolean);
@@ -70,6 +79,7 @@ export function garage(start){
   $('loadouts').innerHTML=draft.map((b,i)=>`<section data-index="${i}">
    <div class="dialog-heading"><strong>Car ${i+1}</strong><span class="${points(b)>10?'hurt':''}">${points(b)} / 10 pt</span></div>
    ${rig({buildIds:b.ids,card:b.signature})}
+   ${panel(b)}
    ${controller(i,b.controller)}
    <label>Preset<select data-field="name">${b.name==='Custom'?'<option>Custom</option>':''}${Object.keys(presets).map(n=>option(n,n,b.name)).join('')}</select></label>
    ${b.ids.map((id,j)=>`<label>${slots[j]}<select data-field="${j}">${Object.keys(parts).sort().filter(k=>k[0]===id[0]).map(k=>option(k,parts[k].name+' · '+parts[k].points,id)).join('')}</select></label>`).join('')}
@@ -78,18 +88,15 @@ export function garage(start){
    <p>${signatures[b.signature]?.text??'No Signature'}</p>
    <details><summary>Card text</summary>${info(b)}</details>
   </section>`).join('');
-  const warnings=draft.flatMap((b,i)=>{
-   const why=[];
-   if(b.signature==='Heavy Round'&&!b.ids.includes('U04'))why.push('Heavy Round needs Seeker');
-   if(b.ids.includes('U06')&&!parts[b.ids[0]].powers)why.push('Unstoppable needs Focus');
-   if(b.ids.includes('D14')&&!['U03','U04','U05'].includes(b.ids[5]))why.push('Zed needs a weapon');
-   return why.map(w=>'Car '+(i+1)+' · '+w);
-  });
   const invalid=draft.some(b=>points(b)>10);
-  $('warning').textContent=invalid?'Reduce each build to 10 points.':warnings.join(' / ');
+  $('warning').textContent=invalid?'Reduce each build to 10 points.':'';
   $('start-built').disabled=invalid;
  }
  $('garage').onclick=()=>{draft=structuredClone(fill()).map((b,i)=>({...b,controller:controllers[i]}));show();$('garage-modal').showModal();};
+ ['overpass','alternates'].forEach((id,k)=>$(id).onclick=()=>{
+  draft=draft.map((b,i)=>({...preset(fields[(k+Math.floor(i/4))%2][i%4],b.tuning),controller:b.controller}));
+  show();
+ });
  $('loadouts').onchange=e=>{
   const i=+e.target.closest('section').dataset.index,k=e.target.dataset.field,b=draft[i],v=e.target.value;
   if(k==='name')draft[i]={...preset(v,b.tuning),controller:b.controller};

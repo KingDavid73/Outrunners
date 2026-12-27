@@ -1,9 +1,32 @@
+// Two sets of four 10-point rigs. No duplicate parts or Signatures within a set.
+// Keep the new parts in illustration order.
+export const crosswindParts=[
+ ['F07','Flicker',2,'5 hull · 6 heat · gears 1–5. Use standard movement and turn limits.'],
+ ['F08','Breakwater',3,'8 hull · 5 heat · gears 1–5. Use standard movement and turn limits.'],
+ ['F09','Sidewinder',3,'5 hull · 6 heat · gears 1–5. Stack up to three turns in gear 2. Swerve costs 1 less heat.'],
+ ['E04','Flash Boiler',2,'Boost and Burst cost 1 less heat.'],
+ ['E05','Gate Cooler',1,'When you earn a required checkpoint, Cool 1.'],
+ ['T05','Slipstream Slicks',1,'After you use Free Up, Cool 2.'],
+ ['A10','Crash Cage',1,'Add 2 to maximum hull, up to 10. Reduce heat capacity by 1.'],
+ ['A11','Feed Belt',1,'When you earn a required checkpoint, reload 1 charge. Your weapon holds at most 2.'],
+ ['U08','Jammer',1,'When you Brake, all shots targeting you this step miss.']
+];
+export const crosswindRigs={
+ Crosswind:['D11 F07 E04 T05 A06 U06','Overdrive'],
+ Breaker:['D13 F08 E05 T04 A10 U05','Afterburner'],
+ Switchblade:['D08 F09 E01 T02 A01 U08','Perfect Line'],
+ Bandolier:['D07 F04 E03 T03 A11 U04','Redline'],
+ Cutlass:['D02 F04 E03 T01 A03 U05','Hairpin'],
+ Undertow:['D04 F05 E04 T05 A09 U07','Wrecking Ball'],
+ Bastion:['D10 F06 E02 T04 A02 U00','Field Repair'],
+ Interceptor:['D05 F02 E00 T02 A04 U04','Heavy Round']
+};
 export const combat=[
  ['U04','Seeker','Utility','Action · 1 charge + 1 heat. Lock a car in your arc. If it ends movement in your arc, deal 2 damage.'],
  ['U05','Breach Cannon','Utility','Action · 1 charge + 2 heat. Lock a car in your arc. If it ends movement one hex directly ahead, deal 3 damage.'],
  ['D07','Nyx • Siphon','Driver','When your shot hits, Cool 1. Prevented hits count.'],
  ['D09','Nyx • Scavenger','Driver','When you earn a required checkpoint, reload 1 charge.'],
- ['A03','Ablative Shield','Body','On the first volley that hits you, Prevent 2. Flip this card face down for the race.'],
+ ['A03','Ablative Shield','Body','On the first volley that hits you, Prevent 3. Flip this card face down for the race.'],
  ['D08','Vale • Evasive','Driver','When you Swerve, all shots targeting you this step miss.']
 ];
 export const expansion=[

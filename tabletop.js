@@ -7,7 +7,7 @@ const actions={pass:3,brake:4,left:5,right:6,boost:7,draft:8,vent:10,fire:10,cha
 const name=k=>faces['hand'+k].at(-2);
 const dirs=['→','↘','↙','←','↖','↗'];
 const src=id=>'art/table/'+id+'.png';
-const image=id=>`<img src="${src(id)}" alt="${faces[id].at(-2)=='OUTRUNNERS'?faces[id][2]:faces[id].at(-2)}">`;
+const image=id=>`<img src="${src(id)}" alt="${faces[id].at(-1)=='OUTRUNNERS'?faces[id][2]:faces[id].at(-2)}">`;
 const icon=i=>`<i class="badge" style="background-position:${i%5*25}% ${Math.floor(i/5)*25}%"></i>`;
 const inspect=(id,content,cls='')=>`<button type="button" class="inspect ${cls}" data-face="${id}" aria-label="Inspect ${id.startsWith('hand')?faces[id].at(-2):faces[id][2]}">${content}</button>`;
 export function boardGeometry(id){
@@ -80,7 +80,7 @@ export function responses(c,r,list){
   const ok=responseAllowed(c,r,a),h=cost(c,a);
   let why='';
   if(!ok){
-   if(a==='pit')why='Outside pits';
+   if(a==='pit')why=c.pitIntent?'Requested':'Outside pits';
    else if(a==='vent')why='No heat';
    else if(['burst','coolant'].includes(a)&&c.specialSpent)why='Spent';
    else if(['fire','chargePulse'].includes(a))why=c.ammo?'No target':'Empty';

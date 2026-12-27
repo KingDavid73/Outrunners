@@ -16,7 +16,15 @@ export function createRace(count=4,laps=1,circuit='sprint',mode='basic',tuning='
 export const planReady=r=>r.cars.every(c=>c.plan.length===stackLength(c)&&c.plan.every(p=>core.COMMANDS.includes(p))&&c.plan.filter(p=>p!=='F').length<=turnCap(c));
 export function submitPlans(r){if(r.phase!=='planning'||!planReady(r))throw new Error('Complete legal movement stacks first.');const n=core.clone(r);n.tick=0;n.cars.forEach(c=>c.action='pass');n.phase=core.hasMoves(n)?'actions':'cleanup';return n;}
 export function resolveTick(r,react){
- const result=core.resolveTick(r,{reactive:true,react}),n=result.race;
+ // Validate against the shared reveal, before any car pays a cost or moves.
+ // An illegal response is a Pass. A legal lock can miss after movement.
+ const cars=r.cars.map(c=>{
+  const legal=responseAllowed(c,r,c.action)&&
+   (!['fire','chargePulse'].includes(c.action)||targets(c,r,c.action).some(t=>t.id===c.pulseTarget));
+  const committed=legal?c:{...c,action:'pass',spend:0,pulseTarget:null};
+  return committed.activate&&!canArm(committed)?{...committed,activate:false}:committed;
+ });
+ const result=core.resolveTick({...r,cars},{reactive:true,react}),n=result.race;
  for(const e of n.audit.slice(r.audit.length)){
   const car=n.cars.find(c=>c.id===e.car);
   if(!car)continue;
@@ -42,8 +50,8 @@ export function responseAllowed(c,r,action){
  if(action==='vent')return !!c.mods.vent&&c.heat>0;
  if(action==='burst')return c.mods.engineSpecial&&c.tuning==='burst'&&!c.specialSpent&&!c.boostUsed;
  if(action==='coolant')return c.mods.engineSpecial&&c.tuning==='coolant'&&!c.specialSpent;
- if(action==='pit')return r.pitsEnabled&&c.r===-10&&c.q>=-4&&c.q<=4;
- return core.actionAllowed(c,r.tick,action);
+ if(action==='pit')return r.pitsEnabled&&!c.pitIntent&&c.r===-10&&c.q>=-4&&c.q<=4;
+ return action!=='straight'&&core.actionAllowed(c,r.tick,action);
 }
 export function configure(c,b){
  const ids=c.buildIds,has=id=>ids.includes(id);
@@ -55,8 +63,19 @@ export function configure(c,b){
  if(sig)c[sig.exception?'exception':'signature']=sig.key;
  for(const [id,mod] of Object.entries({D07:'siphon',D08:'evade',D10:'ace',A04:'predator',A05:'salvage',T03:'scope',A06:'reactive',A07:'reinforced',A08:'decoy',A09:'train',F05:'mammoth',F06:'fort',U06:'unstoppable',U07:'plate',T04:'tires',E03:'diesel'}))c.mods[mod]=has(id);
  c.mods.shield=c.mods.reactive||has('A03');c.reload=has('D09');
- if(has('F05')||has('F06'))c.hull=c.maxHull=(has('F05')?7:9)+Number(has('A01'));
+ if(has('F06'))c.maxHull=9+Number(has('A01'));
  if(has('U04')||has('U05')){c.weapon=ids[5];c.ammo=2;}
+ // Resolve equipment once. Effects from different slots are additive.
+ if(has('F07')||has('F09'))c.maxHull=5+Number(has('A01'));
+ if(has('F08')){c.maxHull=8+Number(has('A01'));c.heatCap=5;}
+ if(has('F09')){c.mods.switchback=true;c.mods.swerveDiscount++;}
+ if(has('E04'))c.mods.boostDiscount++;
+ if(has('E05')){c.mods.checkpointCool=true;c.mods.checkpointCooling=has('D05')?3:1;}
+ if(has('T05')){c.mods.sol=true;c.mods.draftCooling=has('D04')?3:2;}
+ if(has('A10')){c.maxHull=Math.min(10,c.maxHull+2);c.heatCap--;}
+ if(has('A11')){c.reload=true;c.mods.reloadAmount=has('D09')?2:1;}
+ if(has('U08'))c.mods.jammer=true;
+ c.hull=c.maxHull;
 }
 export const effective=c=>c.activate&&c.card==='Overdrive'&&!c.spentCard?{...c,boostUsed:false,draftUsed:false}:c;
 export function targets(c,r,action){

@@ -46,7 +46,9 @@ document.addEventListener('click',e=>{
  const img=dialog.querySelector('img');
  dialog.querySelector('h2').textContent=img.alt=mini?data.at(-2):data[2];
  img.src='art/table/'+id+'.png';
- dialog.querySelector('p').textContent=mini?data.at(-1):data[3];
+ const button=e.target.closest('.choice')?.querySelector('.play');
+ const detail=button?.querySelector('span')?.textContent;
+ dialog.querySelector('p').textContent=(mini?data.at(-1):data[3])+(detail?' · Now '+detail:'');
  dialog.showModal();
 });
 const artToggle = $('art-toggle'), landscape = $('track-art');
@@ -210,7 +212,7 @@ function cardHTML(car) {
     const concealed = race.phase === 'actions' && i > race.tick || car.profile && (race.phase==='planning'||(i>=race.tick||car.stalled||car.wrecked)&&!revealed);
     return `<span class="command${!command ? ' empty' : ''}${done ? ' done' : ''}${revealed ? ' revealed' : ''}" title="${concealed ? 'Unrevealed command' : command || 'Empty slot'}">${concealed ? '·' : glyph[command] || i + 1}</span>`;
   }).join('');
-  const stats = `<div class="stats"><span>Gear <b>${car.gear}${car.gear===(car.mods.fort?4:5)?' · top':''}</b></span><span class="${car.heat >= 5 ? 'hot' : ''}">Heat <b>${car.heat}/${car.heatCap}</b></span><span class="${car.hull <= 3 ? 'hurt' : ''}">Hull <b>${car.hull}/${car.maxHull}</b></span></div><p class="micro">${stackLength(car)} movement cards · ${turnCap(car)} programmed turn${turnCap(car)===1?'':'s'}${car.ammo!=null?' · Ammo '+car.ammo:''}${car.mods.engineSpecial?' · Reserve '+(car.specialSpent?'spent':car.profile?'hidden':car.tuning):''}${/^D1/.test(car.pilot)?' · Focus '+car.focus+'/2':''}${car.serviceThisCycle?' · Pit service':''}</p>`;
+  const stats = `<div class="stats"><span>Gear <b>${car.gear}${car.gear===(car.mods.fort?4:5)?' · top':''}</b></span><span class="${car.heat >= car.heatCap-1 ? 'hot' : ''}">Heat <b>${car.heat}/${car.heatCap}</b></span><span class="${car.hull <= 3 ? 'hurt' : ''}">Hull <b>${car.hull}/${car.maxHull}</b></span></div><p class="micro">${stackLength(car)} movement cards · ${turnCap(car)} programmed turn${turnCap(car)===1?'':'s'}${car.ammo!=null?' · Ammo '+car.ammo:''}${car.mods.engineSpecial?' · Reserve '+(car.specialSpent?'spent':car.profile?'hidden':car.tuning):''}${/^D1/.test(car.pilot)?' · Focus '+car.focus+'/2':''}${car.serviceThisCycle?' · Pit service':''}</p>`;
   let controls = '';
   if(car.profile){
     controls='<div class="commands">'+commands+'</div>';
@@ -403,4 +405,10 @@ $('restart').addEventListener('click', restart);
 $('preview-toggle').addEventListener('change', renderTrack);
 $('rules-button').addEventListener('click', () => $('rules-dialog').showModal());
 $('close-rules').addEventListener('click', () => $('rules-dialog').close());
-buildTrack(); render();
+const field=new URLSearchParams(location.search).get('field');
+if(field==='overpass'||field==='alternates'){
+  $('circuit').value='figure8';
+  $('garage').click();
+  $(field).click();
+  $('start-built').click();
+}else{buildTrack();render();}

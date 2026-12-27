@@ -47,7 +47,7 @@ def strip(x,y,w,h,label,vals,icon,accent=gold,head=32):
         l=x+head+j*d
         box(l+.25,y+.4,d-.5,h-.8,'#263e4d')
         if label in ['GEAR','HULL','HEAT','NEXT','LAPS','FOCUS','PHASE','STEP']:
-            t(l+d-1,y+h/2+1.4,v,10,cream,'body','right',d-10.4)
+            t(l+d-1,y+h/2+1.4,v,10,cream,'body','right',max(d-10.4,2.45))
         else:center(l+d/2,y+h/2+1.4,v,10,cream,'body',d-1)
 def chip(x,y,w,h,col,i,label):
     box(x,y,w,h,col);box(x+.45,y+.45,w-.9,h-.9,ink)
@@ -115,18 +115,28 @@ def board(side,preview=False,show_grid=True):
     t(-54,281,'GRID    /    A – D   •   Face right',10,cream);t(264,281,'Cross the stripe in the arrow direction. Count each bonus hex.',10,cream,'body','right')
     c.restoreState()
     if not preview:end(('RIGHT' if side else 'LEFT')+' HALF    /    TRIM TO THE DARK EDGE')
-def dashboard(i):
+def dashboard(i,custom=None):
     col=colors[i]
     pic('art/pieces/dash.png',10,10,190,156)
     box(14,14,182,11,ink);box(14,14,12,11,col)
     center(20,22,i+1,16,ink,'title');t(29,22,rigs[i],17,col,'title');t(192,21.8,pilots[i],14,cream,'brand','right')
-    for j,(name,vals,ic) in enumerate([('GEAR','1 2 3 4 5',0),('MOVES','3 4 5 6 7',14),('TURNS','1 2 2 2 0',13),('HEAT','0 1 2 3 4 5 6 7',1),('HULL','0 1 2 3 4 5 6 7 8 9 10',2),('NEXT','Start 1 2 3 Finish',3),('LAPS','0 1 2 3 4 5',4)]):
+    values=lambda v:' '.join(map(str,v))
+    rows=[('GEAR','1 2 3 4 5',0),('MOVES','3 4 5 6 7',14),('TURNS','1 2 2 2 0',13),('HEAT','0 1 2 3 4 5 6 7',1),('HULL','0 1 2 3 4 5 6 7 8 9 10',2),('NEXT','Start 1 2 3 Finish',3),('LAPS','0 1 2 3 4 5',4)]
+    if custom:
+        rows=[('GEAR',values(range(1,len(custom['moves'])+1)),0),('MOVES',values(custom['moves']),14),('TURNS',values(custom['turns']),13),('HEAT',values(range(custom['heat']+1)),1),('HULL',values(range(custom['hull']+1)),2),('NEXT','1 2 3 4 Finish',3),('LAPS','0 1 2 3 4 5',4)]
+    for j,(name,vals,ic) in enumerate(rows):
         strip(16,60+j*11,178,11,name,vals,ic,col)
-    strip(16,137,76,11,'FOCUS','0 1 2',5,col)
+    if custom and not custom['focus']:
+        box(16,137,76,11,ink);t(19,144,'NO FOCUS',9,col)
+    else:strip(16,137,76,11,'FOCUS','0 1 2',5,col)
     strip(92,137,102,11,'FLAGS','Free↑ Force↓ Stop Wreck',19,col,24)
     box(16,148,178,12,ink)
-    t(19,153,'BASIC    /    6 hull    •    6 heat cap    •    Gear 1 always clears heat.',9,cream)
-    t(19,158,'FIRST GRID    /    '+('6 hull    •    7 heat cap' if i==3 else '7 hull    •    6 heat cap')+'    /    '+('Pulse' if i in (0,2) else 'Vent'),9,col)
+    if custom:
+        t(19,153,'GEAR 1    /    No heat.       GEARS 2+    /    Brake +1      Swerve +{swerve}      Boost or Burst +{boost}      Up +{up}'.format(**custom),9,cream)
+        t(19,158,'{hull} hull    /    {heat} heat cap    /    {ammo} charges    /    {signature} once per race'.format(**custom),9,col)
+    else:
+        t(19,153,'BASIC    /    6 hull    •    6 heat cap    •    Gear 1 always clears heat.',9,cream)
+        t(19,158,'FIRST GRID    /    '+('6 hull    •    7 heat cap' if i==3 else '7 hull    •    6 heat cap')+'    /    '+('Pulse' if i in (0,2) else 'Vent'),9,col)
     box(10,166,190,11,col);t(14,173.5,changes[i],10,ink,'body','left',181)
     box(10,177,190,50,ink)
     for j,(head,lines) in enumerate([
@@ -134,8 +144,10 @@ def dashboard(i):
       ('CONTACT   /   PER HEX',['All in first gear: harmless.','Rub: lose 1 hull, swap headings.','Head-on or 3+: lose 2 and stop.','Wall: lose 1, gain 1 heat and stop.','Damaging contact ends bonuses.']),
       ('SHIFT   /   REVEAL FINGERS',['0   Hold.   1   Up, +1 unless free.','2   Down, cool 2.','3   Double Down from gear 3+.','     Pay 2 heat, then cool 2 once.','No Up while sharing a hex.'])]):
         x=14+j*62;t(x,185,head,11,col,'title')
-        for k,line in enumerate(lines):t(x,192+k*5,line,8.4,cream,'body','left',58)
-    t(14,222,'Overflow costs 1 hull each time. Mark one forced Down without cooling. Gear 5 forbids Swerve and sideways Draft.',8.5,gold,'body','left',182)
+        for k,line in enumerate(lines):
+            if custom:line=line.replace('cool 2','cool '+str(custom['down'])).replace('Up, +1 unless free','Up, +1 unless free' if custom['up'] else 'Up, no heat')
+            t(x,192+k*5,line,8.4,cream,'body','left',58)
+    t(14,222,'Overflow costs 1 hull each time. Mark one forced Down without cooling. '+('Top gear 4 allows Swerve and sideways Draft.' if custom and len(custom['moves'])==4 else 'Gear 5 forbids Swerve and sideways Draft.'),8.5,gold,'body','left',182)
     for j,(lab,ic) in enumerate(zip(['Gear','Heat','Hull','Next','Lap','Focus','Free','Force','Stop','Wreck','Ammo','Ammo','Boost','Draft','Turn'],[0,1,2,3,4,5,10,11,17,18,6,6,12,14,13])):
         chip(10+j*12.7,231,10,9.8,col,ic,lab)
     t(10,251,'HIDDEN CHOICES',11,ink,'title');t(51,251,'Target, Focus and Signature. Use a dash for each unused choice. Hide all three under your action.',8,ink,'body','left',149)
@@ -144,22 +156,22 @@ def dashboard(i):
     for j,(lab,ic) in enumerate([('Guard',16),('Shield',21),('Credit',22)]):chip(155+j*15,254,14,15,col,ic,lab)
     paragraph(10,276,189,'Place markers to the left of each value. Add Force on overflow. Turn spent actions sideways. Keep unused markers aside. Focus and Signature choices are for advanced builds.',8.6)
     end('PLAYER '+str(i+1)+'    /    '+rigs[i])
-def car(i,x,y,w,h):
+def car(i,x,y,w,h,garage=False):
     col=colors[i];box(x,y,w,h,col);box(x+.45,y+.45,w-.9,h-.9,ink)
     c.saveState();c.translate((x+w/2)*mm,(297-y-h/2-1)*mm)
     if i:c.rotate(180)
     a=w-1;b=h-3
     path=c.beginPath();path.rect(-a*mm/2,-b*mm/2,a*mm,b*mm);c.clipPath(path,stroke=0)
-    k=[0,2,1,3][i]
+    k=i if garage else [0,2,1,3][i]
     c.translate((-a/2-k*a)*mm,-1.5*b*mm);c.scale(a*4*mm,b*2*mm);c.doForm('fleet');c.restoreState()
     poly([(x+.7,y+3.7),(x+w/2,y+.3),(x+w-.7,y+3.7)],col)
     box(x+w-4.8,y+h-4.6,4.8,4.6,col);center(x+w-2.4,y+h-1,i+1,9,ink)
-def shared():
-    title('RACE CONTROL','SPRINT RING   /   4 CARS')
+def shared(eight=False):
+    title('RACE CONTROL',('CROSSROADS EIGHT' if eight else 'SPRINT RING')+'   /   4 CARS')
     c.beginForm('fleet',0,0,1,1);c.drawImage('art/pieces/cars.png',0,0,1,1);c.endForm()
     for i in range(4):
-        x=10+i*48;car(i,x,30,12,19);car(i,x+14,30,12,19);car(i,x+28,30,9,14)
-        t(x,54,str(i+1)+'   '+rigs[i],10,ink,'title')
+        x=10+i*48;car(i,x,30,12,19,eight);car(i,x+14,30,12,19,eight);car(i,x+28,30,9,14,eight)
+        t(x,54,str(i+1)+('' if eight else '   '+rigs[i]),10,ink,'title')
     paragraph(10,61,190,'Cut out one car per player. The triangle is the nose. The second copy is a spare. Use the small cars in traffic. Keep each heading pointed through a flat side of the hex.',9)
     strip(10,72,154,13,'PHASE','Plan Show Choose Drive Shift',19,gold,24)
     strip(10,85,154,13,'STEP','1 2 3 4 5 6 7 8',14,gold,24)

@@ -18,7 +18,7 @@ function duel(name,signature){
  r.cars.forEach((c,i)=>Object.assign(c,{q:i*2,r:-7,gear:3,facing:0,plan:Array(5).fill('F'),action:'pass'}));
  return r;
 }
-test('All 16 garage presets have legal starts on six circuits',()=>{
+test('All garage presets have legal starts on six circuits',()=>{
  for(const track of Object.keys(E.CIRCUITS))for(const name of Object.keys(library.presets)){
   const r=E.createRace(1,1,track,'garage','burst',false,[rig(name)]);
   const c=r.cars[0];assert.equal(c.buildIds.length,6);assert.equal(E.stackLength(c),3);
@@ -78,10 +78,11 @@ test('All human control preserves manual stacks and responses',()=>{
  B.respondBots(r);
  assert.deepEqual(r,original);
 });
-test('All four profiles race all six courses with both halves of the preset library',()=>{
+test('All four profiles race all six courses with the original and expanded presets',()=>{
  const builds=Object.entries(library.presets).map(([name,b])=>({...b,name,tuning:'burst'}));
  for(const [i,id] of Object.keys(E.CIRCUITS).entries()){
-  const field=i%2?builds.slice(8):builds.slice(0,8);
+  const offset=i%3*8;
+  const field=builds.slice(offset,offset+8);
   let r=B.assignDrivers(E.createRace(8,id==='sprint'?2:1,id,'garage','burst',true,field),[...B.profiles,...B.profiles],42);
   while(r.phase!=='finished'&&r.round<=45){
    r=E.submitPlans(r);
@@ -102,7 +103,7 @@ import * as T from './tabletop.js';
 import {faces,boards} from './table-assets.js';
 import {existsSync} from 'node:fs';
 test('Tabletop print assets cover every card and board and align with road hexes',()=>{
- assert.equal(Object.keys(faces).length,71);
+ assert.equal(Object.keys(faces).length,80);
  for(const name of [...Object.keys(faces),...Object.keys(boards)])assert.ok(existsSync('art/table/'+name+'.png'),name);
  for(const id of Object.keys(E.CIRCUITS)){
   const g=T.boardGeometry(id);

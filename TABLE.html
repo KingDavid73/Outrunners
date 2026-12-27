@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overpass · Crossroads Eight</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffefd5;background:#111922;font:15px/1.45 system-ui,sans-serif}main{max-width:1750px;margin:auto}header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header{padding:14px 20px;justify-content:space-between}h1{font:italic 26px Impact,sans-serif;letter-spacing:1px;margin:0;text-transform:uppercase}h1 span{color:#ffbc54}a{color:#a4e3ff}button,nav a{display:inline-block;font:600 13px system-ui;background:#253545;border:1px solid #496276;border-radius:5px;color:#fff8e9;padding:9px 13px;cursor:pointer;text-decoration:none}button:hover,a:hover{color:#ffbc54}button[aria-pressed=true]{color:#10161d;background:#ffbc54;border-color:#ffbc54}
+#view{overflow:auto;max-height:75vh;position:relative;background:#0a1016}#view:not(.large) canvas{max-width:104vh;margin:auto}canvas{display:block;width:100%;cursor:zoom-in}#view.large canvas{width:max(180%,2200px);cursor:zoom-out}
+section,footer{padding:12px 20px}section{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article{border-left:3px solid var(--t);padding:0 14px;font-size:13px}b{color:var(--t)}footer{border-top:1px solid #334553;color:#bdc5cf;font-size:13px;gap:16px}small{display:block;margin:3px 0;color:#b8c6d3}#story{max-width:448px;font-size:14px;margin:0}#detail{padding:6px 20px 12px;color:#c9d6dd;font-size:13px}#detail button{margin-left:6px;font-size:12px;padding:6px 11px}@media(max-width:800px){section{grid-template-columns:1fr 1fr}header{gap:12px}#detail button{margin:4px 0}}
+</style></head><body><main>
+<header><div><h1>Outrunners <span>Overpass</span></h1><small>Crossroads Eight · Cycle 3 · Step 1</small></div>
+<p id="story" aria-live="polite">Loading the printed components…</p>
+<nav><button id="show">Reveal</button><button id="resolve">Drive</button><button id="brake">What if #3 brakes?</button><button id="zoom">Zoom</button><button id="flip">Rotate</button></nav></header>
+<div id="view"><canvas width="4360" height="2992" aria-label="Four printed rigs around a figure eight track, with markers and cards at actual relative scale"></canvas></div>
+<section id="seats"></section>
+<div id="detail">Inspect <button data-lens="0">Traffic</button><button data-lens="1">Crosswind</button><button data-lens="2">Breaker</button><button data-lens="3">Switchblade</button><button data-lens="4">Bandolier</button><button data-lens="5">Full table</button></div>
+<footer><a href="index.html?field=overpass">Play Overpass</a> <a href="output/pdf/Overpass-update.pdf">Print card update</a><a href="output/pdf/Overpass.pdf">Print the kit</a><a href="TABLETOP.html">Rules</a>Bot race · Seed 2 · Layout 114 × 82 cm · Unused hands off table · Click to magnify</footer>
+</main><script type="module" src="table-replay.js"></script></body></html>

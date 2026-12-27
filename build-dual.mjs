@@ -12,7 +12,7 @@ article p{line-height:1.25;margin:1.6mm 0}article em{display:inline-block;min-wi
 </style><h1>Furnace Run / Dual Focus</h1>
 <nav><a href="TABLETOP.html">Tabletop</a> · <a href="COMBAT.html">Crossfire</a> · <a href="EXPANSION.html">Open Garage</a></nav>
 <p>One driver per car. Start at 0 Focus. Keep up to 2 across cycles and wrecks. Spend at most once per step.</p>
-<main>${cards}<article style="--ink:#356425"><header>F05 / FRAME <b>3 PT</b></header><h2>Mammoth</h2><strong>7 hull · 6 heat</strong>
+<main>${cards}<article style="--ink:#356425"><header>F05 / FRAME <b>3 PT</b></header><h2>Mammoth</h2><strong>6 hull · 6 heat</strong>
 <p>On a Rub, keep your heading and remaining bonus moves.</p>
 <p>Take normal damage. The other car follows normal contact rules.</p>
 <small>If two Mammoths Rub, both keep their headings.</small>
@@ -21,4 +21,4 @@ article p{line-height:1.25;margin:1.6mm 0}article em{display:inline-block;min-wi
 <p>Juno, Kit and Vera secretly commit a power with a legal response. Reveal together. Pay from Focus held at commitment. Boost means ordinary Boost. No extra response. Ash and Zed choose when their effects occur. Finish all damage before repairs or reloads. Respect hull, heat and ammo limits.</p>
 <strong>First grid · Tabletop 0.6 · Boost costs 3 heat · Burst tuning</strong>
 ${Object.entries(builds).slice(0,4).map(([k,v],i)=>'<div>'+['Kit','Vera','Zed','Ash'][i]+' / '+k+' &nbsp; '+v+'</div>').join('')}
-<p>Try Juno in any seat next race. Light Armor gives Mammoth 8 hull in this build.</p></aside></html>`);
+<p>Try Juno in any seat next race. Light Armor gives Mammoth 7 hull in this build.</p></aside></html>`);

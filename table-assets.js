@@ -243,7 +243,7 @@ export const faces={
   "Body",
   "1 PT",
   "Ablative Shield",
-  "On the first volley that hits you, Prevent 2. Flip this card face down for the race.",
+  "On the first volley that hits you, Prevent 3. Flip this card face down for the race.",
   "A03",
   "OUTRUNNERS"
  ],
@@ -293,6 +293,22 @@ export const faces={
   "Freight Train",
   "On a Rub while running in gear 4 or higher, deal 1 extra damage. Check gear at contact. No bonus on head-ons or pileups.",
   "A09",
+  "OUTRUNNERS"
+ ],
+ "A10": [
+  "Body",
+  "1 PT",
+  "Crash Cage",
+  "Add 2 to maximum hull, up to 10. Reduce heat capacity by 1.",
+  "A10",
+  "OUTRUNNERS"
+ ],
+ "A11": [
+  "Body",
+  "1 PT",
+  "Feed Belt",
+  "When you earn a required checkpoint, reload 1 charge. Your weapon holds at most 2.",
+  "A11",
   "OUTRUNNERS"
  ],
  "D02": [
@@ -391,11 +407,27 @@ export const faces={
   "E03",
   "OUTRUNNERS"
  ],
+ "E04": [
+  "Engine",
+  "2 PT",
+  "Flash Boiler",
+  "Boost and Burst cost 1 less heat.",
+  "E04",
+  "OUTRUNNERS"
+ ],
+ "E05": [
+  "Engine",
+  "1 PT",
+  "Gate Cooler",
+  "When you earn a required checkpoint, Cool 1.",
+  "E05",
+  "OUTRUNNERS"
+ ],
  "F05": [
   "Frame",
   "3 PT",
   "Mammoth",
-  "7 hull. On a Rub, keep your heading and remaining bonus movement.",
+  "6 hull \u00b7 6 heat \u00b7 gears 1\u20135. On a Rub, keep your heading and remaining bonus movement.",
   "F05",
   "OUTRUNNERS"
  ],
@@ -405,6 +437,30 @@ export const faces={
   "Rolling Fortress",
   "9 hull \u00b7 6 heat. Maximum gear 4. Use normal fourth gear movement and steering. Start in first gear.",
   "F06",
+  "OUTRUNNERS"
+ ],
+ "F07": [
+  "Frame",
+  "2 PT",
+  "Flicker",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. Use standard movement and turn limits.",
+  "F07",
+  "OUTRUNNERS"
+ ],
+ "F08": [
+  "Frame",
+  "3 PT",
+  "Breakwater",
+  "8 hull \u00b7 5 heat \u00b7 gears 1\u20135. Use standard movement and turn limits.",
+  "F08",
+  "OUTRUNNERS"
+ ],
+ "F09": [
+  "Frame",
+  "3 PT",
+  "Sidewinder",
+  "5 hull \u00b7 6 heat \u00b7 gears 1\u20135. Stack up to three turns in gear 2. Swerve costs 1 less heat.",
+  "F09",
   "OUTRUNNERS"
  ],
  "T03": [
@@ -421,6 +477,14 @@ export const faces={
   "Oversized Tires",
   "On your first wall hit each cycle, Prevent 1. Exhaust. You still stop and gain heat.",
   "T04",
+  "OUTRUNNERS"
+ ],
+ "T05": [
+  "Tires",
+  "1 PT",
+  "Slipstream Slicks",
+  "After you use Free Up, Cool 2.",
+  "T05",
   "OUTRUNNERS"
  ],
  "U00": [
@@ -461,6 +525,14 @@ export const faces={
   "Ram Plate",
   "On a head-on, Prevent 1. Includes opposite edge crossings. A pileup alone does not qualify. You still stop.",
   "U07",
+  "OUTRUNNERS"
+ ],
+ "U08": [
+  "Utility",
+  "1 PT",
+  "Jammer",
+  "When you Brake, all shots targeting you this step miss.",
+  "U08",
   "OUTRUNNERS"
  ],
  "S01": [

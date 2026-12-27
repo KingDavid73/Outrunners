@@ -95,3 +95,5 @@
 .tabletop #public-info .rig-cards .inspect{max-width:42px}
 @media(max-width:900px){.tabletop #public-table{gap:5px}.tabletop #last-step{flex:auto;max-height:115px}}
 @media(max-width:760px){.tabletop #track{max-height:65vh}}
+
+#loadouts{margin-top:10px}#loadouts .hurt,.build-stats{font-size:11px;line-height:1.6;padding:5px 0}.build-stats{color:#ddeaf3;border-bottom:1px solid var(--line)}footer{flex-wrap:wrap}

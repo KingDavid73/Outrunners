@@ -13,7 +13,7 @@ Cross all required checkpoints and finish first.
 Start with four identical cars on Sprint Ring for one lap. For a longer race, agree on the course and lap count before choosing rigs. Experienced groups can go straight to builds. No timer or turn limit applies.
 
 - Each player takes a numbered car with a visible nose, a dashboard and markers for gear, heat, hull and progress. Use flat arrows small enough to share a hex. If crowded, mark the hex and put its occupants on a spare enlarged hex facing the same board directions.
-- Take seven Forward, two Left and two Right movement cards. Take Pass, Brake, Swerve Left, Swerve Right, Boost, Draft Left and Draft Right. Use identical backs within each set. These are reusable choices. Never shuffle or draw.
+- Take eight Forward, three Left and three Right movement cards. Basic cars can set aside one of each. Take Pass, Brake, Swerve Left, Swerve Right, Boost, Draft Left and Draft Right. Use identical backs within each set. These are reusable choices. Never shuffle or draw.
 - Start at gear 1, heat 0 and hull 6. Choose distinct marked slots facing the race direction by agreement. In later heats, last place picks first. On a grid before the line, mark Start as your next gate. Cars starting beyond it begin with checkpoint 1 due.
 - Put the dashboard where everyone can read it. Keep movement and action cards in separate hands or piles. Leave room for a hidden stack, the current move, and spent cards. Put a marker on the next gate. Only multi-lap races need a lap counter.
 
@@ -90,7 +90,7 @@ Read headings after steering, before contact. A stationary car uses its facing. 
 
 ## 5. Shifting
 
-Heat stays between zero and capacity (normally 6). If one payment would go over capacity, keep heat at the cap, lose 1 hull and flip the heat marker to its warning side. Each further overflow costs another hull. Only one forced shift is due. If a cost wrecks you, its action fails.
+Heat stays between zero and capacity (normally 6). If one payment would go over capacity, keep heat at the cap, lose 1 hull and place the Force marker on the dashboard. Each further overflow costs another hull. Only one forced shift is due. If a cost wrecks you, its action fails.
 
 After the last step, end cycle effects before shifting. Recover wrecks first. Cars showing a warning must go down one gear without cooling. Everyone else secretly chooses a shift. Reveal together using zero fingers for Hold, one for Up, two for Down and three for Double Down. Keep hands closed until the count of three. Check sharing before shifting.
 
@@ -107,7 +107,7 @@ Choose wall recovery headings, ready cycle cards, return responses to hand, clea
 
 ## 6. Finish and ties
 
-Count every legal crossing, including bonus moves. On each landing resolve contact, then record crossings even if a car wrecked there. Resolve the whole landing before removing finishers. A normal move beats the first bonus move, which beats the second. Cars finishing on the same move tie.
+Count every legal crossing, including bonus moves. On each landing resolve contact, then record crossings even if a car wrecked there. A gate reward cannot prevent the contact that earned it. Resolve the whole landing before removing finishers. A normal move beats the first bonus move, which beats the second. Cars finishing on the same move tie.
 
 | Course | Required route |
 |---|---|
@@ -122,7 +122,7 @@ First home wins. Finish the podium, including ties. With one car remaining, assi
 
 ## 7. First Grid builds
 
-Use the four presets below or build to **10 points** with one driver, one frame, one engine, one tire set, one body and one utility from the [starter cards](STARTER_KIT_CARDS.html). Use the current printing listed here. Public cards stay on the table. Write final stats on the dashboard once. An ability changes only the rule it names. Heat costs cannot fall below zero.
+Use the four presets below or build to **10 points** with one driver, one frame, one engine, one tire set, one body and one utility from the [starter cards](STARTER_KIT_CARDS.html). Use the latest illustrated printing. Public cards stay on the table. Write final stats on the dashboard once. An ability changes only the rule it names. Heat costs cannot fall below zero.
 
 | Rig | Hull / heat cap | Changes to remember |
 |---|---|---|
@@ -147,7 +147,7 @@ Supply eight Forward and three turns each way per player for builds. Before the 
 
 After all movement in the step, cancel pending effects for stopped, wrecked or finished users. Resolve cooling, then all surviving shots together. A target still in its locked hex loses 2 hull. A miss spends the charge. Shots cannot cancel each other. Wreck recovery never reloads or refreshes equipment.
 
-**Optional Foundry Road pits.** Add a Pit response. Choose it while in the marked lane and leave it face up. You cannot choose Pit again while it is face up. Drive normally. If still running in the lane at cleanup, place Pit over your next stack space. Sit out that whole cycle as an obstacle. If you fail to qualify for service, take Pit back at cleanup. At the end of the service cycle, if still there and unwrecked, repair up to 3 hull and refill Pulse to two. Return Pit to hand. Normal shifting applies. If nobody can move, go directly to cleanup.
+**Optional Foundry Road pits.** Add a Pit response. Choose it while in the marked lane and leave it face up. You cannot choose Pit again while it is face up. Drive normally. If still running in the lane at cleanup, place Pit over your next stack space. Sit out that whole cycle as an obstacle. If you fail to qualify for service, take Pit back at cleanup. At the end of the service cycle, if still there and unwrecked, repair up to 3 hull and refill your weapon to two charges. Return Pit to hand. Normal shifting applies. If nobody can move, go directly to cleanup.
 
 ## 8. Card rules
 
@@ -168,7 +168,7 @@ A **cycle** runs from planning through cleanup. A **step** runs from one movemen
 | Signature | Use once per race alongside a response, including Pass, unless another timing is printed. |
 | Ready / Exhaust | Return a card to use / turn it sideways and leave it unavailable. Ready grants no extra action. |
 | Repair X / Cool X | Restore up to X missing hull / remove up to X heat. Neither undoes a wreck or warning. |
-| Prevent X | Subtract up to X from that damage. Stops and heading changes still apply. |
+| Prevent X | Subtract up to X from that damage. Never gain hull. Stops and heading changes still apply. |
 | Contact | A Rub, head-on or pileup. Harmless first-gear meetings, walls and shots do not count. |
 
 > Mammoth keeps its heading and bonus movement on a Rub. It still loses 1 hull. If Bumper prevents that damage, the other car still resolves its own Rub normally.
@@ -196,7 +196,7 @@ Keep your dashboard and build public. Hide unrevealed moves, responses, their ma
 
 ## 10. Equipment
 
-**Lock.** Charged weapons start with two charges. Choose Utility and conceal a target number. Pay the listed cost on reveal. Pulse locks a car and its adjacent hex. For arc weapons, trace three straight rays along your forward, forward-left and forward-right directions. Each reaches two road hexes. A wall or the first occupied hex ends that ray. Choose one unwrecked car in that hex.
+**Lock.** Charged weapons start with two charges. Choose Utility and conceal a target number. Pay the listed cost on reveal. Pulse locks a car and its adjacent hex. For arc weapons, trace three straight rays along your forward, forward-left and forward-right directions. Each reaches two road hexes. A wall or the first occupied hex ends that ray. Choose one unwrecked car in that hex. An invalid lock becomes Pass at no cost. A valid shot that misses still costs heat and ammo.
 
 **Check.** After all moves, cancel pending equipment actions from stopped, wrecked or finished users. Resolve cooling, then check shots from the new positions. Pulse needs the same car in the locked hex. Seeker needs that car anywhere in the arc. Breach Cannon needs that car one hex directly ahead. Range bonuses never change that last requirement. No retargeting.
 
@@ -213,9 +213,10 @@ Keep your dashboard and build public. Hide unrevealed moves, responses, their ma
 | [Dual Focus](DUAL_FOCUS.html) | Five drivers with two powers each and the Mammoth frame |
 | [Stompy](STOMPY.html) | Heavy builds and collision equipment |
 | [Signatures I](SIGNATURES.html) and [Signatures II](EXCEPTIONS.html) | Ten once-per-race powers. Choose one total per car. |
+| [Overpass](output/pdf/Overpass.pdf) and [card update](output/pdf/Overpass-update.pdf) | Eight constructed rigs, nine new parts, dashboards and one lap of Crossroads Eight. |
 | [Player reference](PLAYER_REFERENCE.html) | Four cut-and-fold copies on two sheets |
 
-The early First Grid and single-power Focus sheets are historical alternatives. Use the cards above together. If two printings share a code, use the current one.
+Use the [illustrated library](OUTRUNNERS-CARDS.pdf) for the latest card text, including the revised Mammoth (6 hull) and Ablative Shield (Prevent 3). The early First Grid and single-power Focus sheets are historical alternatives. Use the cards above together. If two printings share a code, use the current one.
 
 ## Playtest notes
 
